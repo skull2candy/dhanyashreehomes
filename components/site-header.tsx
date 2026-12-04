@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { residenceBookingPath } from "@/lib/residences";
+
+const navigation = [
+  { href: "/residences/", label: "Residences" },
+  { href: "/about/", label: "About" },
+  { href: "/contact/", label: "Contact" },
+];
+
+export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname().replace(/\/$/, "");
+  const residenceSlug = pathname.match(/^\/residences\/([^/]+)$/)?.[1];
+  const bookingHref = residenceSlug ? residenceBookingPath(residenceSlug) : "/book-a-visit/";
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function closeOnOutsidePress(event: PointerEvent) {
+      if (event.target instanceof Node && !headerRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    return () => document.removeEventListener("pointerdown", closeOnOutsidePress);
+  }, [menuOpen]);
+
+  function closeOnEscape(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape" && menuOpen) {
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    }
+  }
+
+  return (
+    <header className="site-header" ref={headerRef} onKeyDown={closeOnEscape}>
+      <div className="frame header-inner">
+        <Link className="brand" href="/" onClick={() => setMenuOpen(false)}>
+          <span className="brand-mark" aria-hidden="true">
+            <Image src="/images/logo.jpeg" alt="" width={342} height={341} />
+          </span>
+          <span className="brand-name">Dhanyashree <span>Homes</span></span>
+        </Link>
+        <button
+          ref={menuButton}
+          className="menu-button"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span className="menu-icons" aria-hidden="true">
+            <Menu className="menu-open-icon" size={24} />
+            <X className="menu-close-icon" size={24} />
+          </span>
+        </button>
+        <nav id="primary-navigation" className="primary-navigation" data-open={menuOpen} aria-label="Primary">
+          {navigation.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href.slice(0, -1) ? "page" : undefined}
+              data-section-active={pathname.startsWith(href)}
+              onClick={() => setMenuOpen(false)}
+            >
+              {label}
+            </Link>
+          ))}
+          <Link
+            className="button button-brown header-visit"
+            href={bookingHref}
+            aria-current={pathname === "/book-a-visit" ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            Book a visit
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}

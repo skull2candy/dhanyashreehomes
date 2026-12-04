@@ -1,0 +1,374 @@
+:root {
+  --ease-arrival: cubic-bezier(.22, .72, .22, 1);
+  --ease-interaction: cubic-bezier(.25, .8, .3, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] > *, [data-arrive] {
+    animation: content-arrival .65s var(--ease-arrival) both;
+  }
+
+  [data-enter] > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  [data-enter] > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  [data-enter] > :nth-child(n + 4) {
+    animation-delay: 200ms;
+  }
+
+  [data-enter] > :focus-within {
+    animation: none;
+  }
+
+  [data-reveal] {
+    transition:
+      opacity .56s var(--ease-arrival),
+      translate .56s var(--ease-arrival);
+  }
+
+  [data-reveal-pending]:not(:focus-within) {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+
+  [data-reveal]:focus-within {
+    transition: none;
+  }
+
+  :is(.detail-grid, .home-links, .faq-list) > [data-reveal]:nth-child(2) {
+    transition-delay: 55ms;
+  }
+
+  :is(.detail-grid, .home-links, .faq-list) > [data-reveal]:nth-child(3) {
+    transition-delay: 110ms;
+  }
+
+  :is(.detail-grid, .home-links, .faq-list) > [data-reveal]:nth-child(n + 4) {
+    transition-delay: 145ms;
+  }
+
+  .hero {
+    overflow: clip;
+  }
+
+  .hero-image {
+    animation: estate-framing 1.5s var(--ease-arrival) both;
+  }
+
+  .hero-eyebrow::before {
+    transform-origin: left;
+    animation: eyebrow-draw .8s var(--ease-arrival) both;
+  }
+
+  .primary-navigation > a:not(.button)::after {
+    transition: scale .28s var(--ease-interaction);
+  }
+
+  .menu-icons svg {
+    transition:
+      opacity .2s var(--ease-interaction),
+      rotate .26s var(--ease-interaction),
+      scale .26s var(--ease-interaction);
+  }
+
+  .menu-close-icon {
+    rotate: -42deg;
+    scale: .72;
+  }
+
+  .menu-button[aria-expanded="true"] .menu-open-icon {
+    rotate: 42deg;
+    scale: .72;
+  }
+
+  .menu-button[aria-expanded="true"] .menu-close-icon {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  .button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+      background-color .2s var(--ease-interaction),
+      translate .24s var(--ease-interaction),
+      box-shadow .24s var(--ease-interaction);
+  }
+
+  .button::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(112deg, transparent 25%, rgb(255 255 255 / 17%) 50%, transparent 75%);
+    translate: -110% 0;
+    pointer-events: none;
+    content: "";
+  }
+
+  .button:active, .filters button:active, .menu-button:active {
+    translate: 0 1px;
+  }
+
+  .button:focus-visible::after {
+    animation: button-light .62s var(--ease-interaction);
+  }
+
+  .filters button {
+    transition:
+      background-color .2s var(--ease-interaction),
+      border-color .2s var(--ease-interaction),
+      color .2s var(--ease-interaction),
+      translate .18s var(--ease-interaction);
+  }
+
+  [data-filter-results] > li {
+    animation: row-arrival .42s var(--ease-arrival) both;
+  }
+
+  [data-filter-results] > li:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  [data-filter-results] > li:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  [data-filter-results] > li:nth-child(4) {
+    animation-delay: 135ms;
+  }
+
+  [data-filter-results] > li:nth-child(n + 5) {
+    animation-delay: 165ms;
+  }
+
+  [data-filter-results] > li:focus-within {
+    animation: none;
+  }
+
+  .residence-row {
+    transition:
+      background-color .22s var(--ease-interaction),
+      box-shadow .22s var(--ease-interaction);
+  }
+
+  .residence-row:is(:hover, :focus-visible) {
+    box-shadow: inset 2px 0 var(--brass);
+  }
+
+  .row-action {
+    transition: translate .22s var(--ease-interaction);
+  }
+
+  .residence-row:is(:hover, :focus-visible) .row-action {
+    translate: 3px 0;
+  }
+
+  .faq-toggle::after {
+    transition:
+      transform .28s var(--ease-interaction),
+      opacity .28s var(--ease-interaction);
+  }
+
+  .faq-list details[open] .faq-toggle::after {
+    opacity: 0;
+  }
+
+  .faq-list details[open] > p {
+    animation: row-arrival .32s var(--ease-arrival) both;
+  }
+
+  .form-field :is(input, select, textarea) {
+    transition:
+      border-color .2s var(--ease-interaction),
+      box-shadow .2s var(--ease-interaction),
+      background-color .2s var(--ease-interaction);
+  }
+
+  .form-field :is(input, select, textarea):focus {
+    border-color: var(--olive);
+    box-shadow: 0 0 0 3px rgb(92 100 75 / 14%);
+  }
+
+  .form-field label {
+    transition: color .2s var(--ease-interaction);
+  }
+
+  .form-field:focus-within label {
+    color: var(--olive);
+  }
+
+  .select-field svg {
+    transition: rotate .22s var(--ease-interaction);
+  }
+
+  .select-field select:open + svg {
+    rotate: 180deg;
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faq-list details::details-content {
+      display: flow-root;
+      block-size: 0;
+      overflow: clip;
+      interpolate-size: allow-keywords;
+      transition:
+        block-size .36s var(--ease-arrival),
+        content-visibility .36s allow-discrete;
+    }
+
+    .faq-list details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .site-header::after {
+      position: absolute;
+      inset: auto 0 0;
+      block-size: 2px;
+      background: var(--brass);
+      transform-origin: left;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+      content: "";
+    }
+  }
+
+  @media (min-width: 50.01rem) {
+    @supports (view-timeline-name: --hero-scene) and (animation-timeline: view()) {
+      .hero {
+        view-timeline-name: --hero-scene;
+        view-timeline-axis: block;
+      }
+
+      .hero-image {
+        animation: estate-framing 1.5s var(--ease-arrival) both, estate-depth linear both;
+        animation-timeline: auto, --hero-scene;
+        animation-range: normal, exit 0% exit 100%;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .button:hover {
+      translate: 0 -2px;
+      box-shadow: 0 .35rem 1rem rgb(40 25 16 / 15%);
+    }
+
+    .button:hover::after {
+      animation: button-light .62s var(--ease-interaction);
+    }
+
+    :is(.featured-image, .about-image, .project-image) img {
+      transition: scale .7s var(--ease-arrival);
+    }
+
+    :is(.featured-image, .about-image, .project-image):hover img {
+      scale: 1.045;
+    }
+
+    .contact-card a svg {
+      transition: translate .24s var(--ease-interaction);
+    }
+
+    .contact-card a:hover svg {
+      translate: 0 -2px;
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .primary-navigation {
+      opacity: 0;
+      translate: 0 -.45rem;
+      transition:
+        opacity .22s var(--ease-interaction),
+        translate .22s var(--ease-interaction),
+        visibility 0s linear .22s;
+    }
+
+    .primary-navigation[data-open="true"] {
+      opacity: 1;
+      translate: 0;
+      transition-delay: 0s;
+    }
+
+    .primary-navigation[data-open="true"] > a {
+      animation: row-arrival .32s var(--ease-arrival) both;
+    }
+
+    .primary-navigation[data-open="true"] > a:nth-child(2) {
+      animation-delay: 40ms;
+    }
+
+    .primary-navigation[data-open="true"] > a:nth-child(3) {
+      animation-delay: 80ms;
+    }
+
+    .primary-navigation[data-open="true"] > a:nth-child(n + 4) {
+      animation-delay: 120ms;
+    }
+
+    .primary-navigation[data-open="true"] > a:focus-visible {
+      animation: none;
+    }
+  }
+}
+
+@media print {
+  [data-reveal-pending]:not(:focus-within) {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+@keyframes content-arrival {
+  from {
+    opacity: .45;
+    translate: 0 .85rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes row-arrival {
+  from {
+    opacity: .52;
+    translate: 0 .48rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes estate-framing {
+  from { scale: 1.09; }
+  to { scale: 1; }
+}
+
+@keyframes estate-depth {
+  from { translate: 0 0; }
+  to { translate: 0 13%; }
+}
+
+@keyframes eyebrow-draw {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes button-light {
+  from { translate: -110% 0; }
+  to { translate: 110% 0; }
+}
+
+@keyframes reading-progress {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
