@@ -119,3 +119,8 @@ Saved as `public/images/visit-living.webp`.
 
 Use case: photorealistic-natural. Wide architectural editorial image for a residential visit booking page in South Delhi. View through wide walnut doors into a warmly lit, contemporary demonstration drawing room with understated cream linen, muted olive textiles, warm brown joinery, subtle brass detail and a distant window with daylight. An inviting sense of arrival, friendly human-scale layout, crisp realistic materials and cinematic depth. Compose for a shallow wide crop. No people, text, logos or watermarks. Illustrative concept only, no actual show property.
 
+### Footer artwork
+
+Saved as `public/images/footer-entrance.webp`. The brand panel labels the generated image as an architectural concept.
+
+Use case: photorealistic-natural. Wide 3:2 architectural editorial photograph designed as a dark, low-key footer image for Dhanyashree Homes, a premium South Delhi real estate brand. At blue hour, a warm light spills from a full-height dark walnut residential entrance framed by dark antique-brass trim and quiet honed sandstone. Crop closely around the doorway and a cluster of olive leaves in the right half, with a shadowed chocolate-brown wall receding across the left half for cream website lettering overlaid later. Tactile stone, timber and brass, realistic restrained lighting, photograph of an imagined elegant apartment entrance at dusk. Strong contrast between the dark wall and golden pool of light, refined architecture magazine style. No people, signage, text, logo or watermark. Architectural concept only.

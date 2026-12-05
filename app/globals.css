@@ -713,72 +713,6 @@ button {
   font-size: .875rem;
 }
 
-.site-footer {
-  background: var(--brown);
-  color: var(--ivory);
-}
-
-.footer-content {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .8fr);
-  gap: 2.15rem;
-  padding-block: 3.5rem 2.5rem;
-}
-
-.footer-brand img {
-  width: 7.25rem;
-  height: auto;
-  margin: -.6rem 0 .55rem -.35rem;
-}
-
-.footer-brand p {
-  max-width: 23rem;
-  color: var(--cream);
-}
-
-.footer-about {
-  display: inline-block;
-  margin-top: .75rem;
-  text-underline-offset: .25em;
-}
-
-.footer-links {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: .52rem;
-  padding-top: .4rem;
-}
-
-.footer-links h2 {
-  margin-bottom: .25rem;
-  color: var(--cream);
-  font-size: 1.6rem;
-}
-
-.footer-links a, .footer-links span {
-  min-height: 1.6rem;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .2em;
-}
-
-.footer-links a:not(:hover) {
-  text-decoration: none;
-}
-
-.social-links {
-  display: flex;
-  gap: 1rem;
-  margin-top: .45rem;
-}
-
-.footer-legal {
-  padding-block: 1rem;
-  border-top: 1px solid rgb(242 226 201 / 23%);
-  color: var(--cream);
-  font-size: .875rem;
-}
-
 .project-header {
   padding-block: 1.5rem 3rem;
   background: var(--brown);
@@ -1169,16 +1103,6 @@ button {
 @media (max-width: 34rem) {
   .home-links {
     gap: .9rem 1.25rem;
-  }
-
-  .footer-content {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.4rem;
-    padding-top: 2.75rem;
-  }
-
-  .footer-links {
-    gap: .68rem;
   }
 
   .form-submit {
