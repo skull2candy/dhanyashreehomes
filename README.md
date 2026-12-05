@@ -61,3 +61,61 @@ Saved as `public/images/midtown-interior.webp`.
 
 Use case: photorealistic-natural. A wide 3:2 architectural editorial home photograph for a residence guide. An illustrative compact and well-planned South Delhi apartment, with a small reading and work nook alongside a comfortable sitting room, warm ivory walls, walnut shelves, olive upholstery and a simple aged brass lamp. A soft beam of morning light through an ordinary window, thoughtful storage, plausible apartment scale, inviting clean composition. No people, no text, no logos, no watermarks. Illustrative interior concept only, not a depiction or specified finish of Dhanyashree Midtown or any actual property.
 
+### Site and gallery imagery
+
+Every residence has a gallery with thumbnail selection, keyboard navigation, touch swipes and a full-size viewer. The additional ImageGen photos are labelled as concepts in the web app.
+
+**Magnolias Rooftop**
+
+Saved as `public/images/magnolias-rooftop.webp`.
+
+Use case: photorealistic-natural. Landscape architectural editorial photograph of an illustrative landscaped rooftop for a South Delhi residential brochure. A generous shared terrace framed by pale limestone planters, layered native planting, warm brown timber seats, small brass lanterns and a low parapet. Subtle evening sun, restrained cream and olive palette, realistic planting and materials, relaxed inhabited scale with no people. Compose a clear arrangement that reads immediately in a website gallery. No visible text, logos or watermarks. Architectural concept for a rooftop amenity, not a depiction of the real Magnolia’s rooftop.
+
+**Quartz Kitchen**
+
+Saved as `public/images/quartz-kitchen.webp`.
+
+Use case: photorealistic-natural. Wide 3:2 editorial image for a South Delhi real estate gallery. Modest contemporary apartment kitchen seen from a dining room, with practical modular cabinetry, warm walnut, creamy plaster, honed stone countertops and one warm brass fitting. Early sun across stone, believable worktop proportions and storage, authentic architecture magazine photography. Restrained brown, ivory and muted olive accessories. No people, text, logos or watermarks. Illustrative kitchen concept, not a specification or depiction of Dhanyashree Quartz.
+
+**Aralias Terrace**
+
+Saved as `public/images/aralias-terrace.webp`.
+
+Use case: photorealistic-natural. Wide 3:2 architectural magazine photograph of a private terrace concept for a large South Delhi residence. View outward from the shaded threshold to a planted terrace with textured stone, a simple cream seating group, olive shrubs, a walnut screen and warm brown planters. Soft late afternoon light with natural depth and realistic plant textures, a quiet residential scale. No people, text, logos or watermarks. Illustrative terrace concept only, not a depiction or specification of The Aralias of Dhanyashree.
+
+**Emporia Bedroom**
+
+Saved as `public/images/emporia-bedroom.webp`.
+
+Use case: photorealistic-natural. Landscape editorial photograph of an airy, realistic South Delhi apartment bedroom concept with a useful fitted walnut wardrobe, warm ivory linens, a restrained muted olive chair and soft daylight through a broad window. Compose a lucid architectural view of the room between the wardrobe, bed and window. Natural material grain, subtle brass and cream tones, a believable contemporary family home. No people, text, logos or watermarks. Illustrative bedroom concept only, not a depiction or specification of Dhanyashree Emporia.
+
+**Midtown Lounge**
+
+Saved as `public/images/midtown-lounge.webp`.
+
+Use case: photorealistic-natural. Landscape editorial photograph of an illustrative small apartment building community lounge in South Delhi. An honest, intimate shared room with cream linen seating, muted olive armchairs, a dark timber communal table, clean ivory plaster, and planted greenery outside one broad window. Natural afternoon light and realistic materials, calm magazine photography. No people, text, logos or watermarks. Illustrative shared-space concept, not a depiction or specification of Dhanyashree Midtown.
+
+**Residences Courtyard**
+
+Saved as `public/images/residences-courtyard.webp`.
+
+Use case: photorealistic-natural. Panoramic landscape architectural photograph for the portfolio page of a South Delhi residential developer. Ground-level view through a leafy garden walkway beside contemporary four-storey warm limestone residences with deep balconies, bronze-toned trim and muted olive planting. Keep architecture and shade balanced across the width, prominent human-scale walkway at centre, warm diffused afternoon sun, plausible residential scale and realistic material texture. Architectural concept, no specific property. No people, words, logos or watermarks.
+
+**Design Materials**
+
+Saved as `public/images/design-materials.webp`.
+
+Use case: photorealistic-natural. Portrait 4:5 architecture magazine still life showing a residential designer’s sample arrangement on a dark walnut table. A large slab of honed ivory limestone, a small aged brass window fitting, olive fabric and warm cream textured plaster samples, with clear nuanced light falling from one side. Human, purposeful arrangement, believable tactile detail, simple composition, restrained warm residential palette. No people, legible writing, logos or watermarks. Illustrative material study, no project specifications.
+
+**Contact Arrival**
+
+Saved as `public/images/contact-arrival.webp`.
+
+Use case: photorealistic-natural. Wide architectural editorial photograph for a South Delhi developer’s contact page. An inviting covered residential entrance with a dark walnut entry door, pale honed sandstone walls, a bronze planter and muted olive foliage in warm indirect sunlight. Capture a quiet eye-level approach with a naturally lit threshold, compelling geometry, beautiful believable materials, and room to crop to a shallow wide web panel. No people, text, signage, logos or watermarks. Architectural concept only, no actual address or office.
+
+**Visit Living**
+
+Saved as `public/images/visit-living.webp`.
+
+Use case: photorealistic-natural. Wide architectural editorial image for a residential visit booking page in South Delhi. View through wide walnut doors into a warmly lit, contemporary demonstration drawing room with understated cream linen, muted olive textiles, warm brown joinery, subtle brass detail and a distant window with daylight. An inviting sense of arrival, friendly human-scale layout, crisp realistic materials and cinematic depth. Compose for a shallow wide crop. No people, text, logos or watermarks. Illustrative concept only, no actual show property.
+

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { residencePath, residences } from "@/lib/residences";
+import { PhotoFrame } from "./photo-frame";
 
 const filters = [
   { type: "all", label: "All homes" },
@@ -32,17 +33,27 @@ export function ResidenceDirectory() {
       <ul className="residence-list" key={filter} data-filter-results>
         {shown.map((residence) => (
           <li key={residence.slug}>
-            <Link className="residence-row" href={residencePath(residence.slug)}>
-              <div className="row-name">
-                <h3>{residence.name}</h3>
-                <span>{residence.type}</span>
+            <Link
+              className="residence-card"
+              href={residencePath(residence.slug)}
+              aria-labelledby={"card-" + residence.slug}
+              aria-describedby={"card-type-" + residence.slug + " card-place-" + residence.slug + " card-facts-" + residence.slug}
+            >
+              <PhotoFrame
+                photo={residence.photos[0]}
+                className="residence-card-image"
+                sizes="(max-width: 650px) 100vw, (max-width: 1000px) 50vw, 33vw"
+              />
+              <div className="residence-card-copy">
+                <p className="residence-card-type" id={"card-type-" + residence.slug}>{residence.type}</p>
+                <h3 id={"card-" + residence.slug}>{residence.name}</h3>
+                <p id={"card-place-" + residence.slug}>{residence.neighbourhood}</p>
+                <dl className="residence-card-facts" id={"card-facts-" + residence.slug}>
+                  <div><dt>Configuration</dt><dd>{residence.configuration}</dd></div>
+                  <div><dt>Published area</dt><dd>{residence.area}</dd></div>
+                </dl>
+                <span className="text-link" aria-hidden="true">View residence</span>
               </div>
-              <span className="row-place">{residence.neighbourhood}</span>
-              <span className="row-rooms">
-                {residence.configuration}
-                <span className="row-area">{residence.area}</span>
-              </span>
-              <span className="row-action" aria-hidden="true">View details</span>
             </Link>
           </li>
         ))}

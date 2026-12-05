@@ -149,22 +149,44 @@
     animation: none;
   }
 
-  .residence-row {
+  .residence-card {
     transition:
-      background-color .22s var(--ease-interaction),
-      box-shadow .22s var(--ease-interaction);
+      border-color .24s var(--ease-interaction),
+      translate .28s var(--ease-interaction),
+      box-shadow .28s var(--ease-interaction);
   }
 
-  .residence-row:is(:hover, :focus-visible) {
-    box-shadow: inset 2px 0 var(--brass);
+  .residence-card:focus-visible {
+    box-shadow: 0 .5rem 1.35rem rgb(41 25 16 / 14%);
   }
 
-  .row-action {
-    transition: translate .22s var(--ease-interaction);
+  .gallery-slide {
+    scale: 1.04;
+    transition:
+      scale .6s var(--ease-arrival),
+      opacity .48s var(--ease-arrival);
   }
 
-  .residence-row:is(:hover, :focus-visible) .row-action {
-    translate: 3px 0;
+  .gallery-slide[data-active="true"] {
+    scale: 1;
+  }
+
+  .gallery-thumbnails button {
+    transition:
+      background-color .23s var(--ease-interaction),
+      border-color .23s var(--ease-interaction);
+  }
+
+  .gallery-dialog[open] {
+    animation: content-arrival .35s var(--ease-arrival) both;
+  }
+
+  .gallery-dialog[open]::backdrop {
+    animation: viewer-backdrop .3s var(--ease-arrival) both;
+  }
+
+  .photo-frame[data-arrive] img {
+    animation: editorial-framing 1.15s var(--ease-arrival);
   }
 
   .faq-toggle::after {
@@ -264,12 +286,17 @@
       animation: button-light .62s var(--ease-interaction);
     }
 
-    :is(.featured-image, .about-image, .project-image) img {
+    .photo-frame img {
       transition: scale .7s var(--ease-arrival);
     }
 
-    :is(.featured-image, .about-image, .project-image):hover img {
-      scale: 1.045;
+    .photo-frame:hover img, .residence-card:hover img {
+      scale: 1.055;
+    }
+
+    .residence-card:hover {
+      translate: 0 -4px;
+      box-shadow: 0 .6rem 1.5rem rgb(41 25 16 / 14%);
     }
 
     .contact-card a svg {
@@ -371,4 +398,14 @@
 @keyframes reading-progress {
   from { scale: 0 1; }
   to { scale: 1 1; }
+}
+
+@keyframes editorial-framing {
+  from { scale: 1.09; }
+  to { scale: 1; }
+}
+
+@keyframes viewer-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

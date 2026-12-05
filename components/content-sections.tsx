@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { SitePhoto } from "@/lib/photos";
+import { PhotoFrame } from "./photo-frame";
 
 type Action = { href: string; label: string };
 
@@ -7,6 +9,7 @@ export type Detail = {
   title: string;
   description: string;
   action?: Action;
+  photo?: SitePhoto;
 };
 
 export type Question = { question: string; answer: string };
@@ -40,8 +43,9 @@ export function ContentSection({
 export function DetailGrid({ items }: { items: readonly Detail[] }) {
   return (
     <ul className="detail-grid">
-      {items.map(({ title, description, action }) => (
+      {items.map(({ title, description, action, photo }) => (
         <li key={title} data-reveal>
+          {photo && <PhotoFrame photo={photo} className="detail-photo" sizes="(max-width: 650px) 100vw, 33vw" />}
           <h3>{title}</h3>
           <p>{description}</p>
           {action && <Link className="text-link" href={action.href}>{action.label}</Link>}

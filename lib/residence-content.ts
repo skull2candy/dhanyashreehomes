@@ -3,7 +3,6 @@ import type { Detail, Question } from "@/components/content-sections";
 type ResidenceContent = {
   overviewTitle: string;
   overview: readonly string[];
-  illustration?: { src: string; alt: string };
   layout: readonly Detail[];
   locationIntro: string;
   location: readonly Detail[];
@@ -49,10 +48,6 @@ export const residenceContent: Record<string, ResidenceContent> = {
       "The published features include a modular kitchen, integrated storage and dedicated service areas. The second bedroom can serve as a bedroom or work space depending on your needs and the room’s dimensions. Ask to see where foldaway storage, a workstation or a full-size bed would fit.",
       "Quartz also lists covered parking and round-the-clock security. Take a few minutes to walk the full arrival route on your visit, from the road and parking area to the floor, including the route you would use with groceries or deliveries.",
     ],
-    illustration: {
-      src: "/images/quartz-interior.webp",
-      alt: "Illustrative compact living and dining room with an open kitchen and walnut cabinetry",
-    },
     layout: [
       { title: "Open kitchen and dining", description: "Check the length of the worktop, the location of the hob and sink, and whether there is still a clear route through the room with dining chairs pulled out. Ask which modular cabinets and fittings come with the floor." },
       { title: "A flexible second room", description: "Check the distance from the bedroom door to the window and see where a bed, desk or wardrobe could go. If the room may serve two uses, bring measurements for the furniture you want it to hold." },
@@ -83,10 +78,6 @@ export const residenceContent: Record<string, ResidenceContent> = {
       "The project highlights high ceilings, premium joinery, private terrace and balcony spaces, and dedicated staff quarters and utility areas. The connection between the living room and outdoor space is important to see in person, especially if you plan to use the terrace for meals or family gatherings.",
       "Shantikunj is an established South Delhi location in the project’s portfolio. When comparing a larger home, consider the building entrance, routes from parking, and the practical separation between family rooms, service spaces and outdoor areas.",
     ],
-    illustration: {
-      src: "/images/aralias-interior.webp",
-      alt: "Illustrative drawing room with tall doors opening to a planted terrace",
-    },
     layout: [
       { title: "Four bedrooms and shared rooms", description: "Use the floor plan to identify which bedroom would work for guests, extended family or a dedicated study. Compare the room sizes and their routes to bathrooms and gathering spaces before deciding how to use each room." },
       { title: "Private terrace and balconies", description: "The project highlights private outdoor spaces. Confirm which areas are associated with the floor you are viewing, where the access doors sit, and how much space remains for seating, planters and clear circulation." },
@@ -117,10 +108,6 @@ export const residenceContent: Record<string, ResidenceContent> = {
       "The project lists modern fittings, quality hardware and sanitary ware, and covered parking with round-the-clock security. If the kitchen is a priority, compare the available plans for working surfaces, dining access and the locations of service or appliance points.",
       "Because the portfolio gives a range of areas for the same bedroom count, look at the individual plans to learn where the extra space goes. Compare the seating area, bedroom dimensions and usable storage in each layout before narrowing the shortlist.",
     ],
-    illustration: {
-      src: "/images/emporia-interior.webp",
-      alt: "Illustrative airy drawing and dining room with a walnut table and fitted storage",
-    },
     layout: [
       { title: "Living and dining", description: "Compare where the windows sit and how the proposed dining area connects with the kitchen. Check the clear routes around your intended furniture arrangement and whether there is room for a quiet seat away from the main circulation." },
       { title: "Three practical bedrooms", description: "Decide which room would be used for children, guests, work or storage. Check each room’s wall lengths and window position to see if your intended bed, desk and wardrobe fit without losing access." },
@@ -151,10 +138,6 @@ export const residenceContent: Record<string, ResidenceContent> = {
       "The building highlights include a community lounge, children’s play area, secure basement parking and CCTV. Lifts, well-lit corridors and LED lighting are also listed. You can review the route to these areas when comparing a home at Midtown with another apartment.",
       "For a smaller plan, look closely at where larger furniture goes, how the front door opens into the home, and whether a work setup fits alongside everyday seating. For a larger plan, check how the extra bedroom affects shared living space and storage.",
     ],
-    illustration: {
-      src: "/images/midtown-interior.webp",
-      alt: "Illustrative compact apartment with a quiet work nook and olive upholstery",
-    },
     layout: [
       { title: "Two or three bedrooms", description: "Start with the rooms you know you will use regularly. Compare the size and position of the second and third bedrooms with the shape of the living room so you can weigh an additional room against the space you share every day." },
       { title: "Shared amenities", description: "The project lists a community lounge and a children’s play area. Ask where those spaces are located, what they contain, and how residents reach them from the entrance and their floor." },

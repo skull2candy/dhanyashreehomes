@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
+import { PhotoFrame } from "@/components/photo-frame";
+import { sitePhotos } from "@/lib/photos";
+import { featuredResidence, findResidence } from "@/lib/residences";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,15 +29,7 @@ export default function AboutPage() {
             </p>
             <Link className="text-link" href="/residences/">Explore our residences</Link>
           </div>
-          <figure className="about-image" data-arrive>
-            <Image
-              src="/images/interior.webp"
-              alt="Illustrative living room with limestone floors, walnut joinery and views into a leafy courtyard"
-              fill
-              sizes="(max-width: 800px) 100vw, 44vw"
-            />
-            <figcaption className="photo-caption">Interior inspiration</figcaption>
-          </figure>
+          <PhotoFrame photo={sitePhotos.about} className="about-image" motion="arrive" />
         </div>
       </section>
 
@@ -61,11 +55,14 @@ export default function AboutPage() {
       </ContentSection>
 
       <ContentSection id="design-approach" title={<>What we look for <em>in a home</em></>} tone="cream">
-        <DetailGrid items={[
-          { title: "Rooms that work together", description: "How a kitchen connects to dining space and how bedrooms sit away from the main living area can have a big effect on everyday use. Start with those connections when you look at an open plan or a larger independent floor." },
-          { title: "Light and a connection to the outdoors", description: "Window position, balcony access and the orientation of living spaces affect when and how you use each room. At Magnolia’s and The Aralias, private and shared outdoor spaces offer two different ways to extend living beyond the interior." },
-          { title: "Practical details you can see", description: "Storage, utility areas, kitchen fittings and the route through the building are worth looking at early. During a viewing, ask to see the features that make the home feel comfortable on an ordinary day." },
-        ]} />
+        <div className="design-story">
+          <PhotoFrame photo={sitePhotos.materials} className="materials-photo" motion="reveal" />
+          <DetailGrid items={[
+            { title: "Rooms that work together", description: "How a kitchen connects to dining space and how bedrooms sit away from the main living area can have a big effect on everyday use. Start with those connections when you look at an open plan or a larger independent floor." },
+            { title: "Light and a connection to the outdoors", description: "Window position, balcony access and the orientation of living spaces affect when and how you use each room. At Magnolia’s and The Aralias, private and shared outdoor spaces offer two different ways to extend living beyond the interior." },
+            { title: "Practical details you can see", description: "Storage, utility areas, kitchen fittings and the route through the building are worth looking at early. During a viewing, ask to see the features that make the home feel comfortable on an ordinary day." },
+          ]} />
+        </div>
       </ContentSection>
 
       <ContentSection
@@ -74,9 +71,9 @@ export default function AboutPage() {
         intro="These three residences show how the portfolio responds to different needs and neighbourhoods."
       >
         <DetailGrid items={[
-          { title: "Magnolia’s of Chattarpur", description: "Open lounges, balconies and shared rooftop spaces support indoor and outdoor living. The breadth of configurations also lets buyers compare different bedroom counts without changing location.", action: { href: "/residences/magnolias-chattarpur/", label: "Explore Magnolia’s" } },
-          { title: "Dhanyashree Quartz", description: "An open kitchen and living area work alongside integrated storage in this two-bedroom Vasant Kunj floor. Its plan is worth reviewing if you keep weekday routines close to the kitchen and dining area.", action: { href: "/residences/dhanyashree-quartz/", label: "Explore Quartz" } },
-          { title: "The Aralias of Dhanyashree", description: "A four-bedroom Shantikunj floor pairs generous height and private outdoor areas with dedicated utility and staff spaces, supporting different household routines within a larger home.", action: { href: "/residences/aralias-of-dhanyashree/", label: "Explore The Aralias" } },
+          { title: "Magnolia’s of Chattarpur", photo: featuredResidence.photos[0], description: "Open lounges, balconies and shared rooftop spaces support indoor and outdoor living. The breadth of configurations also lets buyers compare different bedroom counts without changing location.", action: { href: "/residences/magnolias-chattarpur/", label: "Explore Magnolia’s" } },
+          { title: "Dhanyashree Quartz", photo: findResidence("dhanyashree-quartz")?.photos[1], description: "An open kitchen and living area work alongside integrated storage in this two-bedroom Vasant Kunj floor. Its plan is worth reviewing if you keep weekday routines close to the kitchen and dining area.", action: { href: "/residences/dhanyashree-quartz/", label: "Explore Quartz" } },
+          { title: "The Aralias of Dhanyashree", photo: findResidence("aralias-of-dhanyashree")?.photos[0], description: "A four-bedroom Shantikunj floor pairs generous height and private outdoor areas with dedicated utility and staff spaces, supporting different household routines within a larger home.", action: { href: "/residences/aralias-of-dhanyashree/", label: "Explore The Aralias" } },
         ]} />
       </ContentSection>
 

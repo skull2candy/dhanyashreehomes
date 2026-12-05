@@ -1,3 +1,5 @@
+import type { SitePhoto } from "./photos";
+
 export type Residence = {
   slug: string;
   name: string;
@@ -7,7 +9,7 @@ export type Residence = {
   area: string;
   description: string;
   highlights: readonly string[];
-  image?: { src: string; alt: string };
+  photos: readonly [SitePhoto, ...SitePhoto[]];
 };
 
 export const residences: readonly Residence[] = [
@@ -26,10 +28,20 @@ export const residences: readonly Residence[] = [
       "Secure basement parking and concierge services",
       "Marble flooring and installed smart-home controls",
     ],
-    image: {
-      src: "/images/magnolias.webp",
-      alt: "Architectural rendering of the Magnolia’s of Chattarpur facade and balconies",
-    },
+    photos: [
+      {
+        src: "/images/magnolias.webp",
+        alt: "Architectural rendering of the Magnolia’s of Chattarpur facade and balconies",
+        title: "Building exterior",
+        caption: "Project rendering",
+      },
+      {
+        src: "/images/magnolias-rooftop.webp",
+        alt: "An illustrative landscaped rooftop with cream stone planters, greenery and seating",
+        title: "Rooftop gardens",
+        caption: "Illustrative rooftop concept",
+      },
+    ],
   },
   {
     slug: "dhanyashree-quartz",
@@ -45,6 +57,20 @@ export const residences: readonly Residence[] = [
       "Modular kitchen and integrated storage",
       "Covered parking and 24-hour security",
       "Access to local parks, shops and transport",
+    ],
+    photos: [
+      {
+        src: "/images/quartz-interior.webp",
+        alt: "An illustrative compact living and dining room with an open kitchen and walnut cabinetry",
+        title: "Open-plan living",
+        caption: "Illustrative interior concept",
+      },
+      {
+        src: "/images/quartz-kitchen.webp",
+        alt: "An illustrative modular kitchen with walnut storage and sunlit stone worktops",
+        title: "Modular kitchen",
+        caption: "Illustrative kitchen concept",
+      },
     ],
   },
   {
@@ -62,6 +88,20 @@ export const residences: readonly Residence[] = [
       "Dedicated staff quarters and utility areas",
       "Established residential neighbourhood with green cover",
     ],
+    photos: [
+      {
+        src: "/images/aralias-interior.webp",
+        alt: "An illustrative drawing room with tall doors opening to a planted terrace",
+        title: "Drawing room",
+        caption: "Illustrative interior concept",
+      },
+      {
+        src: "/images/aralias-terrace.webp",
+        alt: "An illustrative private terrace with stone paving, cream seating and leafy planting",
+        title: "Private terrace",
+        caption: "Illustrative terrace concept",
+      },
+    ],
   },
   {
     slug: "dhanyashree-emporia",
@@ -78,6 +118,20 @@ export const residences: readonly Residence[] = [
       "Covered parking and 24-hour security",
       "Local markets and parks nearby",
     ],
+    photos: [
+      {
+        src: "/images/emporia-interior.webp",
+        alt: "An illustrative airy drawing and dining room with a walnut table and fitted storage",
+        title: "Living and dining",
+        caption: "Illustrative interior concept",
+      },
+      {
+        src: "/images/emporia-bedroom.webp",
+        alt: "An illustrative daylit bedroom with warm linen and a fitted walnut wardrobe",
+        title: "Bedroom and storage",
+        caption: "Illustrative bedroom concept",
+      },
+    ],
   },
   {
     slug: "dhanyashree-midtown",
@@ -93,6 +147,20 @@ export const residences: readonly Residence[] = [
       "Secure basement parking and CCTV",
       "Lifts and well-lit common areas",
       "LED lighting and low-maintenance exterior finishes",
+    ],
+    photos: [
+      {
+        src: "/images/midtown-interior.webp",
+        alt: "An illustrative compact apartment with a quiet work nook and olive upholstery",
+        title: "Compact living",
+        caption: "Illustrative interior concept",
+      },
+      {
+        src: "/images/midtown-lounge.webp",
+        alt: "An illustrative community lounge with olive chairs and a shared timber table",
+        title: "Community lounge",
+        caption: "Illustrative shared-space concept",
+      },
     ],
   },
 ];

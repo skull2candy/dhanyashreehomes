@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
+import { PhotoFrame } from "@/components/photo-frame";
+import { ResidenceGallery } from "@/components/residence-gallery";
 import { residenceContent } from "@/lib/residence-content";
 import { findResidence, residenceBookingPath, residencePath, residences } from "@/lib/residences";
 
 type ResidencePageProps = { params: Promise<{ slug: string }> };
 
 const sections = [
+  { id: "gallery", label: "Photos" },
   { id: "overview", label: "Overview" },
   { id: "layout", label: "Layout and features" },
   { id: "neighbourhood", label: "Neighbourhood" },
@@ -24,7 +26,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: ResidencePageProps): Promise<Metadata> {
   const residence = findResidence((await params).slug);
   if (!residence) notFound();
-  const image = residence.image ?? residenceContent[residence.slug].illustration;
+  const photo = residence.photos[0];
 
   return {
     title: residence.name,
@@ -33,7 +35,7 @@ export async function generateMetadata({ params }: ResidencePageProps): Promise<
     openGraph: {
       title: residence.name + " | Dhanyashree Homes",
       description: residence.description,
-      ...(image && { images: [{ url: image.src, alt: image.alt }] }),
+      images: [{ url: photo.src, alt: photo.alt }],
     },
   };
 }
@@ -42,7 +44,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
   const residence = findResidence((await params).slug);
   if (!residence) notFound();
   const content = residenceContent[residence.slug];
-  const image = residence.image ?? content.illustration;
+  const detailPhoto = residence.photos[1];
   const visitHref = residenceBookingPath(residence.slug);
   const otherResidences = residences.filter(({ slug }) => slug !== residence.slug);
   const nearby = otherResidences.filter(({ neighbourhood }) => neighbourhood === residence.neighbourhood);
@@ -50,23 +52,28 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
 
   return (
     <main id="main-content">
-      <section className="project-header" aria-labelledby="project-title">
+      <section className="project-header project-visual-header" aria-labelledby="project-title">
         <div className="frame">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link href="/residences/">Residences</Link><span aria-hidden="true">/</span>
             <span aria-current="page">{residence.name}</span>
           </nav>
-          <div className="project-heading" key={residence.slug} data-enter>
-            <p className="eyebrow"><MapPin size={17} aria-hidden="true" />{residence.neighbourhood}</p>
-            <h1 id="project-title">{residence.name}</h1>
-            <p>{residence.description}</p>
-            <Link className="button button-cream" href={visitHref}>Book a visit</Link>
+          <div className="project-header-layout">
+            <div>
+              <div className="project-heading" key={residence.slug} data-enter>
+                <p className="eyebrow"><MapPin size={17} aria-hidden="true" />{residence.neighbourhood}</p>
+                <h1 id="project-title">{residence.name}</h1>
+                <p>{residence.description}</p>
+                <Link className="button button-cream" href={visitHref}>Book a visit</Link>
+              </div>
+              <dl className="project-facts" data-enter>
+                <div><dt>Residence type</dt><dd>{residence.type}</dd></div>
+                <div><dt>Configuration</dt><dd>{residence.configuration}</dd></div>
+                <div><dt>Area</dt><dd>{residence.area}</dd></div>
+              </dl>
+            </div>
+            <ResidenceGallery key={residence.slug} name={residence.name} photos={residence.photos} />
           </div>
-          <dl className="project-facts" data-enter>
-            <div><dt>Residence type</dt><dd>{residence.type}</dd></div>
-            <div><dt>Configuration</dt><dd>{residence.configuration}</dd></div>
-            <div><dt>Area</dt><dd>{residence.area}</dd></div>
-          </dl>
         </div>
       </section>
 
@@ -74,24 +81,26 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         {sections.map(({ id, label }) => <a href={"#" + id} key={id}>{label}</a>)}
       </nav>
 
-      <section className="frame project-details project-overview" data-has-image={Boolean(image)} aria-labelledby="overview">
-        {image && (
-          <figure className="project-image" data-reveal>
-            <Image src={image.src} alt={image.alt} fill sizes="(max-width: 800px) 100vw, 52vw" />
-            <figcaption className="photo-caption">{residence.image ? "Project rendering" : "Illustrative interior concept"}</figcaption>
-          </figure>
-        )}
-        <div className="project-highlights editorial-prose" data-reveal>
+      <section className="frame project-details project-overview" aria-labelledby="overview">
+        <div data-reveal>
+          <p className="eyebrow">Residence overview</p>
           <h2 id="overview">{content.overviewTitle}</h2>
+        </div>
+        <div className="project-highlights editorial-prose" data-reveal>
           {content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>
 
       <ContentSection id="layout" title={<>Layout and <em>features</em></>} tone="cream">
-        <ul className="project-feature-list" data-reveal>
-          {residence.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-        </ul>
-        <DetailGrid items={content.layout} />
+        <div className={detailPhoto ? "design-story" : undefined}>
+          {detailPhoto && <PhotoFrame photo={detailPhoto} className="project-amenity-photo" motion="reveal" />}
+          <div>
+            <ul className="project-feature-list" data-reveal>
+              {residence.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+            </ul>
+            <DetailGrid items={content.layout} />
+          </div>
+        </div>
       </ContentSection>
 
       <ContentSection id="neighbourhood" title={<>Explore the <em>neighbourhood</em></>} intro={content.locationIntro}>
@@ -113,6 +122,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         <DetailGrid items={related.map((project) => ({
           title: project.name,
           description: [project.neighbourhood, project.configuration, project.area].join(" · "),
+          photo: project.photos[0],
           action: { href: residencePath(project.slug), label: "View " + project.name },
         }))} />
       </ContentSection>

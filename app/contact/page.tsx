@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
+import { PhotoFrame } from "@/components/photo-frame";
 import { contact, whatsappLink } from "@/lib/contact";
+import { sitePhotos } from "@/lib/photos";
+import { featuredResidence } from "@/lib/residences";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,11 +20,14 @@ export default function ContactPage() {
     <main id="main-content">
       <section className="visit-section" aria-labelledby="contact-title">
         <div className="frame visit-layout">
-          <div className="visit-intro" data-enter>
-            <p className="eyebrow">Sales enquiries</p>
-            <h1 id="contact-title">Contact <em>our team.</em></h1>
-            <p>Ask about floor plans, pricing or current availability at any of our residences.</p>
-            <Link className="button button-brown" href="/book-a-visit/">Book a visit</Link>
+          <div className="visit-story">
+            <div className="visit-intro" data-enter>
+              <p className="eyebrow">Sales enquiries</p>
+              <h1 id="contact-title">Contact <em>our team.</em></h1>
+              <p>Ask about floor plans, pricing or current availability at any of our residences.</p>
+              <Link className="button button-brown" href="/book-a-visit/">Book a visit</Link>
+            </div>
+            <PhotoFrame photo={sitePhotos.contact} className="visit-photo" motion="arrive" />
           </div>
           <address className="contact-card" data-enter>
             <a href={contact.phoneLink}>
@@ -50,9 +56,9 @@ export default function ContactPage() {
         intro="A project name and a few details about what you need will help the team answer your enquiry."
       >
         <DetailGrid items={[
-          { title: "Floor plans and specifications", description: "Tell us which residence and bedroom configuration you are considering. Request dimensioned plans, the area breakdown, and specifications for the kitchen, bathrooms or building features you want to compare." },
-          { title: "Pricing and availability", description: "Ask which units are available to view and request a current written price breakdown for your preferred configuration. If a balcony, floor level or parking arrangement matters to you, mention it as part of the enquiry." },
-          { title: "Appointments and directions", description: "Share the project you want to visit, a preferred day and the approximate time you can arrive. Ask for the project entrance, entry instructions and visitor parking so you can plan your journey.", action: { href: "/book-a-visit/", label: "Request an appointment" } },
+          { title: "Floor plans and specifications", photo: sitePhotos.materials, description: "Tell us which residence and bedroom configuration you are considering. Request dimensioned plans, the area breakdown, and specifications for the kitchen, bathrooms or building features you want to compare." },
+          { title: "Pricing and availability", photo: featuredResidence.photos[0], description: "Ask which units are available to view and request a current written price breakdown for your preferred configuration. If a balcony, floor level or parking arrangement matters to you, mention it as part of the enquiry." },
+          { title: "Appointments and directions", photo: sitePhotos.visit, description: "Share the project you want to visit, a preferred day and the approximate time you can arrive. Ask for the project entrance, entry instructions and visitor parking so you can plan your journey.", action: { href: "/book-a-visit/", label: "Request an appointment" } },
         ]} />
       </ContentSection>
 

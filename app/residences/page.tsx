@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { FeaturedResidence } from "@/components/featured-residence";
+import { PhotoFrame } from "@/components/photo-frame";
 import { ResidenceDirectory } from "@/components/residence-directory";
+import { sitePhotos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Residences in South Delhi",
@@ -20,6 +22,8 @@ export default function ResidencesPage() {
           </div>
           <p>Compare five South Delhi addresses by residence type, bedroom count and published area.</p>
         </div>
+
+        <PhotoFrame photo={sitePhotos.portfolio} className="portfolio-landscape" sizes="100vw" motion="arrive" />
 
         <nav className="section-nav" aria-label="On this page">
           <a href="#portfolio">Directory</a>

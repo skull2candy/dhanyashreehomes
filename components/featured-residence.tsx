@@ -1,21 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import { featuredResidence, residencePath } from "@/lib/residences";
+import { PhotoFrame } from "./photo-frame";
 
 export function FeaturedResidence() {
   return (
     <article className="featured">
-      <figure className="featured-image" data-reveal>
-        {featuredResidence.image && (
-          <Image
-            src={featuredResidence.image.src}
-            alt={featuredResidence.image.alt}
-            fill
-            sizes="(max-width: 800px) 100vw, 54vw"
-          />
-        )}
-        <figcaption className="photo-caption">Project rendering</figcaption>
-      </figure>
+      <PhotoFrame photo={featuredResidence.photos[0]} className="featured-image" motion="reveal" />
       <div className="featured-content" data-reveal>
         <p className="eyebrow">Featured residence</p>
         <h3>{featuredResidence.name}</h3>

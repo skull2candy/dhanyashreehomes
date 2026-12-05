@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { FeaturedResidence } from "@/components/featured-residence";
+import { featuredResidence, findResidence } from "@/lib/residences";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -58,9 +59,9 @@ export default function HomePage() {
         tone="cream"
       >
         <DetailGrid items={[
-          { title: "Chattarpur", description: "Magnolia’s offers two-, three- and four-bedroom apartments. Start here if you want to compare balcony space, shared rooftop amenities and several bedroom configurations at one address.", action: { href: "/residences/magnolias-chattarpur/", label: "Explore Magnolia’s" } },
-          { title: "Vasant Kunj", description: "Dhanyashree Quartz is a two-bedroom independent floor with an open kitchen, fitted storage and covered parking. Review the layout if you want to see how a smaller home uses its living and dining space.", action: { href: "/residences/dhanyashree-quartz/", label: "Explore Quartz" } },
-          { title: "Shantikunj", description: "Compare the larger four-bedroom Aralias floors, three-bedroom Emporia apartments, and compact two- and three-bedroom Midtown plans within the same locality.", action: { href: "/residences/#neighbourhoods", label: "Compare the neighbourhoods" } },
+          { title: "Chattarpur", photo: featuredResidence.photos[1], description: "Magnolia’s offers two-, three- and four-bedroom apartments. Start here if you want to compare balcony space, shared rooftop amenities and several bedroom configurations at one address.", action: { href: "/residences/magnolias-chattarpur/", label: "Explore Magnolia’s" } },
+          { title: "Vasant Kunj", photo: findResidence("dhanyashree-quartz")?.photos[0], description: "Dhanyashree Quartz is a two-bedroom independent floor with an open kitchen, fitted storage and covered parking. Review the layout if you want to see how a smaller home uses its living and dining space.", action: { href: "/residences/dhanyashree-quartz/", label: "Explore Quartz" } },
+          { title: "Shantikunj", photo: findResidence("aralias-of-dhanyashree")?.photos[1], description: "Compare the larger four-bedroom Aralias floors, three-bedroom Emporia apartments, and compact two- and three-bedroom Midtown plans within the same locality.", action: { href: "/residences/#neighbourhoods", label: "Compare the neighbourhoods" } },
         ]} />
       </ContentSection>
 

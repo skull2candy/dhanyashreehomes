@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
+import { PhotoFrame } from "@/components/photo-frame";
 import { VisitForm } from "@/components/visit-form";
+import { sitePhotos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Book a Visit",
@@ -15,11 +17,14 @@ export default function BookVisitPage() {
     <main id="main-content">
       <section className="visit-section" aria-labelledby="visit-title">
         <div className="frame visit-layout">
-          <div className="visit-intro" data-enter>
-            <p className="eyebrow">Private appointments</p>
-            <h1 id="visit-title">Come see it <em>for yourself.</em></h1>
-            <p>Choose a residence and let us know when you’d like to visit. Our team can help arrange a time.</p>
-            <Link className="text-link" href="/contact/">Find other ways to get in touch</Link>
+          <div className="visit-story">
+            <div className="visit-intro" data-enter>
+              <p className="eyebrow">Private appointments</p>
+              <h1 id="visit-title">Come see it <em>for yourself.</em></h1>
+              <p>Choose a residence and let us know when you’d like to visit. Our team can help arrange a time.</p>
+              <Link className="text-link" href="/contact/">Find other ways to get in touch</Link>
+            </div>
+            <PhotoFrame photo={sitePhotos.visit} className="visit-photo" motion="arrive" />
           </div>
           <div id="request-visit">
             <Suspense fallback={<div className="visit-form form-loading" role="status">Loading the booking form…</div>}>
@@ -56,17 +61,20 @@ export default function BookVisitPage() {
       </ContentSection>
 
       <ContentSection id="after-the-viewing" title={<>After you’ve <em>seen the home</em></>}>
-        <div className="editorial-prose wide-prose" data-reveal>
-          <p>
-            Compare what you saw with the written plan and specifications. Note the rooms you would use most
-            and how the spaces you share with other residents would fit into your day. If you visited several
-            floors, record the unit or floor number alongside each set of notes.
-          </p>
-          <p>
-            Follow up on questions about the plans, finishes, parking or available units with the person who
-            arranged the viewing. If another configuration may suit you, ask to see its plan or arrange a second
-            visit focused on the details you want to check.
-          </p>
+        <div className="design-story">
+          <PhotoFrame photo={sitePhotos.materials} motion="reveal" />
+          <div className="editorial-prose wide-prose" data-reveal>
+            <p>
+              Compare what you saw with the written plan and specifications. Note the rooms you would use most
+              and how the spaces you share with other residents would fit into your day. If you visited several
+              floors, record the unit or floor number alongside each set of notes.
+            </p>
+            <p>
+              Follow up on questions about the plans, finishes, parking or available units with the person who
+              arranged the viewing. If another configuration may suit you, ask to see its plan or arrange a second
+              visit focused on the details you want to check.
+            </p>
+          </div>
         </div>
       </ContentSection>
 
