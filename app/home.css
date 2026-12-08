@@ -23,10 +23,10 @@
 .home-hero-layout {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
   align-items: center;
   gap: clamp(2.4rem, 5.2vw, 5.4rem);
-  padding-block: clamp(3rem, 6.4vw, 6.25rem);
+  padding-block: clamp(3rem, 6.2vw, 6rem);
 }
 
 .home-hero-copy .eyebrow {
@@ -35,8 +35,8 @@
 
 .home-hero-copy h1 {
   margin-block: .22em .24em;
-  font-size: clamp(3.45rem, 6.1vw, 7.05rem);
-  line-height: .93;
+  font-size: clamp(3.3rem, 5.8vw, 6.65rem);
+  line-height: .94;
 }
 
 .home-hero-copy h1 em, .home h2 em {
@@ -49,9 +49,9 @@
 }
 
 .home-hero-copy > p:not(.eyebrow) {
-  max-width: 37ch;
+  max-width: 40ch;
   color: var(--cream);
-  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  font-size: clamp(1rem, 1.38vw, 1.15rem);
 }
 
 .home-actions {
@@ -70,7 +70,33 @@
   flex: none;
 }
 
-/* Hero Architectural Frame */
+.home-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 2.25rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgb(242 226 201 / 20%);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-hero-stats dt {
+  color: var(--brass);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.home-hero-stats dd {
+  margin-top: .22rem;
+  color: var(--ivory);
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 1.8vw, 1.45rem);
+  line-height: 1.15;
+}
+
+/* Hero Editorial Frame */
 .home-hero-figure {
   position: relative;
   overflow: hidden;
@@ -83,7 +109,7 @@
 
 .home-hero-image {
   position: relative;
-  aspect-ratio: 1.44;
+  aspect-ratio: 1.12;
   overflow: hidden;
   border-radius: 2px;
   background: #483d34;
@@ -91,7 +117,7 @@
 
 .home-hero-image img {
   object-fit: cover;
-  object-position: center 53%;
+  object-position: center 55%;
 }
 
 .home-hero-figure figcaption {
@@ -127,7 +153,7 @@
 
 .home-hero-figure figcaption strong {
   display: block;
-  font: 500 clamp(1.35rem, 2.3vw, 1.95rem) / 1.06 var(--font-display);
+  font: 500 clamp(1.3rem, 2.15vw, 1.85rem) / 1.06 var(--font-display);
 }
 
 .home-hero-figure figcaption a > div span {
@@ -154,7 +180,7 @@
   color: #231a15;
 }
 
-/* Quick-Links Architectural Index Bar */
+/* Quick-Links Orientation Bar */
 .home-quick-links {
   border-block: 1px solid var(--line);
   background: var(--surface-warm);
@@ -173,7 +199,7 @@
   align-content: center;
   align-items: center;
   gap: .3rem .85rem;
-  min-height: 6.9rem;
+  min-height: 6.75rem;
   padding: 1rem clamp(.75rem, 2.2vw, 2rem);
   text-decoration: none;
 }
@@ -224,7 +250,7 @@
 
 .home-quick-inner strong {
   grid-column: 1;
-  font: 500 clamp(1.38rem, 2.35vw, 2.15rem) / 1.08 var(--font-display);
+  font: 500 clamp(1.35rem, 2.25vw, 2.05rem) / 1.08 var(--font-display);
 }
 
 .home-quick-inner a:is(:hover, :focus-visible) strong {
@@ -240,8 +266,75 @@
 }
 
 /* Section spacing */
-.home-projects, .home-layouts, .home-viewing {
+.home-philosophy, .home-projects, .home-layouts, .home-viewing {
   padding-block: clamp(3.75rem, 7.6vw, 7rem);
+}
+
+/* Brand Philosophy & Craft Band */
+.home-philosophy {
+  background: var(--ivory);
+}
+
+.home-philosophy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(2rem, 5.8vw, 5.75rem);
+}
+
+.home-materials-frame {
+  aspect-ratio: 4 / 4.6;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 1.4rem 3rem rgb(65 38 31 / 11%);
+}
+
+.home-philosophy-copy h2 {
+  margin-block: .24em .28em;
+  font-size: clamp(2.75rem, 5.1vw, 4.95rem);
+}
+
+.home-philosophy-copy h2 em {
+  color: var(--olive);
+}
+
+.home-philosophy-lead {
+  max-width: 48ch;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+.home-philosophy-pillars {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.85rem;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.home-philosophy-pillars li {
+  display: grid;
+  gap: .2rem;
+  padding-left: 1.15rem;
+  border-left: 2px solid var(--brass);
+}
+
+.home-philosophy-pillars strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.home-philosophy-pillars span {
+  color: var(--ink-muted);
+  font-size: .95rem;
+}
+
+/* Selected Projects Band (Cream) */
+.home-projects {
+  background: var(--surface-warm);
+  border-block: 1px solid var(--line);
 }
 
 .home-section-heading {
@@ -264,7 +357,7 @@
   font-size: clamp(2.8rem, 5.4vw, 5.25rem);
 }
 
-.home-section-heading h2 em, .home-layouts-copy h2 em, .home-viewing-copy h2 em {
+.home-section-heading h2 em, .home-viewing-copy h2 em {
   color: var(--olive);
 }
 
@@ -272,7 +365,6 @@
   min-height: 2.75rem;
 }
 
-/* Projects Grid */
 .home-project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -375,103 +467,16 @@
   letter-spacing: .015em;
 }
 
-/* Dhanyashree Anantam Layouts Showcase */
-.home-layouts {
-  background: var(--surface-warm);
-  border-block: 1px solid var(--line);
+/* Ready to Move In Spotlight (Ivory) */
+.home-viewing {
+  background: var(--ivory);
 }
 
-.home-layouts-grid, .home-viewing-grid {
+.home-viewing-grid, .home-layouts-grid {
   display: grid;
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   align-items: center;
   gap: clamp(1.8rem, 5.4vw, 5.5rem);
-}
-
-.home-layouts-copy > h2, .home-viewing-copy > h2 {
-  margin-block: .24em .22em;
-}
-
-.home-layouts-copy > p:not(.eyebrow), .home-viewing-copy > p:not(.eyebrow) {
-  max-width: 39ch;
-  color: var(--ink-muted);
-}
-
-.home-layout-facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  margin-top: 1.75rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  background: var(--ivory);
-  font-variant-numeric: tabular-nums;
-}
-
-.home-layout-facts > div {
-  position: relative;
-  padding: 1rem 1.2rem;
-}
-
-.home-layout-facts > div::before {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: 2.2rem;
-  height: 2px;
-  background: var(--brass);
-  content: "";
-}
-
-.home-layout-facts > div + div {
-  border-left: 1px solid var(--line);
-}
-
-.home-layout-facts dt {
-  color: var(--olive);
-  font-size: .8125rem;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-}
-
-.home-layout-facts dd {
-  margin-top: .2rem;
-  font: 500 clamp(1.45rem, 2.7vw, 2.3rem) / 1.12 var(--font-display);
-}
-
-.home-layout-preview {
-  overflow: hidden;
-  padding: .6rem;
-  border: 1px solid rgb(186 145 84 / 45%);
-  border-radius: 3px;
-  background: #231a15;
-  color: var(--cream);
-  box-shadow: 0 1.6rem 3.5rem rgb(48 32 25 / 16%);
-}
-
-.home-layout-plate {
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-.home-layout-preview img {
-  width: 100%;
-  height: auto;
-}
-
-.home-layout-preview figcaption {
-  padding: .75rem .4rem .25rem;
-  font-size: .85rem;
-  color: var(--cream);
-}
-
-/* Visit Sunrise Manor Showcase */
-.home-viewing {
-  border-bottom: 1px solid var(--line);
-}
-
-.home-viewing-grid {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
 }
 
 .home-viewing-images {
@@ -511,17 +516,129 @@
   color: var(--olive);
 }
 
+.home-viewing-copy > h2, .home-layouts-copy > h2 {
+  margin-block: .24em .22em;
+}
+
+.home-viewing-copy > p:not(.eyebrow):not(.home-project-location) {
+  max-width: 39ch;
+  color: var(--ink-muted);
+}
+
+/* Upcoming Dhanyashree Anantam Band (Olive) */
+.home-layouts {
+  background:
+    radial-gradient(ellipse at 85% 15%, rgb(242 226 201 / 9%), transparent 55%),
+    var(--olive);
+  color: var(--ivory);
+  border-top: 1px solid rgb(242 226 201 / 22%);
+}
+
+.home-layouts-grid {
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+}
+
+.home-layouts-copy .eyebrow {
+  color: var(--cream);
+}
+
+.home-layouts-copy h2 em {
+  color: var(--cream);
+}
+
+.home-layouts-copy > p:not(.eyebrow) {
+  max-width: 39ch;
+  color: var(--ivory);
+}
+
+.home-layout-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1.75rem;
+  border: 1px solid rgb(242 226 201 / 32%);
+  border-radius: 2px;
+  background: rgb(35 26 21 / 28%);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-layout-facts > div {
+  position: relative;
+  padding: 1rem 1.2rem;
+}
+
+.home-layout-facts > div::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 2.2rem;
+  height: 2px;
+  background: var(--brass);
+  content: "";
+}
+
+.home-layout-facts > div + div {
+  border-left: 1px solid rgb(242 226 201 / 22%);
+}
+
+.home-layout-facts dt {
+  color: var(--cream);
+  font-size: .8125rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.home-layout-facts dd {
+  margin-top: .2rem;
+  color: var(--ivory);
+  font: 500 clamp(1.45rem, 2.7vw, 2.3rem) / 1.12 var(--font-display);
+}
+
+.home-phone-link {
+  color: var(--cream);
+}
+
+.home-layout-preview {
+  overflow: hidden;
+  padding: .6rem;
+  border: 1px solid rgb(242 226 201 / 38%);
+  border-radius: 3px;
+  background: #231a15;
+  color: var(--cream);
+  box-shadow: 0 1.6rem 3.5rem rgb(21 13 9 / 28%);
+}
+
+.home-layout-plate {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.home-layout-preview img {
+  width: 100%;
+  height: auto;
+}
+
+.home-layout-preview figcaption {
+  padding: .75rem .4rem .25rem;
+  font-size: .85rem;
+  color: var(--cream);
+}
+
 @media (max-width: 54rem) {
-  .home-hero-layout, .home-layouts-grid, .home-viewing-grid {
+  .home-hero-layout, .home-philosophy-grid, .home-layouts-grid, .home-viewing-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .home-hero-copy h1 {
-    font-size: clamp(3.2rem, 11vw, 6rem);
+    font-size: clamp(3.1rem, 10.5vw, 5.75rem);
   }
 
   .home-hero-image {
-    aspect-ratio: 1.5;
+    aspect-ratio: 1.35;
+  }
+
+  .home-materials-frame {
+    aspect-ratio: 1.3;
   }
 
   .home-project-grid {
@@ -536,6 +653,10 @@
 @media (max-width: 37rem) {
   .home-quick-inner, .home-project-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .home-quick-inner a {
