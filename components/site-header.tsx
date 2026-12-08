@@ -18,7 +18,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const pathname = usePathname().replace(/\/$/, "");
+  const pathname = usePathname().replace(/\/$/, "") || "/";
   const residenceSlug = pathname.match(/^\/residences\/([^/]+)$/)?.[1];
   const residence = residenceSlug ? findResidence(residenceSlug) : undefined;
   const soldOut = residence?.status === "Sold out";
@@ -29,6 +29,7 @@ export function SiteHeader() {
     : underConstruction
       ? { href: contact.phoneLink, label: "Call for price" }
       : { href: bookingHref, label: "Book a visit" };
+  const isPhoneAction = headerAction.href.startsWith("tel:");
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -74,25 +75,40 @@ export function SiteHeader() {
           </span>
         </button>
         <nav id="primary-navigation" className="primary-navigation" data-open={menuOpen} aria-label="Primary">
-          {navigation.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={pathname === href.slice(0, -1) ? "page" : undefined}
-              data-section-active={pathname.startsWith(href)}
+          {navigation.map(({ href, label }) => {
+            const sectionRoot = href.slice(0, -1);
+            const isCurrent = pathname === sectionRoot;
+            const isSection = pathname === sectionRoot || pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isCurrent ? "page" : undefined}
+                data-section-active={isSection}
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          {isPhoneAction ? (
+            <a
+              className="button button-brown header-visit"
+              href={headerAction.href}
               onClick={() => setMenuOpen(false)}
             >
-              {label}
+              {headerAction.label}
+            </a>
+          ) : (
+            <Link
+              className="button button-brown header-visit"
+              href={headerAction.href}
+              aria-current={pathname === "/book-a-visit" ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {headerAction.label}
             </Link>
-          ))}
-          <Link
-            className="button button-brown header-visit"
-            href={headerAction.href}
-            aria-current={pathname === "/book-a-visit" ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
-            {headerAction.label}
-          </Link>
+          )}
         </nav>
       </div>
     </header>

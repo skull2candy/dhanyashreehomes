@@ -51,13 +51,15 @@ export default function HomePage() {
               />
             </div>
             <figcaption>
-              <span>{heroElevation.caption}</span>
+              <span className="home-hero-caption-label">{heroElevation.caption}</span>
               <Link href={anantamHref}>
                 <div>
                   <strong>{dhanyashreeAnantam.name}</strong>
                   <span>{dhanyashreeAnantam.neighbourhood} · {dhanyashreeAnantam.status}</span>
                 </div>
-                <ArrowUpRight size={22} aria-hidden="true" />
+                <span className="home-hero-arrow" aria-hidden="true">
+                  <ArrowUpRight size={20} />
+                </span>
               </Link>
             </figcaption>
           </figure>
@@ -66,9 +68,12 @@ export default function HomePage() {
 
       <nav className="home-quick-links" aria-label="Jump to a project">
         <div className="frame home-quick-inner">
-          {residences.map(({ slug, name, status }) => (
+          {residences.map(({ slug, name, status }, index) => (
             <a href={"#project-" + slug} key={slug}>
-              <span>{status}</span>
+              <span className="home-quick-meta">
+                <span className="home-quick-index" aria-hidden="true">0{index + 1}</span>
+                <span>{status}</span>
+              </span>
               <strong>{name}</strong>
               <ArrowDown size={17} aria-hidden="true" />
             </a>
@@ -80,13 +85,14 @@ export default function HomePage() {
         <div className="frame">
           <header className="home-section-heading" data-reveal>
             <div>
+              <p className="eyebrow">South Delhi portfolio</p>
               <h2 id="home-projects-title">Our <em>projects.</em></h2>
             </div>
             <Link className="text-link home-section-link" href="/residences/">View the residence directory</Link>
           </header>
 
           <ul className="home-project-grid">
-            {residences.map((residence) => {
+            {residences.map((residence, index) => {
               const id = "project-" + residence.slug;
               const sold = residence.status === "Sold out";
               const construction = residence.status === "Under construction";
@@ -95,13 +101,17 @@ export default function HomePage() {
                 <li id={id} key={residence.slug} data-reveal>
                   <Link
                     className="home-project-card"
+                    data-sold={sold}
                     href={residencePath(residence.slug)}
                     aria-labelledby={id + "-name"}
                     aria-describedby={id + "-status " + id + "-summary"}
                   >
                     <PhotoFrame photo={residence.photos[0]} className="home-project-image" sizes="(max-width: 760px) 92vw, 32vw" />
                     <div className="home-project-copy">
-                      <span className="listing-status" id={id + "-status"} data-sold={sold} data-construction={construction}>{residence.status}</span>
+                      <div className="home-project-topline">
+                        <span className="listing-status" id={id + "-status"} data-sold={sold} data-construction={construction}>{residence.status}</span>
+                        <span className="home-project-index" aria-hidden="true">0{index + 1}</span>
+                      </div>
                       <h3 id={id + "-name"}>{residence.name}</h3>
                       <div className="home-project-information" id={id + "-summary"}>
                         <p>{residence.neighbourhood}</p>
@@ -138,13 +148,15 @@ export default function HomePage() {
           </div>
 
           <figure className="home-layout-preview" data-reveal>
-            <Image
-              src={featuredLayout.preview}
-              width={featuredLayout.width}
-              height={featuredLayout.height}
-              sizes="(max-width: 800px) 92vw, 56vw"
-              alt={featuredLayout.alt}
-            />
+            <div className="home-layout-plate">
+              <Image
+                src={featuredLayout.preview}
+                width={featuredLayout.width}
+                height={featuredLayout.height}
+                sizes="(max-width: 800px) 92vw, 56vw"
+                alt={featuredLayout.alt}
+              />
+            </div>
             <figcaption>{featuredLayout.heading} · {featuredLayout.caption}</figcaption>
           </figure>
         </div>

@@ -64,6 +64,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
     : underConstruction
       ? { href: contact.phoneLink, label: "Call for price" }
       : { href: visitHref, label: "Book a visit" };
+  const isPhoneAction = projectAction.href.startsWith("tel:");
   const otherResidences = availableResidences.filter(({ slug }) => slug !== residence.slug);
   const nearby = otherResidences.filter(({ neighbourhood }) => neighbourhood === residence.neighbourhood);
   const related = (nearby.length ? nearby : otherResidences.filter(({ type }) => type === residence.type)).slice(0, 2);
@@ -101,7 +102,11 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                 {residence.tenure && <div><dt>Title</dt><dd>{residence.tenure}</dd></div>}
               </dl>
               <div className="inventory-actions project-actions" data-enter>
-                <Link className="button button-cream" href={projectAction.href}>{projectAction.label}</Link>
+                {isPhoneAction ? (
+                  <a className="button button-cream" href={projectAction.href}>{projectAction.label}</a>
+                ) : (
+                  <Link className="button button-cream" href={projectAction.href}>{projectAction.label}</Link>
+                )}
                 {hasFloorPlans && <a className="text-link" href="#floor-plan">{floorPlans.length > 1 ? "View the floor plans" : "View the floor plan"}</a>}
               </div>
             </div>

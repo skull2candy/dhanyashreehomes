@@ -3,13 +3,15 @@
   width: fit-content;
   max-width: 100%;
   align-items: center;
-  gap: .5rem;
-  padding: .26rem .68rem;
-  border: 1px solid currentColor;
+  gap: .48rem;
+  padding: .26rem .72rem;
+  border: 1px solid rgb(92 100 75 / 45%);
   border-radius: 999px;
+  background: rgb(92 100 75 / 8%);
   color: var(--olive);
-  font-size: .875rem;
-  font-weight: 750;
+  font-size: .8125rem;
+  font-weight: 800;
+  letter-spacing: .04em;
   line-height: 1.4;
 }
 
@@ -23,24 +25,32 @@
 }
 
 .project-heading .listing-status {
+  border-color: rgb(242 226 201 / 48%);
+  background: rgb(242 226 201 / 10%);
   color: var(--cream);
 }
 
 .listing-status[data-sold="true"] {
+  border-color: rgb(120 59 48 / 42%);
+  background: rgb(120 59 48 / 8%);
   color: #783b30;
 }
 
 .project-heading .listing-status[data-sold="true"] {
+  border-color: var(--cream);
   background: var(--cream);
   color: var(--brown);
 }
 
 .listing-status[data-construction="true"] {
+  border-color: rgb(121 80 36 / 42%);
+  background: rgb(121 80 36 / 9%);
   color: #795024;
 }
 
 .project-heading .listing-status[data-construction="true"] {
   border-color: var(--brass);
+  background: rgb(186 145 84 / 14%);
   color: var(--cream);
 }
 
@@ -48,20 +58,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .8rem 1.35rem;
-  margin-top: 1.5rem;
+  gap: .85rem 1.45rem;
+  margin-top: 1.55rem;
 }
 
 .inventory-actions .text-link {
-  display: inline-flex;
   min-height: 2.75rem;
-  align-items: center;
 }
 
 .inventory-actions svg, .floor-plan-notes svg {
   flex: none;
 }
 
+/* Single Featured Residence Card on Directory Page */
 .residence-list[data-single="true"] .residence-card-image img {
   object-fit: cover;
   object-position: center 38%;
@@ -73,21 +82,24 @@
 
 .residence-list[data-single="true"] .residence-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  background: linear-gradient(120deg, white 50%, var(--surface-warm) 100%);
 }
 
 .residence-list[data-single="true"] .residence-card-image {
-  min-height: 21rem;
+  min-height: 22rem;
   aspect-ratio: 4 / 3;
+  border-right: 1px solid var(--line);
+  border-bottom: 0;
 }
 
 .residence-list[data-single="true"] .residence-card-copy {
   justify-content: center;
-  padding: clamp(1.25rem, 4vw, 3.5rem);
+  padding: clamp(1.5rem, 4.2vw, 3.6rem);
 }
 
 .residence-list[data-single="true"] .residence-card-copy > h3 {
-  font-size: clamp(1.8rem, 3.8vw, 3.5rem);
+  font-size: clamp(1.95rem, 3.8vw, 3.5rem);
 }
 
 .residence-card-facts {
@@ -95,7 +107,7 @@
 }
 
 .residence-list[data-single="true"] .residence-card-facts {
-  margin-top: .7rem;
+  margin-top: .75rem;
 }
 
 .residence-card[data-sold="true"] .residence-card-facts {
@@ -103,23 +115,23 @@
 }
 
 .directory-group + .directory-group {
-  margin-top: clamp(2.75rem, 7vw, 5.5rem);
-  padding-top: clamp(2.25rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 7.2vw, 5.75rem);
+  padding-top: clamp(2.5rem, 5.2vw, 4.25rem);
   border-top: 1px solid var(--line);
 }
 
 .project-heading .listing-status + .eyebrow {
-  margin-top: 1.35rem;
+  margin-top: 1.4rem;
 }
 
 .project-actions {
-  margin-top: 1.65rem;
+  margin-top: 1.75rem;
 }
 
 .residence-gallery .gallery-stage {
   height: clamp(20rem, 38vw, 31rem);
   aspect-ratio: auto;
-  background: radial-gradient(ellipse at 50% 45%, #56392e, #2c1e18 80%);
+  background: radial-gradient(ellipse at 50% 45%, #56392e, #2c1e18 82%);
 }
 
 .residence-gallery :is(.gallery-stage, .gallery-dialog-image) .gallery-slide {
@@ -135,7 +147,7 @@
   grid-template-rows: auto 1fr;
   align-items: start;
   gap: .35rem;
-  padding: .25rem;
+  padding: .28rem;
   font-size: .8125rem;
 }
 
@@ -143,25 +155,28 @@
   aspect-ratio: 1.8;
 }
 
+/* Floor Plan Drafting Plates */
 .floor-plan-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
   align-items: start;
-  gap: clamp(1.5rem, 5.5vw, 5.5rem);
+  gap: clamp(1.6rem, 5.5vw, 5.5rem);
 }
 
 .floor-plan-list > .floor-plan-layout + .floor-plan-layout {
-  margin-top: clamp(2rem, 5vw, 4.75rem);
-  padding-top: clamp(2rem, 5vw, 4.75rem);
+  margin-top: clamp(2.25rem, 5.2vw, 4.85rem);
+  padding-top: clamp(2.25rem, 5.2vw, 4.85rem);
   border-top: 1px solid var(--line);
 }
 
 .floor-plan-drawing {
   min-width: 0;
-  padding: clamp(.55rem, 2vw, 1.25rem);
-  border: 1px solid var(--line);
-  border-radius: 4px;
+  padding: clamp(.65rem, 2vw, 1.35rem);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--brass);
+  border-radius: 3px;
   background: white;
+  box-shadow: 0 1.25rem 3rem rgb(65 38 31 / 8%);
 }
 
 .floor-plan-drawing img {
@@ -170,9 +185,12 @@
 }
 
 .floor-plan-drawing figcaption {
-  padding: .45rem .3rem .15rem;
+  margin-top: .55rem;
+  padding: .55rem .3rem .1rem;
+  border-top: 1px solid var(--line);
   color: var(--ink-muted);
-  font-size: .875rem;
+  font-size: .85rem;
+  font-weight: 600;
 }
 
 .floor-plan-notes {
@@ -180,13 +198,14 @@
 }
 
 .floor-plan-notes h3 {
-  margin-bottom: .8rem;
-  font-size: clamp(1.85rem, 3.6vw, 3rem);
+  margin-bottom: .85rem;
+  font-size: clamp(1.9rem, 3.6vw, 3.05rem);
 }
 
 .floor-plan-notes p {
   max-width: 40ch;
   margin-bottom: 1rem;
+  color: var(--ink-muted);
 }
 
 .floor-plan-dialog .gallery-dialog-header {
@@ -196,7 +215,7 @@
 .floor-plan-scroll {
   max-height: 72dvh;
   overflow: auto;
-  border-radius: 3px;
+  border-radius: 2px;
   background: white;
 }
 
@@ -235,5 +254,7 @@
   .residence-list[data-single="true"] .residence-card-image {
     min-height: 0;
     aspect-ratio: 1;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 }

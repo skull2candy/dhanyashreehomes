@@ -1,17 +1,19 @@
 .site-footer {
   --footer-surface: #302019;
-  --footer-line: rgb(242 226 201 / 22%);
+  --footer-line: rgb(242 226 201 / 20%);
   --footer-muted: rgb(242 226 201 / 85%);
-  border-top: 1px solid rgb(186 145 84 / 45%);
-  background: radial-gradient(ellipse at 15% 0%, rgb(186 145 84 / 11%), transparent 55%), var(--footer-surface);
+  border-top: 1px solid rgb(186 145 84 / 48%);
+  background:
+    radial-gradient(ellipse at 14% 0%, rgb(186 145 84 / 12%), transparent 54%),
+    var(--footer-surface);
   color: var(--ivory);
 }
 
 .footer-content {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .8fr);
-  gap: clamp(1.6rem, 4vw, 4rem);
-  padding-block: clamp(2.8rem, 5.8vw, 5rem) clamp(2.3rem, 4.2vw, 3.55rem);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, .82fr) minmax(0, .82fr);
+  gap: clamp(1.75rem, 4.2vw, 4.25rem);
+  padding-block: clamp(3rem, 6vw, 5.25rem) clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
 .footer-brand-panel {
@@ -19,12 +21,13 @@
   isolation: isolate;
   display: flex;
   align-items: end;
-  min-height: 22rem;
-  padding: clamp(1.25rem, 3vw, 2.3rem);
+  min-height: 22.5rem;
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
   overflow: hidden;
-  border: 1px solid rgb(186 145 84 / 48%);
-  border-radius: 5px;
+  border: 1px solid rgb(186 145 84 / 45%);
+  border-radius: 3px;
   background: var(--brown);
+  box-shadow: 0 1.5rem 3.2rem rgb(21 13 9 / 32%);
 }
 
 .footer-brand-image {
@@ -38,30 +41,30 @@
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(39 23 17 / 98%) 0%, rgb(39 23 17 / 85%) 51%, rgb(39 23 17 / 15%) 100%),
-    linear-gradient(0deg, rgb(39 23 17 / 70%), transparent 55%);
+    linear-gradient(90deg, rgb(39 23 17 / 98%) 0%, rgb(39 23 17 / 86%) 52%, rgb(39 23 17 / 18%) 100%),
+    linear-gradient(0deg, rgb(39 23 17 / 72%), transparent 56%);
   content: "";
 }
 
 .footer-brand-content {
-  max-width: 19rem;
-  padding-bottom: 1rem;
+  max-width: 19.5rem;
+  padding-bottom: .75rem;
 }
 
 .footer-home {
   display: grid;
   width: fit-content;
-  gap: .9rem;
+  gap: .95rem;
   text-decoration: none;
 }
 
 .footer-home .brand-mark {
-  outline: 1px solid rgb(186 145 84 / 66%);
+  outline: 1px solid rgb(186 145 84 / 65%);
   outline-offset: 2px;
 }
 
 .footer-wordmark {
-  font: 500 clamp(2.6rem, 4.1vw, 4.25rem) / .9 var(--font-display);
+  font: 500 clamp(2.65rem, 4.1vw, 4.25rem) / .9 var(--font-display);
   letter-spacing: -.035em;
 }
 
@@ -69,11 +72,12 @@
   display: block;
   color: var(--cream);
   font-weight: 400;
+  font-style: italic;
 }
 
 .footer-brand-content > p {
   max-width: 26ch;
-  margin-block: .85rem .1rem;
+  margin-block: .9rem .15rem;
   color: var(--cream);
 }
 
@@ -82,20 +86,22 @@
   width: fit-content;
   align-items: center;
   min-height: 2.75rem;
-  font-size: .9375rem;
+  font-size: .925rem;
   font-weight: 750;
   text-decoration-color: var(--brass);
-  text-underline-offset: .3em;
+  text-underline-offset: .32em;
 }
 
 .footer-image-note {
   position: absolute;
-  inset: auto .85rem .65rem auto;
-  padding: .2rem .45rem;
+  inset: auto .9rem .75rem auto;
+  padding: .22rem .55rem;
+  border: 1px solid rgb(242 226 201 / 20%);
   border-radius: 2px;
   background: rgb(38 24 17 / 88%);
   color: var(--cream);
-  font-size: .8125rem;
+  font-size: .78rem;
+  letter-spacing: .02em;
 }
 
 .footer-column {
@@ -104,16 +110,16 @@
 }
 
 .footer-column h2 {
-  margin-bottom: .9rem;
+  margin-bottom: 1rem;
   color: var(--cream);
   font-size: clamp(1.65rem, 2.55vw, 2.25rem);
 }
 
 .footer-column h2::after {
   display: block;
-  width: 2rem;
-  height: 1px;
-  margin-top: .8rem;
+  width: 2.25rem;
+  height: 1.5px;
+  margin-top: .85rem;
   background: var(--brass);
   content: "";
 }
@@ -121,7 +127,7 @@
 .footer-column h2 a, .footer-column :is(ul, address) a, .footer-social a {
   text-decoration: none;
   text-decoration-color: var(--brass);
-  text-underline-offset: .25em;
+  text-underline-offset: .28em;
 }
 
 .footer-column h2 a:is(:hover, :focus-visible),
@@ -144,17 +150,19 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .2rem .6rem;
-  min-height: 2.75rem;
-  padding-block: .4rem;
+  gap: .25rem .65rem;
+  min-height: 2.85rem;
+  padding-block: .45rem;
   font-size: .9375rem;
   line-height: 1.4;
 }
 
 .footer-listing-status {
-  color: var(--cream);
-  font-size: .8125rem;
+  color: var(--brass);
+  font-size: .78rem;
   font-weight: 750;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
 
 .footer-contact {
@@ -164,8 +172,8 @@
 .footer-contact > * {
   display: flex;
   align-items: center;
-  gap: .65rem;
-  min-height: 2.75rem;
+  gap: .7rem;
+  min-height: 2.8rem;
   font-size: .9375rem;
 }
 
@@ -180,13 +188,14 @@
 
 .footer-visit {
   min-height: 2.75rem;
-  margin-top: .8rem;
-  border-color: rgb(186 145 84 / 75%);
-  background: rgb(242 226 201 / 7%);
+  margin-top: .95rem;
+  border-color: rgb(186 145 84 / 72%);
+  background: rgb(242 226 201 / 8%);
   color: var(--cream);
 }
 
 .footer-visit:is(:hover, :focus-visible) {
+  border-color: var(--cream);
   background: var(--cream);
   color: var(--brown);
 }
@@ -195,9 +204,9 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: .55rem 1.4rem;
-  min-height: 4.75rem;
-  padding-block: .5rem;
+  gap: .6rem 1.5rem;
+  min-height: 4.85rem;
+  padding-block: .6rem;
   border-top: 1px solid var(--footer-line);
   color: var(--footer-muted);
   font-size: .875rem;
@@ -206,7 +215,7 @@
 .footer-social {
   display: flex;
   flex-wrap: wrap;
-  gap: .1rem clamp(.8rem, 2vw, 1.6rem);
+  gap: .15rem clamp(.9rem, 2.2vw, 1.75rem);
 }
 
 .footer-social a {
@@ -238,17 +247,17 @@
 @media (max-width: 38rem) {
   .footer-content {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.65rem;
+    gap: 1.75rem;
   }
 
   .footer-brand-panel {
     grid-column: auto;
-    min-height: 18rem;
+    min-height: 18.5rem;
   }
 
   .footer-bottom {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding-top: .9rem;
+    padding-top: .95rem;
   }
 
   .footer-bottom > p {
@@ -258,7 +267,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .footer-brand-image {
-    transition: scale .8s var(--ease-arrival);
+    transition: scale .85s var(--ease-arrival);
   }
 
   .footer-brand-panel:is(:hover, :focus-within) .footer-brand-image {

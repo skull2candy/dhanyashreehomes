@@ -59,6 +59,7 @@ export function ResidenceGallery({
   photos: readonly [SitePhoto, ...SitePhoto[]];
 }) {
   const [selected, setSelected] = useState(0);
+  const [viewerOpened, setViewerOpened] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const expand = useRef<HTMLButtonElement>(null);
   const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -77,6 +78,7 @@ export function ResidenceGallery({
   }
 
   function showViewer() {
+    setViewerOpened(true);
     if (dialog.current && !dialog.current.open) dialog.current.showModal();
   }
 
@@ -148,7 +150,7 @@ export function ResidenceGallery({
           </div>
           <figure className="gallery-dialog-photo">
             <div className="gallery-dialog-image" {...swipeEvents}>
-              <GalleryImages photos={photos} selected={selected} sizes="(max-width: 800px) 100vw, 90vw" />
+              {viewerOpened && <GalleryImages photos={photos} selected={selected} sizes="(max-width: 800px) 100vw, 90vw" />}
             </div>
             <figcaption>{current.caption}</figcaption>
           </figure>

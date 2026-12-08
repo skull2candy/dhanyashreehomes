@@ -14,6 +14,13 @@ export type Detail = {
 
 export type Question = { question: string; answer: string };
 
+function ActionLink({ href, label, className }: Action & { className: string }) {
+  if (href.startsWith("tel:") || href.startsWith("mailto:") || href.startsWith("http")) {
+    return <a className={className} href={href}>{label}</a>;
+  }
+  return <Link className={className} href={href}>{label}</Link>;
+}
+
 export function ContentSection({
   id,
   title,
@@ -48,7 +55,7 @@ export function DetailGrid({ items }: { items: readonly Detail[] }) {
           {photo && <PhotoFrame photo={photo} className="detail-photo" sizes="(max-width: 650px) 100vw, 33vw" />}
           <h3>{title}</h3>
           <p>{description}</p>
-          {action && <Link className="text-link" href={action.href}>{action.label}</Link>}
+          {action && <ActionLink className="text-link" href={action.href} label={action.label} />}
         </li>
       ))}
     </ul>
@@ -89,8 +96,8 @@ export function PageAction({
           <p>{description}</p>
         </div>
         <div className="page-action-links" data-reveal>
-          <Link className="button button-cream" href={primary.href}>{primary.label}</Link>
-          {secondary && <Link className="text-link" href={secondary.href}>{secondary.label}</Link>}
+          <ActionLink className="button button-cream" href={primary.href} label={primary.label} />
+          {secondary && <ActionLink className="text-link" href={secondary.href} label={secondary.label} />}
         </div>
       </div>
     </section>
