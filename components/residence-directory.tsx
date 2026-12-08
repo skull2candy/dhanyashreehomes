@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { availableResidences, constructionResidences, residencePath, soldResidences, type Residence } from "@/lib/residences";
 import { PhotoFrame } from "./photo-frame";
 
@@ -45,6 +46,13 @@ function ResidenceCards({ items }: { items: readonly Residence[] }) {
                 </span>
                 <h3 id={id}>{residence.name}</h3>
                 <p id={id + "-place"}>{residence.neighbourhood}</p>
+                {singleListing && (
+                  <ul className="card-highlights" aria-label="Key highlights">
+                    {residence.highlights.slice(0, 4).map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                )}
                 <dl className="residence-card-facts" id={id + "-facts"}>
                   {!soldOut && residence.price && <div><dt>Price</dt><dd>{residence.price}</dd></div>}
                   <div><dt>Layout</dt><dd>{residence.configuration}</dd></div>
@@ -52,7 +60,9 @@ function ResidenceCards({ items }: { items: readonly Residence[] }) {
                   {!residence.area && layoutSizes && <div><dt>Plot sizes</dt><dd>{layoutSizes}</dd></div>}
                   {soldOut && <div><dt>Home type</dt><dd>{residence.type}</dd></div>}
                 </dl>
-                <span className="text-link" aria-hidden="true">{soldOut || underConstruction ? "View project" : "View residence"}</span>
+                <span className="text-link" aria-hidden="true">
+                  {soldOut || underConstruction ? "View project" : "View residence"} <ArrowUpRight size={16} />
+                </span>
               </div>
             </Link>
           </li>

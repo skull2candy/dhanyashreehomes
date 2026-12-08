@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { PhotoFrame } from "@/components/photo-frame";
 import { sitePhotos } from "@/lib/photos";
@@ -26,27 +27,40 @@ export default function AboutPage() {
             <p>
               Explore Sunrise Manor in Kishangarh and see the design for Dhanyashree Anantam in Shantikunj.
             </p>
-            <Link className="text-link" href="/residences/">Explore our residences</Link>
+            <div className="home-actions">
+              <Link className="button button-cream" href="/residences/">
+                Explore our residences <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link className="text-link" href="/book-a-visit/">Book a visit</Link>
+            </div>
           </div>
           <PhotoFrame photo={sitePhotos.about} className="about-image" motion="arrive" />
         </div>
       </section>
 
       <ContentSection id="our-story" title={<>Our story in <em>South Delhi</em></>}>
-        <div className="editorial-prose wide-prose" data-reveal>
-          <p>
-            Dhanyashree Homes was founded in 2019 under founding chair Apoorva Singh. Our work focuses on
-            residential property in South Delhi.
-          </p>
-          <p>
-            We consider how residents will use the spaces every day, from the connection between
-            the kitchen and drawing room to the way bedrooms receive daylight.
-          </p>
-          <p>
-            A residence also begins beyond its front door. The route from parking, daily access to shops and
-            green spaces, and the links to regular destinations all affect how it feels to live at an address.
-            We encourage buyers to walk the route to the apartment during their viewing.
-          </p>
+        <div className="story-grid">
+          <aside className="story-aside" data-reveal>
+            <p className="story-aside-quote">
+              Practical layouts, natural daylight, and <em>straightforward routes</em> from street to front door.
+            </p>
+            <p className="story-aside-meta">Established 2019 · Founding chair Apoorva Singh</p>
+          </aside>
+          <div className="editorial-prose wide-prose" data-reveal>
+            <p>
+              Dhanyashree Homes was founded in 2019 under founding chair Apoorva Singh. Our work focuses on
+              residential property in South Delhi.
+            </p>
+            <p>
+              We consider how residents will use the spaces every day, from the connection between
+              the kitchen and drawing room to the way bedrooms receive daylight.
+            </p>
+            <p>
+              A residence also begins beyond its front door. The route from parking, daily access to shops and
+              green spaces, and the links to regular destinations all affect how it feels to live at an address.
+              We encourage buyers to walk the route to the apartment during their viewing.
+            </p>
+          </div>
         </div>
         <dl className="about-facts" data-reveal>
           <div>

@@ -22,8 +22,31 @@ export default function BookVisitPage() {
             <div className="visit-intro" data-enter>
               <p className="eyebrow">Private appointments</p>
               <h1 id="visit-title">Come see it <em>for yourself.</em></h1>
-              <p>Let us know when you’d like to see Sunrise Manor in Kishangarh, Vasant Kunj. Our team can help arrange a time.</p>
+              <p>
+                Arrange a viewing at Sunrise Manor in Kishangarh, or request layout and pricing details for
+                Dhanyashree Anantam in Shantikunj.
+              </p>
               <Link className="text-link" href="/contact/">Find other ways to get in touch</Link>
+              <ol className="visit-steps">
+                <li>
+                  <div>
+                    <strong>Pick a residence &amp; preference</strong>
+                    <span>Select a project and tap a timing or topic chip if helpful.</span>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Review the live WhatsApp draft</strong>
+                    <span>Nothing is stored on this site; your draft updates as you type.</span>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <strong>Confirm your meeting point</strong>
+                    <span>Send in WhatsApp so the team can share the entrance &amp; flat details.</span>
+                  </div>
+                </li>
+              </ol>
             </div>
             <PhotoFrame photo={sunrisePhotos.room} className="visit-photo" motion="arrive" />
           </div>

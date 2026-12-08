@@ -20,14 +20,14 @@ export default function ContactPage() {
 
   return (
     <main id="main-content">
-      <section className="visit-section" aria-labelledby="contact-title">
+      <section className="contact-banner" aria-labelledby="contact-title">
         <div className="frame visit-layout">
           <div className="visit-story">
             <div className="visit-intro" data-enter>
               <p className="eyebrow">Direct sales desk</p>
               <h1 id="contact-title">Contact <em>our team.</em></h1>
               <p>Ask about a Sunrise Manor viewing or call for Dhanyashree Anantam pricing, layouts and construction updates.</p>
-              <Link className="button button-brown" href={visitHref}>Book a visit</Link>
+              <Link className="button button-cream" href={visitHref}>Book a visit <ArrowUpRight size={17} aria-hidden="true" /></Link>
             </div>
             <PhotoFrame photo={sunrisePhotos.facade} className="visit-photo" motion="arrive" />
           </div>
@@ -81,15 +81,23 @@ export default function ContactPage() {
       </ContentSection>
 
       <ContentSection id="enquiry-details" title={<>What to include in <em>your enquiry</em></>}>
-        <div className="editorial-prose wide-prose" data-reveal>
-          <p>
-            Mention Sunrise Manor or Dhanyashree Anantam and the features you’d like to see, such as the balcony layout,
-            lift access or parking. Share a flat number if you’ve already discussed one with the team.
-          </p>
-          <p>
-            For a visit, tell us your preferred date and a time window that works for you. Mention any access
-            requirements and confirm the exact meeting point before travelling.
-          </p>
+        <div className="story-grid">
+          <aside className="story-aside" data-reveal>
+            <p className="story-aside-quote">
+              Share the residence name, your preferred configuration, and <em>a time window.</em>
+            </p>
+            <p className="story-aside-meta">Helps our team confirm flat availability &amp; meeting point quickly</p>
+          </aside>
+          <div className="editorial-prose wide-prose" data-reveal>
+            <p>
+              Mention Sunrise Manor or Dhanyashree Anantam and the features you’d like to see, such as the balcony layout,
+              lift access or parking. Share a flat number if you’ve already discussed one with the team.
+            </p>
+            <p>
+              For a visit, tell us your preferred date and a time window that works for you. Mention any access
+              requirements and confirm the exact meeting point before travelling.
+            </p>
+          </div>
         </div>
       </ContentSection>
 

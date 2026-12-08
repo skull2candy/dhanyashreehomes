@@ -115,18 +115,20 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         </div>
       </section>
 
-      <nav className="frame section-nav" aria-label="On this page">
-        {visibleSections.map(({ id, label }) => (
-          <a href={"#" + id} key={id}>{label}</a>
-        ))}
-      </nav>
+      <div className="section-nav-band">
+        <nav className="frame section-nav" aria-label="On this page">
+          {visibleSections.map(({ id, label }) => (
+            <a href={"#" + id} key={id}>{label}</a>
+          ))}
+        </nav>
+      </div>
 
       <section className="frame project-details project-overview" aria-labelledby="overview">
         <div data-reveal>
           <p className="eyebrow">Residence overview</p>
           <h2 id="overview">{content.overviewTitle}</h2>
         </div>
-        <div className="project-highlights editorial-prose" data-reveal>
+        <div className="project-highlights editorial-prose wide-prose" data-reveal>
           {content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>

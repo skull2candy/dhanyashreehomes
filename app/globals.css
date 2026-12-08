@@ -351,9 +351,103 @@ button {
   line-height: 1.45;
 }
 
+/* Shared Architectural Page Banner (for inner pages) */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.4rem, 6.8vw, 5.8rem);
+  background:
+    radial-gradient(ellipse at 78% 14%, rgb(101 69 55 / 80%), transparent 60%),
+    radial-gradient(circle at 12% 85%, rgb(186 145 84 / 9%), transparent 45%),
+    var(--espresso);
+  color: var(--ivory);
+  border-bottom: 1px solid rgb(242 226 201 / 20%);
+}
+
+.page-banner::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(242 226 201 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 226 201 / 4%) 1px, transparent 1px);
+  background-size: 6rem 6rem;
+  mask-image: radial-gradient(ellipse at 65% 40%, black 20%, transparent 82%);
+  pointer-events: none;
+  content: "";
+}
+
+.page-banner-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: end;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+
+.page-banner .eyebrow {
+  color: var(--cream);
+}
+
+.page-banner h1 {
+  margin-top: .28em;
+  font-size: clamp(2.9rem, 5.4vw, 5.45rem);
+  line-height: .95;
+}
+
+.page-banner h1 em {
+  color: var(--cream);
+}
+
+.page-banner-lead {
+  max-width: 44ch;
+  margin-top: 1.15rem;
+  color: var(--cream);
+  font-size: 1.05rem;
+}
+
+.page-banner-panel {
+  padding: 1.45rem 1.65rem;
+  border: 1px solid rgb(242 226 201 / 28%);
+  border-top: 2px solid var(--brass);
+  border-radius: 3px;
+  background: rgb(35 26 21 / 72%);
+  backdrop-filter: blur(6px);
+}
+
+.page-banner-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-banner-metrics dt {
+  color: var(--brass);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.page-banner-metrics dd {
+  margin-top: .22rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.1;
+  color: var(--ivory);
+}
+
+.page-banner-metrics dd span {
+  display: block;
+  margin-top: .18rem;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  color: var(--cream);
+}
+
 /* Portfolio & page intros */
 .portfolio-section {
-  padding-block: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(3.4rem, 6.8vw, 5.8rem);
 }
 
 .section-intro {
@@ -801,6 +895,108 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+/* Editorial Split Story Grid */
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.story-aside {
+  padding: 1.6rem 1.85rem;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--brass);
+  border-radius: 3px;
+  background: var(--surface-warm);
+}
+
+.story-aside-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  color: var(--brown);
+}
+
+.story-aside-quote em {
+  color: var(--olive);
+}
+
+.story-aside-meta {
+  margin-top: 1.1rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+/* Visit Briefing Steps */
+.visit-steps {
+  display: grid;
+  gap: .85rem;
+  margin-top: 1.65rem;
+  padding: 1.35rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  counter-reset: visit-step;
+}
+
+.visit-steps li {
+  counter-increment: visit-step;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .85rem;
+  align-items: baseline;
+}
+
+.visit-steps li::before {
+  content: "0" counter(visit-step);
+  color: var(--brass);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-variant-numeric: tabular-nums;
+}
+
+.visit-steps strong {
+  display: block;
+  font-size: .95rem;
+  color: var(--brown);
+}
+
+.visit-steps span {
+  font-size: .875rem;
+  color: var(--ink-muted);
+}
+
+/* Highlight Micro-Tags */
+.card-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: 0;
+  margin-top: .25rem;
+  list-style: none;
+}
+
+.card-highlights li {
+  padding: .2rem .58rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--ivory);
+  color: var(--ink-muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+@media (max-width: 54rem) {
+  .page-banner-layout, .story-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 50rem) {
   .about-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -907,30 +1103,67 @@ button {
 }
 
 .not-found {
-  padding-block: clamp(4rem, 9vw, 8rem);
+  padding-block: clamp(4.5rem, 10vw, 8.5rem);
 }
 
-.not-found .button {
-  margin-top: 1.75rem;
+.not-found-card {
+  max-width: 44rem;
+  padding: clamp(2rem, 5vw, 3.75rem);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--brass);
+  border-radius: 3px;
+  background: var(--surface-warm);
+  box-shadow: 0 1.5rem 3.5rem rgb(65 38 31 / 8%);
 }
 
-/* On-page section bar */
-.section-nav {
+.not-found-card > p:not(.eyebrow) {
+  max-width: 42ch;
+  margin-top: 1.15rem;
+  color: var(--ink-muted);
+  font-size: 1.05rem;
+}
+
+.not-found-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: .35rem clamp(1.1rem, 3vw, 2.2rem);
-  padding-block: .85rem;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.85rem;
+}
+
+/* On-page sticky architectural dossier bar */
+.section-nav-band {
+  position: sticky;
+  top: 4.9rem;
+  z-index: 15;
   border-bottom: 1px solid var(--line);
+  background: rgb(251 248 242 / 94%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.section-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: .35rem clamp(1.2rem, 3vw, 2.3rem);
+  padding-block: .55rem;
+}
+
+.section-nav::-webkit-scrollbar {
+  display: none;
 }
 
 .section-nav a {
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex: none;
   min-height: 2.5rem;
-  font-size: .875rem;
-  font-weight: 750;
-  letter-spacing: .04em;
+  font-size: .8125rem;
+  font-weight: 800;
+  letter-spacing: .08em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--ink-muted);
@@ -1187,9 +1420,61 @@ button {
   gap: 1rem 1.4rem;
 }
 
+.contact-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgb(101 69 55 / 72%), transparent 58%),
+    var(--espresso);
+  color: var(--ivory);
+  border-bottom: 1px solid rgb(242 226 201 / 20%);
+}
+
+.contact-banner::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(242 226 201 / 4%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(242 226 201 / 4%) 1px, transparent 1px);
+  background-size: 6rem 6rem;
+  mask-image: radial-gradient(ellipse at 70% 40%, black 20%, transparent 82%);
+  pointer-events: none;
+  content: "";
+}
+
+.contact-banner .visit-layout {
+  position: relative;
+}
+
+.contact-banner .eyebrow {
+  color: var(--cream);
+}
+
+.contact-banner .visit-intro h1 em {
+  color: var(--cream);
+}
+
+.contact-banner .visit-intro > p:not(.eyebrow) {
+  color: var(--cream);
+}
+
+.contact-banner .visit-photo {
+  border-color: rgb(242 226 201 / 28%);
+}
+
+.contact-banner .contact-card {
+  color: var(--brown);
+  border-color: rgb(242 226 201 / 38%);
+  box-shadow: 0 2rem 4.5rem rgb(21 13 9 / 45%);
+}
+
 @media (max-width: 50rem) {
   .header-inner {
     min-height: 4.35rem;
+  }
+
+  .section-nav-band {
+    top: 4.35rem;
   }
 
   .menu-button {
@@ -1251,6 +1536,10 @@ button {
 @media (max-width: 34rem) {
   .form-submit {
     justify-self: stretch;
+  }
+
+  .page-banner-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .detail-grid:has(> li:nth-child(4)), .project-feature-list {

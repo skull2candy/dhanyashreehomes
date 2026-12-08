@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { ResidenceDirectory } from "@/components/residence-directory";
-import { residenceBookingPath, residencePath, residencePlanPath, sunriseManor } from "@/lib/residences";
+import {
+  availableResidences,
+  constructionResidences,
+  residenceBookingPath,
+  residencePath,
+  residencePlanPath,
+  soldResidences,
+  sunriseManor,
+} from "@/lib/residences";
 
 export const metadata: Metadata = {
   title: "Residences in South Delhi",
@@ -16,14 +24,36 @@ const visitHref = residenceBookingPath(sunriseManor.slug);
 export default function ResidencesPage() {
   return (
     <main id="main-content">
-      <section className="frame portfolio-section" aria-labelledby="portfolio-title">
-        <div className="section-intro" data-enter>
-          <div>
-            <p className="eyebrow">South Delhi</p>
-            <h1 id="portfolio-title">Explore <em>residences</em></h1>
+      <section className="page-banner" aria-labelledby="portfolio-title">
+        <div className="frame page-banner-layout">
+          <div data-enter>
+            <p className="eyebrow">South Delhi portfolio</p>
+            <h1 id="portfolio-title">Explore <em>residences.</em></h1>
+            <p className="page-banner-lead">
+              Browse ready-to-move-in homes in Kishangarh, upcoming 3 &amp; 4 BHK layouts in Shantikunj,
+              and completed projects in Vasant Kunj.
+            </p>
           </div>
-          <p>Browse ready-to-move-in homes, projects under construction, and the sold-out portfolio.</p>
+          <div className="page-banner-panel" data-arrive>
+            <dl className="page-banner-metrics" aria-label="Portfolio breakdown">
+              <div>
+                <dt>Ready now</dt>
+                <dd>{availableResidences.length}<span>Kishangarh</span></dd>
+              </div>
+              <div>
+                <dt>Upcoming</dt>
+                <dd>{constructionResidences.length}<span>Shantikunj</span></dd>
+              </div>
+              <div>
+                <dt>Completed</dt>
+                <dd>{soldResidences.length}<span>Vasant Kunj</span></dd>
+              </div>
+            </dl>
+          </div>
         </div>
+      </section>
+
+      <section className="frame portfolio-section" aria-label="Residence directory">
         <ResidenceDirectory />
       </section>
 
