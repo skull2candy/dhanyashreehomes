@@ -23,7 +23,6 @@ export type Residence = {
   status: "Ready to move in" | "Sold out";
   handover?: string;
   tenure?: string;
-  developer?: { name: string; url: string };
   description: string;
   highlights: readonly string[];
   photos: readonly [SitePhoto, ...SitePhoto[]];
@@ -94,7 +93,7 @@ function ryhanPhoto(file: string, title: string, alt: string): SitePhoto {
     src: "/images/ryhan-square/" + file + ".webp",
     title,
     alt,
-    caption: "UVSP Buildcon project imagery",
+    caption: "Ryhan Square project imagery",
   };
 }
 
@@ -106,9 +105,8 @@ const ryhanSquare = {
   configuration: "3 BHK",
   status: "Sold out",
   handover: "Ready to move in",
-  tenure: "Freehold and registry-ready, per UVSP Buildcon",
-  developer: { name: "UVSP Buildcon", url: "https://uvspbuildcon.com/property/ryhan-square" },
-  description: "Completed 3 BHK independent floors by UVSP Buildcon in Vasant Kunj, South Delhi.",
+  tenure: "Listed as freehold and registry-ready",
+  description: "Completed 3 BHK independent floors in Vasant Kunj, South Delhi.",
   highlights: [
     "Stilt parking",
     "Private lift access",
@@ -141,7 +139,7 @@ const ryhanSquare = {
     width: 2405,
     height: 2382,
     alt: "Ryhan Square Tower C plan with eight numbered flats, a shared corridor, stairs and two lift positions",
-    caption: "Original Tower C floor plan from UVSP Buildcon",
+    caption: "Original Tower C floor plan",
     heading: "Explore the Tower C layout",
     notes: [
       "The drawing shows eight numbered flats around a shared passage, with two lifts and a stairwell.",

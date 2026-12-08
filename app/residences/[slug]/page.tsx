@@ -86,7 +86,6 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                 {residence.area && <div><dt>Flat size</dt><dd>{residence.area}</dd></div>}
                 {residence.plotArea && <div><dt>Plot size</dt><dd>{residence.plotArea}</dd></div>}
                 {residence.handover && <div><dt>Handover</dt><dd>{residence.handover}</dd></div>}
-                {residence.developer && <div><dt>Developer</dt><dd>{residence.developer.name}</dd></div>}
                 {residence.tenure && <div><dt>Title</dt><dd>{residence.tenure}</dd></div>}
               </dl>
               <div className="inventory-actions project-actions" data-enter>
@@ -114,11 +113,6 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         </div>
         <div className="project-highlights editorial-prose" data-reveal>
           {content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {residence.developer && (
-            <a className="text-link" href={residence.developer.url}>
-              View the original {residence.developer.name} project page
-            </a>
-          )}
         </div>
       </section>
 
