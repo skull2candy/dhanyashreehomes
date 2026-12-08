@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { PhotoFrame } from "@/components/photo-frame";
 import { contact, whatsappLink } from "@/lib/contact";
@@ -24,7 +24,7 @@ export default function ContactPage() {
         <div className="frame visit-layout">
           <div className="visit-story">
             <div className="visit-intro" data-enter>
-              <p className="eyebrow">Sales enquiries</p>
+              <p className="eyebrow">Direct sales desk</p>
               <h1 id="contact-title">Contact <em>our team.</em></h1>
               <p>Ask about a Sunrise Manor viewing or call for Dhanyashree Anantam pricing, layouts and construction updates.</p>
               <Link className="button button-brown" href={visitHref}>Book a visit</Link>
@@ -34,19 +34,22 @@ export default function ContactPage() {
           <address className="contact-card" data-enter>
             <a href={contact.phoneLink}>
               <Phone size={20} aria-hidden="true" />
-              <span><strong>Phone</strong>{contact.phone}</span>
+              <span><strong>Direct Phone</strong>{contact.phone}</span>
+              <ArrowUpRight className="contact-card-arrow" size={18} aria-hidden="true" />
             </a>
             <a href={"mailto:" + contact.email}>
               <Mail size={20} aria-hidden="true" />
-              <span><strong>Email</strong>{emailName}<wbr />@{emailDomain}</span>
+              <span><strong>Email for Plans &amp; Specs</strong>{emailName}<wbr />@{emailDomain}</span>
+              <ArrowUpRight className="contact-card-arrow" size={18} aria-hidden="true" />
             </a>
             <a href={whatsappLink("Hello Dhanyashree Homes, I’d like to know more about Sunrise Manor.")}>
               <MessageCircle size={20} aria-hidden="true" />
-              <span><strong>WhatsApp</strong>{contact.whatsapp}</span>
+              <span><strong>WhatsApp Desk</strong>{contact.whatsapp}</span>
+              <ArrowUpRight className="contact-card-arrow" size={18} aria-hidden="true" />
             </a>
             <div>
               <MapPin size={20} aria-hidden="true" />
-              <span><strong>Sales contact locality</strong>{contact.location}</span>
+              <span><strong>Sales Contact Locality</strong>{contact.location}</span>
             </div>
           </address>
         </div>
@@ -80,12 +83,12 @@ export default function ContactPage() {
       <ContentSection id="enquiry-details" title={<>What to include in <em>your enquiry</em></>}>
         <div className="editorial-prose wide-prose" data-reveal>
           <p>
-            Mention Sunrise Manor and the features you’d like to see, such as the balcony layout,
+            Mention Sunrise Manor or Dhanyashree Anantam and the features you’d like to see, such as the balcony layout,
             lift access or parking. Share a flat number if you’ve already discussed one with the team.
           </p>
           <p>
             For a visit, tell us your preferred date and a time window that works for you. Mention any access
-            requirements and confirm the exact meeting point in Kishangarh before travelling.
+            requirements and confirm the exact meeting point before travelling.
           </p>
         </div>
       </ContentSection>

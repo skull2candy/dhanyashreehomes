@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { contact, whatsappLink } from "@/lib/contact";
 import { residencePath, residences } from "@/lib/residences";
 
@@ -24,8 +24,8 @@ export function SiteFooter() {
                 </span>
                 <span className="footer-wordmark">Dhanyashree <em>Homes</em></span>
               </Link>
-              <p>Residential property in South Delhi.</p>
-              <Link className="footer-text-link" href="/about/">About us</Link>
+              <p>Apartments and independent floors in South Delhi, established in 2019.</p>
+              <Link className="footer-text-link" href="/about/">About us <ArrowUpRight size={15} aria-hidden="true" /></Link>
             </div>
             <span className="footer-image-note">Architectural concept</span>
           </div>
@@ -58,10 +58,10 @@ export function SiteFooter() {
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Dhanyashree Homes Pvt. Ltd.</p>
           <nav className="footer-social" aria-label="Social media">
-            <a href={contact.instagram}>Instagram</a>
-            <a href={contact.youtube}>YouTube</a>
+            <a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={contact.youtube} target="_blank" rel="noopener noreferrer">YouTube <ArrowUpRight size={14} aria-hidden="true" /></a>
           </nav>
-          <a className="footer-back-to-top footer-text-link" href="#main-content">Back to top</a>
+          <a className="footer-back-to-top footer-text-link" href="#main-content">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
         </div>
       </div>
     </footer>

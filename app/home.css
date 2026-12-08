@@ -415,8 +415,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: .7rem;
-  padding: clamp(1.1rem, 2.3vw, 1.8rem);
+  gap: .65rem;
+  padding: clamp(1.15rem, 2.3vw, 1.8rem);
 }
 
 .home-project-topline {
@@ -435,22 +435,37 @@
 }
 
 .home-project-copy h3 {
-  font-size: clamp(1.85rem, 2.85vw, 2.75rem);
+  font-size: clamp(1.85rem, 2.85vw, 2.7rem);
 }
 
-.home-project-information {
-  display: grid;
-  gap: .3rem;
-  padding-top: .55rem;
-  border-top: 1px solid var(--line);
+.home-project-neighbourhood {
   color: var(--ink-muted);
   font-size: .925rem;
 }
 
-.home-project-information p:last-child {
+.home-project-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem 1rem;
+  margin-top: auto;
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-project-specs dt {
+  color: var(--ink-muted);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.home-project-specs dd {
+  margin-top: .12rem;
+  font-size: .95rem;
   font-weight: 750;
   color: var(--brown);
-  font-variant-numeric: tabular-nums;
 }
 
 .home-project-action {
@@ -458,8 +473,8 @@
   align-items: center;
   justify-content: space-between;
   gap: .7rem;
-  margin-top: auto;
-  padding-top: .95rem;
+  margin-top: .35rem;
+  padding-top: .9rem;
   border-top: 1px solid var(--line);
   color: var(--olive);
   font-size: .9125rem;
@@ -523,6 +538,33 @@
 .home-viewing-copy > p:not(.eyebrow):not(.home-project-location) {
   max-width: 39ch;
   color: var(--ink-muted);
+}
+
+.home-viewing-specs {
+  display: grid;
+  gap: .55rem;
+  margin-top: 1.35rem;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-viewing-specs li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--ink-muted);
+  font-size: .95rem;
+}
+
+.home-viewing-specs svg {
+  flex: none;
+  color: var(--olive);
+}
+
+.home-viewing-specs strong {
+  color: var(--brown);
 }
 
 /* Upcoming Dhanyashree Anantam Band (Olive) */
@@ -706,6 +748,14 @@
 
   .home-project-card:is(:hover, :focus-visible) .home-project-action svg {
     translate: .16rem -.16rem;
+  }
+
+  .home-viewing-balcony {
+    transition: translate .45s var(--ease-arrival);
+  }
+
+  .home-viewing-images:hover .home-viewing-balcony {
+    translate: 0 -.35rem;
   }
 }
 

@@ -1,54 +1,78 @@
 :root {
-  --ease-arrival: cubic-bezier(.22, .72, .22, 1);
+  --ease-arrival: cubic-bezier(.19, 1, .22, 1);
   --ease-interaction: cubic-bezier(.25, .8, .3, 1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-enter] > *, [data-arrive] {
-    animation: content-arrival .65s var(--ease-arrival) both;
+    animation: content-arrival .72s var(--ease-arrival) both;
   }
 
   [data-enter] > :nth-child(2) {
-    animation-delay: 70ms;
+    animation-delay: 75ms;
   }
 
   [data-enter] > :nth-child(3) {
-    animation-delay: 140ms;
+    animation-delay: 145ms;
   }
 
-  [data-enter] > :nth-child(n + 4) {
-    animation-delay: 200ms;
+  [data-enter] > :nth-child(4) {
+    animation-delay: 215ms;
+  }
+
+  [data-enter] > :nth-child(n + 5) {
+    animation-delay: 265ms;
   }
 
   [data-enter] > :focus-within {
     animation: none;
   }
 
+  .eyebrow::before {
+    transform-origin: left;
+    animation: rule-draw .7s var(--ease-arrival) both;
+  }
+
+  .home-hero-stats > div {
+    animation: row-arrival .6s var(--ease-arrival) both;
+  }
+
+  .home-hero-stats > div:nth-child(1) { animation-delay: 240ms; }
+  .home-hero-stats > div:nth-child(2) { animation-delay: 310ms; }
+  .home-hero-stats > div:nth-child(3) { animation-delay: 380ms; }
+
   [data-reveal] {
     transition:
-      opacity .56s var(--ease-arrival),
-      translate .56s var(--ease-arrival);
+      opacity .68s var(--ease-arrival),
+      translate .68s var(--ease-arrival);
   }
 
   [data-reveal-pending]:not(:focus-within) {
     opacity: 0;
-    translate: 0 1.25rem;
+    translate: 0 1.45rem;
   }
 
   [data-reveal]:focus-within {
     transition: none;
   }
 
-  :is(.detail-grid, .home-project-grid, .faq-list) > [data-reveal]:nth-child(2) {
-    transition-delay: 55ms;
+  :is(.detail-grid, .home-project-grid, .residence-list, .faq-list) > [data-reveal]:nth-child(2) {
+    transition-delay: 70ms;
   }
 
-  :is(.detail-grid, .home-project-grid, .faq-list) > [data-reveal]:nth-child(3) {
-    transition-delay: 110ms;
+  :is(.detail-grid, .home-project-grid, .residence-list, .faq-list) > [data-reveal]:nth-child(3) {
+    transition-delay: 140ms;
   }
 
-  :is(.detail-grid, .home-project-grid, .faq-list) > [data-reveal]:nth-child(n + 4) {
-    transition-delay: 145ms;
+  :is(.detail-grid, .home-project-grid, .residence-list, .faq-list) > [data-reveal]:nth-child(n + 4) {
+    transition-delay: 190ms;
+  }
+
+  .site-header {
+    transition:
+      background-color .28s var(--ease-interaction),
+      box-shadow .28s var(--ease-interaction),
+      border-color .28s var(--ease-interaction);
   }
 
   .primary-navigation > a:not(.button)::after {
@@ -82,7 +106,9 @@
     isolation: isolate;
     overflow: hidden;
     transition:
-      background-color .2s var(--ease-interaction),
+      background-color .22s var(--ease-interaction),
+      border-color .22s var(--ease-interaction),
+      color .22s var(--ease-interaction),
       translate .24s var(--ease-interaction),
       box-shadow .24s var(--ease-interaction);
   }
@@ -90,21 +116,30 @@
   .button::after {
     position: absolute;
     inset: 0;
-    background: linear-gradient(112deg, transparent 25%, rgb(255 255 255 / 17%) 50%, transparent 75%);
-    translate: -110% 0;
+    background: linear-gradient(112deg, transparent 25%, rgb(255 255 255 / 20%) 50%, transparent 75%);
+    translate: -115% 0;
     pointer-events: none;
     content: "";
   }
 
-  .button:active, .filters button:active, .menu-button:active {
+  .button svg, .text-link svg {
+    transition: translate .24s var(--ease-interaction);
+  }
+
+  .button:is(:hover, :focus-visible) svg,
+  .text-link:is(:hover, :focus-visible) svg {
+    translate: 2px 0;
+  }
+
+  .button:active, .filters button:active, .menu-button:active, .visit-chip:active {
     translate: 0 1px;
   }
 
   .button:focus-visible::after {
-    animation: button-light .62s var(--ease-interaction);
+    animation: button-light .68s var(--ease-interaction);
   }
 
-  .filters button {
+  .filters button, .visit-chip {
     transition:
       background-color .2s var(--ease-interaction),
       border-color .2s var(--ease-interaction),
@@ -113,23 +148,23 @@
   }
 
   [data-filter-results] > li {
-    animation: row-arrival .42s var(--ease-arrival) both;
+    animation: row-arrival .46s var(--ease-arrival) both;
   }
 
   [data-filter-results] > li:nth-child(2) {
-    animation-delay: 50ms;
+    animation-delay: 60ms;
   }
 
   [data-filter-results] > li:nth-child(3) {
-    animation-delay: 100ms;
+    animation-delay: 120ms;
   }
 
   [data-filter-results] > li:nth-child(4) {
-    animation-delay: 135ms;
+    animation-delay: 165ms;
   }
 
   [data-filter-results] > li:nth-child(n + 5) {
-    animation-delay: 165ms;
+    animation-delay: 200ms;
   }
 
   [data-filter-results] > li:focus-within {
@@ -148,9 +183,9 @@
   }
 
   .gallery-slide {
-    scale: 1.04;
+    scale: 1.035;
     transition:
-      scale .6s var(--ease-arrival),
+      scale .65s var(--ease-arrival),
       opacity .48s var(--ease-arrival);
   }
 
@@ -160,12 +195,13 @@
 
   .gallery-thumbnails button {
     transition:
-      background-color .23s var(--ease-interaction),
-      border-color .23s var(--ease-interaction);
+      background-color .22s var(--ease-interaction),
+      border-color .22s var(--ease-interaction),
+      translate .2s var(--ease-interaction);
   }
 
   .gallery-dialog[open] {
-    animation: content-arrival .35s var(--ease-arrival) both;
+    animation: content-arrival .36s var(--ease-arrival) both;
   }
 
   .gallery-dialog[open]::backdrop {
@@ -173,7 +209,11 @@
   }
 
   .photo-frame[data-arrive] img {
-    animation: editorial-framing 1.15s var(--ease-arrival);
+    animation: editorial-framing 1.2s var(--ease-arrival);
+  }
+
+  .faq-list summary {
+    transition: color .2s var(--ease-interaction), background-color .2s var(--ease-interaction);
   }
 
   .faq-toggle::after {
@@ -187,7 +227,7 @@
   }
 
   .faq-list details[open] > p {
-    animation: row-arrival .32s var(--ease-arrival) both;
+    animation: row-arrival .34s var(--ease-arrival) both;
   }
 
   .form-field :is(input, select, textarea) {
@@ -218,6 +258,10 @@
     rotate: 180deg;
   }
 
+  .contact-card > * {
+    transition: background-color .2s var(--ease-interaction), padding-inline .22s var(--ease-interaction);
+  }
+
   @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
     .faq-list details::details-content {
       display: flow-root;
@@ -225,8 +269,8 @@
       overflow: clip;
       interpolate-size: allow-keywords;
       transition:
-        block-size .36s var(--ease-arrival),
-        content-visibility .36s allow-discrete;
+        block-size .38s var(--ease-arrival),
+        content-visibility .38s allow-discrete;
     }
 
     .faq-list details[open]::details-content {
@@ -251,24 +295,28 @@
   @media (hover: hover) {
     .button:hover {
       translate: 0 -2px;
-      box-shadow: 0 .35rem 1rem rgb(40 25 16 / 15%);
+      box-shadow: 0 .45rem 1.25rem rgb(40 25 16 / 16%);
     }
 
     .button:hover::after {
-      animation: button-light .62s var(--ease-interaction);
+      animation: button-light .68s var(--ease-interaction);
     }
 
     .photo-frame img {
-      transition: scale .7s var(--ease-arrival);
+      transition: scale .78s var(--ease-arrival);
     }
 
     .photo-frame:hover img, .residence-card:hover img {
-      scale: 1.055;
+      scale: 1.05;
     }
 
     .residence-card:hover {
       translate: 0 -4px;
-      box-shadow: 0 .6rem 1.5rem rgb(41 25 16 / 14%);
+      box-shadow: 0 .85rem 2rem rgb(41 25 16 / 13%);
+    }
+
+    .gallery-thumbnails button:hover {
+      translate: 0 -2px;
     }
 
     .contact-card a svg {
@@ -285,9 +333,9 @@
       opacity: 0;
       translate: 0 -.45rem;
       transition:
-        opacity .22s var(--ease-interaction),
-        translate .22s var(--ease-interaction),
-        visibility 0s linear .22s;
+        opacity .24s var(--ease-interaction),
+        translate .24s var(--ease-interaction),
+        visibility 0s linear .24s;
     }
 
     .primary-navigation[data-open="true"] {
@@ -297,19 +345,19 @@
     }
 
     .primary-navigation[data-open="true"] > a {
-      animation: row-arrival .32s var(--ease-arrival) both;
+      animation: row-arrival .34s var(--ease-arrival) both;
     }
 
     .primary-navigation[data-open="true"] > a:nth-child(2) {
-      animation-delay: 40ms;
+      animation-delay: 45ms;
     }
 
     .primary-navigation[data-open="true"] > a:nth-child(3) {
-      animation-delay: 80ms;
+      animation-delay: 90ms;
     }
 
     .primary-navigation[data-open="true"] > a:nth-child(n + 4) {
-      animation-delay: 120ms;
+      animation-delay: 135ms;
     }
 
     .primary-navigation[data-open="true"] > a:focus-visible {
@@ -327,8 +375,8 @@
 
 @keyframes content-arrival {
   from {
-    opacity: .45;
-    translate: 0 .85rem;
+    opacity: .35;
+    translate: 0 1rem;
   }
   to {
     opacity: 1;
@@ -338,8 +386,8 @@
 
 @keyframes row-arrival {
   from {
-    opacity: .52;
-    translate: 0 .48rem;
+    opacity: .42;
+    translate: 0 .55rem;
   }
   to {
     opacity: 1;
@@ -347,9 +395,14 @@
   }
 }
 
+@keyframes rule-draw {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
 @keyframes button-light {
-  from { translate: -110% 0; }
-  to { translate: 110% 0; }
+  from { translate: -115% 0; }
+  to { translate: 115% 0; }
 }
 
 @keyframes reading-progress {
@@ -358,7 +411,7 @@
 }
 
 @keyframes editorial-framing {
-  from { scale: 1.09; }
+  from { scale: 1.08; }
   to { scale: 1; }
 }
 

@@ -24,6 +24,7 @@ function ResidenceCards({ items }: { items: readonly Residence[] }) {
         const soldOut = residence.status === "Sold out";
         const underConstruction = residence.status === "Under construction";
         const id = "card-" + residence.slug;
+        const layoutSizes = residence.layouts?.map(({ area }) => area).join(" / ");
         return (
           <li key={residence.slug}>
             <Link
@@ -48,6 +49,7 @@ function ResidenceCards({ items }: { items: readonly Residence[] }) {
                   {!soldOut && residence.price && <div><dt>Price</dt><dd>{residence.price}</dd></div>}
                   <div><dt>Layout</dt><dd>{residence.configuration}</dd></div>
                   {residence.area && <div><dt>Flat size</dt><dd>{residence.area}</dd></div>}
+                  {!residence.area && layoutSizes && <div><dt>Plot sizes</dt><dd>{layoutSizes}</dd></div>}
                   {soldOut && <div><dt>Home type</dt><dd>{residence.type}</dd></div>}
                 </dl>
                 <span className="text-link" aria-hidden="true">{soldOut || underConstruction ? "View project" : "View residence"}</span>
@@ -66,6 +68,22 @@ export function ResidenceDirectory() {
 
   return (
     <div className="directory">
+      <nav className="directory-summary" aria-label="Jump to availability group" data-enter>
+        <a className="directory-jump" href="#available">
+          Available now <span>{availableResidences.length}</span>
+        </a>
+        {constructionResidences.length > 0 && (
+          <a className="directory-jump" href="#under-construction">
+            Under construction <span>{constructionResidences.length}</span>
+          </a>
+        )}
+        {soldResidences.length > 0 && (
+          <a className="directory-jump" href="#sold-out">
+            Sold-out archive <span>{soldResidences.length}</span>
+          </a>
+        )}
+      </nav>
+
       <section className="directory-group" aria-labelledby="available">
         <div className="directory-tools">
           <h2 id="available">Available now</h2>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { SitePhoto } from "@/lib/photos";
 
@@ -43,8 +43,12 @@ function GalleryControls({
       </p>
       {total > 1 && (
         <div className="gallery-buttons" role="group" aria-label="Change photo">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous photo">Previous</button>
-          <button type="button" onClick={() => move(1)} aria-label="Next photo">Next</button>
+          <button type="button" onClick={() => move(-1)} aria-label="Previous photo">
+            <ChevronLeft size={16} aria-hidden="true" /> Previous
+          </button>
+          <button type="button" onClick={() => move(1)} aria-label="Next photo">
+            Next <ChevronRight size={16} aria-hidden="true" />
+          </button>
         </div>
       )}
     </div>

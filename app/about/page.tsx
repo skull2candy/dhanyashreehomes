@@ -48,6 +48,24 @@ export default function AboutPage() {
             We encourage buyers to walk the route to the apartment during their viewing.
           </p>
         </div>
+        <dl className="about-facts" data-reveal>
+          <div>
+            <dt>Founded</dt>
+            <dd>2019</dd>
+          </div>
+          <div>
+            <dt>Founding Chair</dt>
+            <dd>Apoorva Singh</dd>
+          </div>
+          <div>
+            <dt>Focus Region</dt>
+            <dd>South Delhi</dd>
+          </div>
+          <div>
+            <dt>Home Types</dt>
+            <dd>2, 3 &amp; 4 BHK</dd>
+          </div>
+        </dl>
       </ContentSection>
 
       <ContentSection id="design-approach" title={<>What we look for <em>in a home</em></>} tone="cream">

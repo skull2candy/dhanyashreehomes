@@ -213,6 +213,12 @@ button {
   -webkit-backdrop-filter: blur(12px);
 }
 
+.site-header[data-scrolled="true"] {
+  border-bottom-color: var(--line-strong);
+  background: rgb(251 248 242 / 98%);
+  box-shadow: 0 .6rem 1.8rem rgb(48 32 25 / 8%);
+}
+
 .header-inner {
   display: flex;
   justify-content: space-between;
@@ -545,9 +551,23 @@ button {
   text-underline-offset: .28em;
 }
 
+.contact-card a > span {
+  flex: 1;
+}
+
 .contact-card a:hover strong {
   text-decoration: underline;
   text-decoration-color: var(--brass);
+}
+
+.contact-card-arrow {
+  margin-top: .3rem;
+  color: var(--brass);
+  opacity: .72;
+}
+
+.contact-card a:hover .contact-card-arrow {
+  opacity: 1;
 }
 
 .contact-card strong {
@@ -643,6 +663,167 @@ button {
   margin-top: -.45rem;
   color: var(--ink-muted);
   font-size: .85rem;
+}
+
+.visit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-top: .15rem;
+}
+
+.visit-chip {
+  min-height: 2.25rem;
+  padding: .3rem .75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-warm);
+  font-size: .8125rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.visit-chip:hover {
+  border-color: var(--olive);
+}
+
+.visit-chip[aria-pressed="true"] {
+  border-color: var(--olive);
+  background: var(--olive);
+  color: var(--ivory);
+}
+
+.visit-preview {
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--brass);
+  border-radius: 2px;
+  background: var(--surface-warm);
+}
+
+.visit-preview-title {
+  margin-bottom: .35rem;
+  color: var(--ink-muted);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.visit-preview pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-body);
+  font-size: .85rem;
+  line-height: 1.5;
+  color: var(--brown);
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: white;
+}
+
+.about-facts > div {
+  position: relative;
+  padding: 1.15rem 1.35rem;
+}
+
+.about-facts > div::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 2.25rem;
+  height: 2px;
+  background: var(--brass);
+  content: "";
+}
+
+.about-facts > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.about-facts dt {
+  color: var(--olive);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.about-facts dd {
+  margin-top: .25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.15;
+}
+
+.directory-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-bottom: 2.2rem;
+}
+
+.directory-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.65rem;
+  padding: .42rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-warm);
+  font-size: .875rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.directory-jump:hover {
+  border-color: var(--brass);
+  background: var(--cream);
+}
+
+.directory-jump span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding-inline: .35rem;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--ivory);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 50rem) {
+  .about-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-facts > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .about-facts > div:nth-child(3) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 34rem) {
+  .about-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-facts > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 
 /* Residence detail header */

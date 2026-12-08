@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, MapPin, Phone } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { PhotoFrame } from "@/components/photo-frame";
 import { contact } from "@/lib/contact";
@@ -178,6 +178,9 @@ export default function HomePage() {
               const id = "project-" + residence.slug;
               const sold = residence.status === "Sold out";
               const construction = residence.status === "Under construction";
+              const sizeLabel = residence.area
+                ? residence.area
+                : residence.layouts?.map(({ area }) => area).join(" / ") ?? residence.type;
 
               return (
                 <li id={id} key={residence.slug} data-reveal>
@@ -195,11 +198,26 @@ export default function HomePage() {
                         <span className="home-project-index" aria-hidden="true">0{index + 1}</span>
                       </div>
                       <h3 id={id + "-name"}>{residence.name}</h3>
-                      <div className="home-project-information" id={id + "-summary"}>
-                        <p>{residence.neighbourhood}</p>
-                        <p>{[residence.configuration, residence.area, construction ? "Price on call" : residence.price].filter(Boolean).join(" · ")}</p>
-                      </div>
-                      <span className="home-project-action" aria-hidden="true">View project <ArrowUpRight size={18} /></span>
+                      <p className="home-project-neighbourhood" id={id + "-summary"}>{residence.neighbourhood}</p>
+                      <dl className="home-project-specs">
+                        <div>
+                          <dt>Layout</dt>
+                          <dd>{residence.configuration}</dd>
+                        </div>
+                        <div>
+                          <dt>{residence.area ? "Flat size" : residence.layouts ? "Sizes" : "Type"}</dt>
+                          <dd>{sizeLabel}</dd>
+                        </div>
+                        {!sold && (
+                          <div>
+                            <dt>Price</dt>
+                            <dd>{construction ? "On call" : residence.price}</dd>
+                          </div>
+                        )}
+                      </dl>
+                      <span className="home-project-action" aria-hidden="true">
+                        {sold ? "View project archive" : "Explore residence"} <ArrowUpRight size={18} />
+                      </span>
                     </div>
                   </Link>
                 </li>
@@ -223,6 +241,11 @@ export default function HomePage() {
               Inspect our newly constructed 2 BHK apartments in person. Review the floor plan before you arrive
               and see the lift access, parking arrangement, and finishes firsthand.
             </p>
+            <ul className="home-viewing-specs">
+              <li><Check size={16} aria-hidden="true" /><span><strong>2 BHK</strong> · 750–800 sq ft</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>₹60 lakh</strong> · Registry property</span></li>
+              <li><Check size={16} aria-hidden="true" /><span><strong>Lift access</strong> &amp; car parking available</span></li>
+            </ul>
             <div className="home-actions">
               <Link className="button button-brown" href={visitHref}>Book a visit <ArrowUpRight size={17} aria-hidden="true" /></Link>
               <Link className="text-link" href={residencePath(sunriseManor.slug)}>See property details</Link>

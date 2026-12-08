@@ -32,24 +32,32 @@ export function MotionStage({ children }: { children: ReactNode }) {
       reset();
       if (preference.matches || !stage) return;
 
-      entrance = stage.animate?.([{ opacity: 0.9 }, { opacity: 1 }], {
-        duration: 280,
-        easing: "ease-out",
-      });
+      entrance = stage.animate?.(
+        [
+          { opacity: 0.92, transform: "translateY(6px)" },
+          { opacity: 1, transform: "translateY(0)" },
+        ],
+        {
+          duration: 320,
+          easing: "cubic-bezier(0.19, 1, 0.22, 1)",
+        },
+      );
 
       if (!("IntersectionObserver" in window)) return;
 
       const belowFold = Array.from(stage.querySelectorAll("[data-reveal]")).filter(
-        (element) => element.getBoundingClientRect().top > window.innerHeight + 32,
+        (element) => element.getBoundingClientRect().top > window.innerHeight + 24,
       );
 
       observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) reveal(entry.target);
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+              reveal(entry.target);
+            }
           }
         },
-        { rootMargin: "0px 0px 24px 0px" },
+        { rootMargin: "0px 0px 48px 0px", threshold: 0.01 },
       );
 
       for (const element of belowFold) {

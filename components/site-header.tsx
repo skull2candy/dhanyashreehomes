@@ -16,6 +16,7 @@ const navigation = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname().replace(/\/$/, "") || "/";
@@ -30,6 +31,16 @@ export function SiteHeader() {
       ? { href: contact.phoneLink, label: "Call for price" }
       : { href: bookingHref, label: "Book a visit" };
   const isPhoneAction = headerAction.href.startsWith("tel:");
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 18);
+    }
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -52,7 +63,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="site-header" ref={headerRef} onKeyDown={closeOnEscape}>
+    <header className="site-header" data-scrolled={scrolled} ref={headerRef} onKeyDown={closeOnEscape}>
       <div className="frame header-inner">
         <Link className="brand" href="/" onClick={() => setMenuOpen(false)}>
           <span className="brand-mark" aria-hidden="true">
