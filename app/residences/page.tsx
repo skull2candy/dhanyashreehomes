@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
-import { FeaturedResidence } from "@/components/featured-residence";
-import { PhotoFrame } from "@/components/photo-frame";
 import { ResidenceDirectory } from "@/components/residence-directory";
-import { sitePhotos } from "@/lib/photos";
+import { residenceBookingPath, residencePath, residencePlanPath, sunriseManor } from "@/lib/residences";
 
 export const metadata: Metadata = {
-  title: "Residences in South Delhi",
-  description: "Explore apartments and independent floors in Chattarpur, Vasant Kunj and Shantikunj.",
+  title: "Available Residences in South Delhi",
+  description: "Browse Sunrise Manor, a ready-to-move-in 2 BHK listing in Kishangarh, Vasant Kunj, at ₹60 lakh.",
   alternates: { canonical: "/residences/" },
 };
+
+const listingHref = residencePath(sunriseManor.slug);
+const planHref = residencePlanPath(sunriseManor.slug);
+const visitHref = residenceBookingPath(sunriseManor.slug);
 
 export default function ResidencesPage() {
   return (
@@ -17,70 +19,36 @@ export default function ResidencesPage() {
       <section className="frame portfolio-section" aria-labelledby="portfolio-title">
         <div className="section-intro" data-enter>
           <div>
-            <p className="eyebrow">The residences</p>
-            <h1 id="portfolio-title">Find your <em>place.</em></h1>
+            <p className="eyebrow">South Delhi</p>
+            <h1 id="portfolio-title">Available <em>residences</em></h1>
           </div>
-          <p>Compare five South Delhi addresses by residence type, bedroom count and published area.</p>
+          <p>See current pricing, property photos and floor plans, then arrange a viewing.</p>
         </div>
-
-        <PhotoFrame photo={sitePhotos.portfolio} className="portfolio-landscape" sizes="100vw" motion="arrive" />
-
-        <nav className="section-nav" aria-label="On this page">
-          <a href="#portfolio">Directory</a>
-          <a href="#flagship">Featured residence</a>
-          <a href="#neighbourhoods">Neighbourhoods</a>
-          <a href="#compare-plans">Buyer’s guide</a>
-          <a href="#questions">FAQs</a>
-        </nav>
         <ResidenceDirectory />
       </section>
 
-      <ContentSection
-        id="flagship"
-        title={<>A signature <em>Chattarpur address</em></>}
-        intro="At Magnolia’s, compare several bedroom configurations within one development and see how the balconies and shared rooftop relate to the apartment plans."
-        tone="cream"
-      >
-        <FeaturedResidence />
-      </ContentSection>
-
-      <ContentSection id="neighbourhoods" title={<>Compare by <em>neighbourhood</em></>}>
+      <ContentSection id="review-the-listing" title={<>Review the home <em>before you go</em></>} tone="cream">
         <DetailGrid items={[
-          { title: "Chattarpur", description: "Magnolia’s has the broadest published choice of bedroom configurations in this portfolio. Its two-, three- and four-bedroom apartments range from 1,000 to 2,500 sq ft, with generous balconies and shared rooftop space.", action: { href: "/residences/magnolias-chattarpur/", label: "Read the Magnolia’s project guide" } },
-          { title: "Vasant Kunj", description: "Quartz is a 1,200 sq ft two-bedroom independent floor. The main points to compare are the open kitchen and living area, practical storage and how you arrive from the covered parking area.", action: { href: "/residences/dhanyashree-quartz/", label: "Read the Quartz project guide" } },
-          { title: "Shantikunj", description: "Shantikunj offers the most variety of residence types in the portfolio. The Aralias lists four-bedroom independent floors, Emporia offers three-bedroom apartments, and Midtown lists two- and three-bedroom apartments.", action: { href: "#portfolio", label: "Compare all five residences" } },
-        ]} />
-      </ContentSection>
-
-      <ContentSection
-        id="compare-plans"
-        title={<>How to compare <em>the plans</em></>}
-        intro="Use the directory to choose a starting point, then review the detailed floor plan and specifications for the home you want to view."
-        tone="olive"
-      >
-        <DetailGrid items={[
-          { title: "Match rooms to needs", description: "List the rooms you need for sleeping, work, hosting and storage. Check the usable width of each room and how it connects to the rest of the home, from the entry to the kitchen and balconies." },
-          { title: "Use comparable area measurements", description: "The directory uses published project areas. Ask the team how the area is measured for each shortlisted unit, which parts of the home it covers, and whether the dimensioned plans use the same basis." },
-          { title: "Check the building features you’ll use", description: "Identify which outdoor areas are private, which amenities are shared, and how parking and lift access are arranged. Ask for the details associated with the particular floor or apartment." },
-          { title: "Review the route to the address", description: "Test an everyday trip from the project to work, school, a Metro station or regular shopping. Allow time to look at the building entrance and the stretch between the home and the main road." },
+          { title: "See the property photos", description: "Look at the building from the lane, then see the rooms, kitchen and balcony outlook in the gallery.", action: { href: listingHref + "#gallery", label: "Open the Sunrise Manor gallery" } },
+          { title: "Read the full-floor plan", description: "Find the numbered flats, room dimensions and shared areas. Ask the sales team which flat is available for your visit.", action: { href: planHref, label: "View the floor plan" } },
+          { title: "Confirm the viewing details", description: "Ask about the exact flat area, the parking arrangement and where to meet in Kishangarh.", action: { href: visitHref, label: "Request a viewing" } },
         ]} />
       </ContentSection>
 
       <FaqSection
-        title="Questions about the portfolio"
+        title="Listing questions"
         questions={[
-          { question: "Which projects offer two bedrooms?", answer: "Magnolia’s, Quartz and Midtown list a two-bedroom configuration. Their locations and types differ, so compare the individual plans and check which units are currently available." },
-          { question: "Which projects have four-bedroom homes?", answer: "Magnolia’s includes four-bedroom apartments and The Aralias is listed as a four-bedroom independent floor. Check the specific room sizes, outdoor space and arrival route at each address." },
-          { question: "How should I read a published area range?", answer: "The range shows the areas listed for that project. Ask for the area and dimensioned plan of the home you want to view, and confirm how the team measures and presents that area." },
-          { question: "Where can I get pricing and current availability?", answer: "Contact the sales team with the project name and your preferred bedroom configuration. Ask for current available options, a written price breakdown and any costs associated with the unit." },
+          { question: "What is currently listed?", answer: "Sunrise Manor is a ready-to-move-in 2 BHK listing in Kishangarh, Vasant Kunj, South Delhi. It is listed at ₹60 lakh." },
+          { question: "What do the two area figures refer to?", answer: "The 750–800 sq ft range refers to the flat. Approximately 700 sq yd is the size of the building plot." },
+          { question: "Can I check the floor plan before deciding which flat to see?", answer: "Yes. The detail page shows the supplied full-floor plan with numbered flats. The team can match a viewing to a flat number on the plan." },
         ]}
       />
 
       <PageAction
-        title={<>Have a <em>shortlist?</em></>}
-        description="Open a project page to book with that residence already selected, or contact us for help comparing floor plans."
-        primary={{ href: "/book-a-visit/", label: "Book a visit" }}
-        secondary={{ href: "/contact/", label: "Ask about the residences" }}
+        title={<>Arrange a <em>Sunrise Manor visit</em></>}
+        description="Ask the sales team about available flats, a specific layout or a preferred viewing time."
+        primary={{ href: visitHref, label: "Book a visit" }}
+        secondary={{ href: "/contact/", label: "Contact the sales team" }}
       />
     </main>
   );

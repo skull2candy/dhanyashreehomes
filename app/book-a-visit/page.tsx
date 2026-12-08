@@ -5,10 +5,11 @@ import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components
 import { PhotoFrame } from "@/components/photo-frame";
 import { VisitForm } from "@/components/visit-form";
 import { sitePhotos } from "@/lib/photos";
+import { residencePlanPath, sunriseManor, sunrisePhotos } from "@/lib/residences";
 
 export const metadata: Metadata = {
   title: "Book a Visit",
-  description: "Arrange a private appointment to see a Dhanyashree Homes residence in South Delhi.",
+  description: "Arrange a private appointment to see Sunrise Manor in Kishangarh, Vasant Kunj, South Delhi.",
   alternates: { canonical: "/book-a-visit/" },
 };
 
@@ -21,10 +22,10 @@ export default function BookVisitPage() {
             <div className="visit-intro" data-enter>
               <p className="eyebrow">Private appointments</p>
               <h1 id="visit-title">Come see it <em>for yourself.</em></h1>
-              <p>Choose a residence and let us know when you’d like to visit. Our team can help arrange a time.</p>
+              <p>Let us know when you’d like to see Sunrise Manor in Kishangarh, Vasant Kunj. Our team can help arrange a time.</p>
               <Link className="text-link" href="/contact/">Find other ways to get in touch</Link>
             </div>
-            <PhotoFrame photo={sitePhotos.visit} className="visit-photo" motion="arrive" />
+            <PhotoFrame photo={sunrisePhotos.room} className="visit-photo" motion="arrive" />
           </div>
           <div id="request-visit">
             <Suspense fallback={<div className="visit-form form-loading" role="status">Loading the booking form…</div>}>
@@ -40,7 +41,7 @@ export default function BookVisitPage() {
         intro="Share a few details about the home you want to see, then coordinate the appointment with our team."
       >
         <DetailGrid items={[
-          { title: "Choose a residence", description: "Select the project you want to see. If you are still deciding, use that option in the form and add the areas, bedroom counts or features you are considering." },
+          { title: "Review the floor plan", description: "If you have a particular layout in mind, include the flat number from the supplied plan in your message.", action: { href: residencePlanPath(sunriseManor.slug), label: "View the floor plan" } },
           { title: "Propose a time and share your questions", description: "Add a preferred day and time window in the message field. Include any specific plans or amenities you want to see, and mention any access needs before the team arranges the visit." },
           { title: "Review, send and confirm", description: "Continue to WhatsApp, review your draft, and send it when it is ready. The team can confirm the time, meeting point and which residence or floor can be viewed." },
         ]} />
@@ -49,13 +50,13 @@ export default function BookVisitPage() {
       <ContentSection
         id="viewing-checklist"
         title={<>Take a <em>viewing checklist</em></>}
-        intro="A few measurements and questions can make it easier to compare different homes after the visit."
+        intro="Bring any measurements or questions you want to check against the apartment and plan."
         tone="cream"
       >
         <DetailGrid items={[
           { title: "Furniture and clearances", description: "Bring the dimensions of your sofa, dining table, bed or desk. Check where doors, windows and wardrobes open and whether there is room to move around your furniture." },
           { title: "Daylight and ventilation", description: "Notice the direction of the windows and balconies, which rooms get direct light, and how the kitchen and bathrooms ventilate. Ask whether you can view the preferred unit during daylight." },
-          { title: "Entry, parking and shared areas", description: "Ask to see the route from the building entrance or parking to the home. If a lounge, terrace or garden matters to you, include that space in the viewing request." },
+          { title: "Entry, parking and lift", description: "Ask to see the route from the parking area to the flat. If you have a specific lift or entry requirement, include it in your viewing request." },
           { title: "The documents you want to compare", description: "Request the dimensioned floor plan, area breakdown, specifications and pricing details for the home you are considering. Keep each set of documents with the name of the residence and the unit you saw." },
         ]} />
       </ContentSection>
@@ -81,7 +82,7 @@ export default function BookVisitPage() {
       <FaqSection
         title="Site visit questions"
         questions={[
-          { question: "Can I ask to see two homes on the same day?", answer: "Yes. Include both project names and the time window that works for you in your request. The team can confirm the available viewing times and help you plan the travel between addresses." },
+          { question: "Can I ask to see a particular flat?", answer: "Yes. Include the flat number and your preferred time window so the team can confirm whether it is available to view." },
           { question: "Can I bring family members to a viewing?", answer: "Mention who is coming when the team arranges your appointment so they can share the appropriate entry instructions and allow time for everyone to see the home." },
           { question: "What if I have a question before sending the form?", answer: "Use the contact page to call or email the sales team. You can ask about floor plans, accessibility, parking, or which layouts are currently available to view." },
           { question: "How will I know where to meet the team?", answer: "Confirm the exact address, project entrance and meeting point in your conversation with the team. If you are driving, also ask where to park before leaving." },
@@ -91,7 +92,7 @@ export default function BookVisitPage() {
 
       <PageAction
         title={<>Plan your <em>site visit</em></>}
-        description="Select a residence and tell us a little about what you’d like to see."
+        description="Tell us when you’d like to visit Sunrise Manor and what you’d like to see."
         primary={{ href: "#request-visit", label: "Go to the booking form" }}
         secondary={{ href: "/residences/", label: "Browse residences first" }}
       />

@@ -1,5 +1,13 @@
 import type { SitePhoto } from "./photos";
 
+export type FloorPlan = {
+  preview: string;
+  pdf: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
 export type Residence = {
   slug: string;
   name: string;
@@ -7,168 +15,76 @@ export type Residence = {
   type: "Apartment" | "Independent floor";
   configuration: string;
   area: string;
+  plotArea: string;
+  price: string;
+  status: string;
   description: string;
   highlights: readonly string[];
   photos: readonly [SitePhoto, ...SitePhoto[]];
+  floorPlan?: FloorPlan;
 };
 
-export const residences: readonly Residence[] = [
-  {
-    slug: "magnolias-chattarpur",
-    name: "Magnolia’s of Chattarpur",
-    neighbourhood: "Chattarpur, New Delhi",
-    type: "Apartment",
-    configuration: "2, 3 & 4 BHK",
-    area: "1,000–2,500 sq ft",
-    description:
-      "Open-plan living, generous balconies and landscaped rooftop gardens make room for everyday life at this signature Chattarpur address.",
-    highlights: [
-      "Open-plan living areas and generous balconies",
-      "Landscaped rooftop gardens and a shared terrace",
-      "Secure basement parking and concierge services",
-      "Marble flooring and installed smart-home controls",
-    ],
-    photos: [
-      {
-        src: "/images/magnolias.webp",
-        alt: "Architectural rendering of the Magnolia’s of Chattarpur facade and balconies",
-        title: "Building exterior",
-        caption: "Project rendering",
-      },
-      {
-        src: "/images/magnolias-rooftop.webp",
-        alt: "An illustrative landscaped rooftop with cream stone planters, greenery and seating",
-        title: "Rooftop gardens",
-        caption: "Illustrative rooftop concept",
-      },
-    ],
-  },
-  {
-    slug: "dhanyashree-quartz",
-    name: "Dhanyashree Quartz",
-    neighbourhood: "Vasant Kunj, South Delhi",
-    type: "Independent floor",
-    configuration: "2 BHK",
-    area: "1,200 sq ft",
-    description:
-      "A Vasant Kunj address with an open living area, a modular kitchen and storage planned for everyday use.",
-    highlights: [
-      "Open kitchen and living area",
-      "Modular kitchen and integrated storage",
-      "Covered parking and 24-hour security",
-      "Access to local parks, shops and transport",
-    ],
-    photos: [
-      {
-        src: "/images/quartz-interior.webp",
-        alt: "An illustrative compact living and dining room with an open kitchen and walnut cabinetry",
-        title: "Open-plan living",
-        caption: "Illustrative interior concept",
-      },
-      {
-        src: "/images/quartz-kitchen.webp",
-        alt: "An illustrative modular kitchen with walnut storage and sunlit stone worktops",
-        title: "Modular kitchen",
-        caption: "Illustrative kitchen concept",
-      },
-    ],
-  },
-  {
-    slug: "aralias-of-dhanyashree",
-    name: "The Aralias of Dhanyashree",
-    neighbourhood: "Shantikunj, South Delhi",
-    type: "Independent floor",
-    configuration: "4 BHK",
-    area: "2,200+ sq ft",
-    description:
-      "Large-format family homes in Shantikunj, with high ceilings, private outdoor space and dedicated utility areas.",
-    highlights: [
-      "Four-bedroom layouts with high ceilings",
-      "Private terrace and balcony spaces",
-      "Dedicated staff quarters and utility areas",
-      "Established residential neighbourhood with green cover",
-    ],
-    photos: [
-      {
-        src: "/images/aralias-interior.webp",
-        alt: "An illustrative drawing room with tall doors opening to a planted terrace",
-        title: "Drawing room",
-        caption: "Illustrative interior concept",
-      },
-      {
-        src: "/images/aralias-terrace.webp",
-        alt: "An illustrative private terrace with stone paving, cream seating and leafy planting",
-        title: "Private terrace",
-        caption: "Illustrative terrace concept",
-      },
-    ],
-  },
-  {
-    slug: "dhanyashree-emporia",
-    name: "Dhanyashree Emporia",
-    neighbourhood: "Shantikunj, South Delhi",
-    type: "Apartment",
-    configuration: "3 BHK",
-    area: "1,200–1,600 sq ft",
-    description:
-      "Three-bedroom Shantikunj residences with airy living spaces, contemporary kitchens and a practical layout for family life.",
-    highlights: [
-      "Light-filled living and dining spaces",
-      "Contemporary kitchens and fitted storage",
-      "Covered parking and 24-hour security",
-      "Local markets and parks nearby",
-    ],
-    photos: [
-      {
-        src: "/images/emporia-interior.webp",
-        alt: "An illustrative airy drawing and dining room with a walnut table and fitted storage",
-        title: "Living and dining",
-        caption: "Illustrative interior concept",
-      },
-      {
-        src: "/images/emporia-bedroom.webp",
-        alt: "An illustrative daylit bedroom with warm linen and a fitted walnut wardrobe",
-        title: "Bedroom and storage",
-        caption: "Illustrative bedroom concept",
-      },
-    ],
-  },
-  {
-    slug: "dhanyashree-midtown",
-    name: "Dhanyashree Midtown",
-    neighbourhood: "Shantikunj, South Delhi",
-    type: "Apartment",
-    configuration: "2 & 3 BHK",
-    area: "650–1,250 sq ft",
-    description:
-      "Efficient two- and three-bedroom plans in Shantikunj, with shared spaces for residents and secure basement parking.",
-    highlights: [
-      "Community lounge and children’s play area",
-      "Secure basement parking and CCTV",
-      "Lifts and well-lit common areas",
-      "LED lighting and low-maintenance exterior finishes",
-    ],
-    photos: [
-      {
-        src: "/images/midtown-interior.webp",
-        alt: "An illustrative compact apartment with a quiet work nook and olive upholstery",
-        title: "Compact living",
-        caption: "Illustrative interior concept",
-      },
-      {
-        src: "/images/midtown-lounge.webp",
-        alt: "An illustrative community lounge with olive chairs and a shared timber table",
-        title: "Community lounge",
-        caption: "Illustrative shared-space concept",
-      },
-    ],
-  },
-];
+function sunrisePhoto(file: string, title: string, alt: string): SitePhoto {
+  return {
+    src: "/images/sunrise-manor/" + file + ".webp",
+    title,
+    alt,
+    caption: "Retouched property photo",
+  };
+}
 
-export const featuredResidence = residences[0];
+export const sunrisePhotos = {
+  building: sunrisePhoto("building", "Building from the lane", "Sunrise Manor’s cream and reddish-brown exterior, with black balcony railings along a narrow lane"),
+  facade: sunrisePhoto("facade-detail", "Balcony façade", "Close view of the building’s angled cream balconies and black railings"),
+  balcony: sunrisePhoto("balcony-door", "Balcony outlook", "Timber-framed windows and a door opening onto a balcony with black railings"),
+  kitchen: sunrisePhoto("kitchen", "Kitchen", "Beige kitchen cabinetry with a dark worktop and a tiled backsplash"),
+  room: sunrisePhoto("interior-room", "Interior room", "Unfurnished room with white walls, pale tiled floors and recessed ceiling lights"),
+  windowRoom: sunrisePhoto("window-room", "Window-side room", "Unfurnished room with a dark timber-framed window and pale tiled floor"),
+  hallway: sunrisePhoto("hallway", "Hallway", "Pale tiled hallway leading from the kitchen towards the interior rooms"),
+  darkBathroom: sunrisePhoto("bathroom-dark", "Dark-tiled bathroom", "Bathroom doorway framing a dark tiled wall and existing plumbing fittings"),
+  lightBathroom: sunrisePhoto("bathroom-light", "Light-tiled bathroom", "Light marble-patterned bathroom tiles around a dark window and existing plumbing"),
+};
+
+export const sunriseManor = {
+  slug: "sunrise-manor",
+  name: "Sunrise Manor",
+  neighbourhood: "Kishangarh, Vasant Kunj, South Delhi",
+  type: "Apartment",
+  configuration: "2 BHK",
+  area: "750–800 sq ft",
+  plotArea: "Approx. 700 sq yd",
+  price: "₹60 lakh",
+  status: "Ready to move in",
+  description: "Newly constructed 2 BHK apartments in Kishangarh, Vasant Kunj, with lift access and car parking available.",
+  highlights: ["New construction", "Lift access available", "Car parking available", "Registry property"],
+  photos: [
+    sunrisePhotos.building,
+    sunrisePhotos.kitchen,
+    sunrisePhotos.balcony,
+    sunrisePhotos.room,
+    sunrisePhotos.windowRoom,
+    sunrisePhotos.hallway,
+    sunrisePhotos.darkBathroom,
+    sunrisePhotos.lightBathroom,
+    sunrisePhotos.facade,
+  ],
+  floorPlan: {
+    preview: "/images/sunrise-manor/floor-plan.webp",
+    pdf: "/plans/sunrise-manor-floor-plan.pdf",
+    width: 1685,
+    height: 1900,
+    alt: "Full-floor plan with eight numbered flats arranged around a shared passage, stairs and a lift",
+  },
+} satisfies Residence;
+
+export const residences: readonly Residence[] = [sunriseManor];
 
 export function residencePath(slug: string) {
   return "/residences/" + slug + "/";
+}
+
+export function residencePlanPath(slug: string) {
+  return residencePath(slug) + "#floor-plan";
 }
 
 export function residenceBookingPath(slug: string) {

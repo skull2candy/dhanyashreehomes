@@ -1,0 +1,312 @@
+.inventory-hero {
+  overflow: hidden;
+  background: radial-gradient(ellipse at 76% 0%, #624030, transparent 72%), var(--brown);
+  color: var(--ivory);
+}
+
+.inventory-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(2.1rem, 7vw, 7rem);
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.inventory-hero-copy > h1 {
+  margin: .26em 0 .14em;
+  font-size: clamp(4.25rem, 8.7vw, 8.3rem);
+  line-height: .84;
+}
+
+.inventory-hero-copy > h1 em {
+  display: block;
+  color: var(--cream);
+}
+
+.inventory-location {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  color: var(--cream);
+  font-weight: 700;
+}
+
+.inventory-location svg {
+  flex: none;
+  align-self: center;
+}
+
+.inventory-hero-summary {
+  max-width: 39ch;
+  margin-top: 1.05rem;
+}
+
+.listing-status {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: .5rem;
+  padding: .26rem .68rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--olive);
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.listing-status::before {
+  width: .42rem;
+  height: .42rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.inventory-hero .listing-status, .project-heading .listing-status {
+  color: var(--cream);
+}
+
+.inventory-hero-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.35fr);
+  gap: .5rem clamp(.5rem, 2vw, 1.5rem);
+  max-width: 34rem;
+  margin-top: 1.75rem;
+  padding-block: .95rem;
+  border-block: 1px solid rgb(242 226 201 / 32%);
+}
+
+.inventory-hero-facts dt {
+  color: var(--cream);
+  font-size: .875rem;
+}
+
+.inventory-hero-facts dd {
+  margin-top: .2rem;
+  font: 500 clamp(1.15rem, 2.4vw, 1.9rem) / 1.16 var(--font-display);
+}
+
+.inventory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem 1.35rem;
+  margin-top: 1.5rem;
+}
+
+.inventory-actions .text-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.inventory-actions svg, .floor-plan-notes svg {
+  flex: none;
+}
+
+.inventory-hero-photo {
+  position: relative;
+  isolation: isolate;
+  min-height: 24rem;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgb(242 226 201 / 38%);
+  border-radius: 4px;
+  background: var(--brown);
+}
+
+.inventory-hero-photo img, .residence-list[data-single="true"] .residence-card-image img {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.inventory-section-link {
+  margin-top: 1.6rem;
+}
+
+.residence-list[data-single="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.residence-list[data-single="true"] .residence-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.residence-list[data-single="true"] .residence-card-image {
+  min-height: 21rem;
+  aspect-ratio: 4 / 3;
+}
+
+.residence-list[data-single="true"] .residence-card-copy {
+  justify-content: center;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.residence-card-copy > h2 {
+  font-size: clamp(1.7rem, 2.7vw, 2.65rem);
+}
+
+.residence-list[data-single="true"] .residence-card-copy > h2 {
+  font-size: clamp(1.8rem, 3.8vw, 3.5rem);
+}
+
+.residence-card-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.residence-list[data-single="true"] .residence-card-facts {
+  margin-top: .7rem;
+}
+
+.project-heading .listing-status + .eyebrow {
+  margin-top: 1.35rem;
+}
+
+.project-actions {
+  margin-top: 1.65rem;
+}
+
+.residence-gallery .gallery-stage {
+  height: clamp(20rem, 38vw, 31rem);
+  aspect-ratio: auto;
+  background: radial-gradient(ellipse at 50% 45%, #56392e, #2c1e18 80%);
+}
+
+.residence-gallery :is(.gallery-stage, .gallery-dialog-image) .gallery-slide {
+  object-fit: contain;
+}
+
+.residence-gallery .gallery-thumbnails {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.residence-gallery .gallery-thumbnails button {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: .35rem;
+  padding: .25rem;
+  font-size: .8125rem;
+}
+
+.residence-gallery .gallery-thumbnail-image {
+  aspect-ratio: 1.8;
+}
+
+.floor-plan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5.5vw, 5.5rem);
+}
+
+.floor-plan-drawing {
+  min-width: 0;
+  padding: clamp(.55rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+}
+
+.floor-plan-drawing img {
+  width: 100%;
+  height: auto;
+}
+
+.floor-plan-drawing figcaption {
+  padding: .45rem .3rem .15rem;
+  color: var(--ink-muted);
+  font-size: .875rem;
+}
+
+.floor-plan-notes {
+  align-self: center;
+}
+
+.floor-plan-notes h3 {
+  margin-bottom: .8rem;
+  font-size: clamp(1.85rem, 3.6vw, 3rem);
+}
+
+.floor-plan-notes p {
+  max-width: 40ch;
+  margin-bottom: 1rem;
+}
+
+.floor-plan-dialog .gallery-dialog-header {
+  flex-wrap: wrap;
+}
+
+.floor-plan-scroll {
+  max-height: 72dvh;
+  overflow: auto;
+  border-radius: 3px;
+  background: white;
+}
+
+.floor-plan-scroll img {
+  width: 100%;
+  height: auto;
+}
+
+.floor-plan-scroll[data-zoomed="true"] img {
+  width: max(100%, 95rem);
+}
+
+@media (max-width: 50rem) {
+  .inventory-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inventory-hero-copy > h1 {
+    font-size: clamp(3.9rem, 12.5vw, 7rem);
+  }
+
+  .inventory-hero-photo {
+    min-height: 0;
+    max-height: 35rem;
+    aspect-ratio: 5 / 6;
+  }
+
+  .residence-gallery .gallery-stage {
+    height: clamp(18rem, 96vw, 32rem);
+  }
+
+  .residence-gallery .gallery-thumbnails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .floor-plan-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .floor-plan-notes {
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .residence-list[data-single="true"] .residence-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .residence-list[data-single="true"] .residence-card-image {
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inventory-hero-photo img {
+    animation: inventory-photo-arrival 1.15s var(--ease-arrival) both;
+  }
+}
+
+@keyframes inventory-photo-arrival {
+  from { scale: 1.036; }
+  to { scale: 1; }
+}

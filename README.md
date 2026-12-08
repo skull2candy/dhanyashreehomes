@@ -19,105 +19,45 @@ Residences, About, Contact and Book a Visit each have their own route. Every res
 
 The visit form opens a prefilled WhatsApp message. The visitor reviews and sends it in WhatsApp. The site does not store the enquiry.
 
-Project specifications come from the [original Dhanyashree Homes site](https://dhanyashreehomes.com/). The Magnolia’s image is the rendering from that site. The original logo and the following illustrative images are served locally.
+The Sunrise Manor specifications, original photos and floor plan were supplied by the site owner.
 
-## Artwork
+## Sunrise Manor media
 
-`public/images/hero.webp` and `public/images/interior.webp` were created with the built-in ImageGen tool.
+The property photos are retouched source photos, served as WebP files from `public/images/sunrise-manor/`. The preview of the supplied floor plan is rendered directly from the source PDF, which is served at `public/plans/sunrise-manor-floor-plan.pdf`.
 
-**Exterior brief**
+### Photo edit prompts
 
-Use case: photorealistic-natural. Create a landscape hero photograph for Dhanyashree Homes, a premium South Delhi residential developer. 3:2 wide architectural editorial photograph of a plausible four-storey South Delhi garden residence, from the ground-level arrival garden looking gently up. Restrained modern Indian architecture, warm ivory honed sandstone, deep recessed glazed balconies, slender antique-brass toned railings, dark walnut screens, full-grown Indian trees, lush muted olive planting. Warm late afternoon light across the pale stone, realistic architectural material texture and subtle haze. Place the illuminated building mostly in the right two thirds, with natural shaded garden and rich dark olive foliage on the left, as live cream headline type will overlay that zone. Keep the building visible near the center for narrower crops. Quietly confident, intimate residential scale, architectural magazine quality, precise verticals. No people, text, logos, watermarks or signage. This is an illustrative concept and not a depiction of a particular real property.
+Use case: photorealistic-natural. Edit the supplied portrait photo of the actual Sunrise Manor property for a real estate listing. Keep the original point of view, portrait framing and extent of photographed space. Apply restrained architectural perspective correction so verticals are upright, with realistic depth and without stretching the space. Balance exposure and white balance naturally. Keep the property exactly as supplied: preserve the structure, layout, finishes, textures, windows, doors, rails, fixed hardware and actual condition. Keep the existing colours. Show no people, vehicle, number plates, added objects, invented fixtures, text or watermarks.
 
-**Interior brief**
+Each photo received the corresponding additional prompt.
+
+| Source photo | Edited image | Additional instruction |
+| --- | --- | --- |
+| `a.jpeg` | `bathroom-dark.webp` | Straighten the two brown door jambs and preserve the dark blue-grey wall with thin horizontal detailing, all existing plumbing points and floor drain. No new bathroom fixtures. |
+| `b.jpeg` | `kitchen.webp` | Keep every beige cabinet, handle, open hood niche, window, vent, countertop, backsplash and socket in its given place. Remove the small loose brass item at the rear corner of the countertop. No appliances or decor. |
+| `c.jpeg` | `hallway.webp` | Keep the existing kitchen cabinetry, doorways, neutral walls and glossy floor. Correct the slightly leaning verticals and preserve the floor's real reflections. |
+| `d.jpeg` | `facade-detail.webp` | Keep this close, upward street photo and the building's exact balcony count, angular slabs, railings, colors, openings, mirrors of the sky, building-mounted piping and green screens at ground level. Remove the temporary blue advertising banner, passing overhead wires, the partial scooters and car parts, people, loose sacks and rubbish. Preserve the actual ground surface and visible neighboring structures. Do not repaint or landscape. |
+| `WhatsApp Image 2026-12-07 at 12.59.26.jpeg` | `balcony-door.webp` | Straighten the indoor window frame and timber balcony door. Preserve the existing railing, view of the neighboring buildings and trees, and utility pole in its real location. Keep this an empty unstaged interior and avoid replacing the view. |
+| `WhatsApp Image 2026-12-07 at 12.59.28.jpeg` | `interior-room.webp` | Keep the unfurnished room, right-side window, recessed ceiling and lights, skirting, electrical points and floor exactly as provided. Remove the loose hanging keys by the far left image edge, retain the door fittings and existing wiring point. No furniture or fixtures. |
+| `WhatsApp Image 2026-12-07 at 12.59.29.jpeg` | `window-room.webp` | Keep the narrow same-angle view through the dark timber doorway, with the right-side window, recessed ceiling details, original floor and visible exterior. Straighten the jambs naturally. Keep the room unfurnished. |
+| `WhatsApp Image 2026-12-07 at 12.59.30.jpeg` | `bathroom-light.webp` | Preserve the grey-veined tiled walls, charcoal window, brown jambs, switches or existing plumbing points including the visible floor pipe and round drain. Straighten the photo, without staging or adding bathroom fixtures. |
+| `WhatsApp Image 2026-12-07 at 13.23.41.jpeg` | `building.webp` | Keep this full portrait view from the same lane. Preserve the exact number and shapes of balcony levels, reddish-brown and cream facade, black railings, placement of openings, lower green screens, the close neighboring buildings and original width and surface of the lane. Remove the foreground red car, all motorcycles and scooters, green cargo truck, people including small balcony figures, temporary blue banner and loose rubbish. Remove transverse overhead wires across the main facade while preserving fixed building services. Fill only the revealed patches with the same adjacent ground or surfaces. Do not widen, pave, landscape or replace the neighbourhood. |
+
+## Brand artwork
+
+The About page and footer label their illustrative artwork separately from the property photographs.
+
+### About page interior
+
+Saved as `public/images/interior.webp`.
 
 Use case: photorealistic-natural. Vertical 4:5 photo for the design philosophy section of a premium South Delhi real estate website. Architectural editorial shot of a warm, understated drawing room seen facing a tall bronze framed window and a quiet courtyard with olive green foliage. Cream plaster, honed beige limestone, deep walnut joinery, a single washed linen seating piece and subtle brass details, with late afternoon sunlight casting long defined shadows. Artful but plausible furnished home, tactile grain and soft lived in fabrics, carefully composed depth, realistic and restrained. No people, text, logos or watermarks. Illustrative concept, no specific real property.
 
-### Residence interior concepts
-
-The four residence interiors use ImageGen. Each appears on its project page as an illustrative concept. Magnolia’s retains the original project rendering.
-
-**Quartz**
-
-Saved as `public/images/quartz-interior.webp`.
-
-Use case: photorealistic-natural. A wide 3:2 architectural editorial photograph for a premium Indian developer's project guide. An illustrative two-bedroom home in South Delhi, showing an efficient open kitchen and living room that relate across a compact, comfortable dining area. Warm ivory plaster, oak and dark walnut cabinetry, muted olive textile, warm brown stone and brushed brass fittings. Street-tree daylight, realistic proportions, no ostentatious styling. Make the visual feel like a real architectural magazine photograph of a considered apartment interior. No people, text, logos or watermarks. Illustrative interior concept only, not a depiction or specified finish of Dhanyashree Quartz or any actual property.
-
-**Aralias**
-
-Saved as `public/images/aralias-interior.webp`.
-
-Use case: photorealistic-natural. A wide 3:2 architectural editorial photograph of an illustrative large-format South Delhi family home, with a generously proportioned and naturally well-lit drawing room opening through tall doors to a leafy private terrace. High single-storey ceiling, warm ivory plaster, honeyed walnut and quiet olive and aged brass accents. Soft late afternoon light, realistic stone, linen and garden textures, inviting rather than theatrical. No people, text, logos or watermarks. Illustrative interior concept only, not a depiction or specified finish of The Aralias of Dhanyashree or any actual property.
-
-**Emporia**
-
-Saved as `public/images/emporia-interior.webp`.
-
-Use case: photorealistic-natural. Wide 3:2 architecture magazine photograph, illustrative contemporary South Delhi family apartment. Frame a bright living and dining area with broad daylight from a side window, a sculptural oval walnut dining table with four everyday chairs, textured warm ivory walls and a practical built-in storage wall. Muted olive accents and dark brown timber, filtered midday light, comfortable three-bedroom-apartment scale, realistic material texture. No people, text, logos or watermarks. Illustrative interior concept only, not a depiction or specified finish of Dhanyashree Emporia or any actual property.
-
-**Midtown**
-
-Saved as `public/images/midtown-interior.webp`.
-
-Use case: photorealistic-natural. A wide 3:2 architectural editorial home photograph for a residence guide. An illustrative compact and well-planned South Delhi apartment, with a small reading and work nook alongside a comfortable sitting room, warm ivory walls, walnut shelves, olive upholstery and a simple aged brass lamp. A soft beam of morning light through an ordinary window, thoughtful storage, plausible apartment scale, inviting clean composition. No people, no text, no logos, no watermarks. Illustrative interior concept only, not a depiction or specified finish of Dhanyashree Midtown or any actual property.
-
-### Site and gallery imagery
-
-Every residence has a gallery with thumbnail selection, keyboard navigation, touch swipes and a full-size viewer. The additional ImageGen photos are labelled as concepts in the web app.
-
-**Magnolias Rooftop**
-
-Saved as `public/images/magnolias-rooftop.webp`.
-
-Use case: photorealistic-natural. Landscape architectural editorial photograph of an illustrative landscaped rooftop for a South Delhi residential brochure. A generous shared terrace framed by pale limestone planters, layered native planting, warm brown timber seats, small brass lanterns and a low parapet. Subtle evening sun, restrained cream and olive palette, realistic planting and materials, relaxed inhabited scale with no people. Compose a clear arrangement that reads immediately in a website gallery. No visible text, logos or watermarks. Architectural concept for a rooftop amenity, not a depiction of the real Magnolia’s rooftop.
-
-**Quartz Kitchen**
-
-Saved as `public/images/quartz-kitchen.webp`.
-
-Use case: photorealistic-natural. Wide 3:2 editorial image for a South Delhi real estate gallery. Modest contemporary apartment kitchen seen from a dining room, with practical modular cabinetry, warm walnut, creamy plaster, honed stone countertops and one warm brass fitting. Early sun across stone, believable worktop proportions and storage, authentic architecture magazine photography. Restrained brown, ivory and muted olive accessories. No people, text, logos or watermarks. Illustrative kitchen concept, not a specification or depiction of Dhanyashree Quartz.
-
-**Aralias Terrace**
-
-Saved as `public/images/aralias-terrace.webp`.
-
-Use case: photorealistic-natural. Wide 3:2 architectural magazine photograph of a private terrace concept for a large South Delhi residence. View outward from the shaded threshold to a planted terrace with textured stone, a simple cream seating group, olive shrubs, a walnut screen and warm brown planters. Soft late afternoon light with natural depth and realistic plant textures, a quiet residential scale. No people, text, logos or watermarks. Illustrative terrace concept only, not a depiction or specification of The Aralias of Dhanyashree.
-
-**Emporia Bedroom**
-
-Saved as `public/images/emporia-bedroom.webp`.
-
-Use case: photorealistic-natural. Landscape editorial photograph of an airy, realistic South Delhi apartment bedroom concept with a useful fitted walnut wardrobe, warm ivory linens, a restrained muted olive chair and soft daylight through a broad window. Compose a lucid architectural view of the room between the wardrobe, bed and window. Natural material grain, subtle brass and cream tones, a believable contemporary family home. No people, text, logos or watermarks. Illustrative bedroom concept only, not a depiction or specification of Dhanyashree Emporia.
-
-**Midtown Lounge**
-
-Saved as `public/images/midtown-lounge.webp`.
-
-Use case: photorealistic-natural. Landscape editorial photograph of an illustrative small apartment building community lounge in South Delhi. An honest, intimate shared room with cream linen seating, muted olive armchairs, a dark timber communal table, clean ivory plaster, and planted greenery outside one broad window. Natural afternoon light and realistic materials, calm magazine photography. No people, text, logos or watermarks. Illustrative shared-space concept, not a depiction or specification of Dhanyashree Midtown.
-
-**Residences Courtyard**
-
-Saved as `public/images/residences-courtyard.webp`.
-
-Use case: photorealistic-natural. Panoramic landscape architectural photograph for the portfolio page of a South Delhi residential developer. Ground-level view through a leafy garden walkway beside contemporary four-storey warm limestone residences with deep balconies, bronze-toned trim and muted olive planting. Keep architecture and shade balanced across the width, prominent human-scale walkway at centre, warm diffused afternoon sun, plausible residential scale and realistic material texture. Architectural concept, no specific property. No people, words, logos or watermarks.
-
-**Design Materials**
+### Design materials study
 
 Saved as `public/images/design-materials.webp`.
 
 Use case: photorealistic-natural. Portrait 4:5 architecture magazine still life showing a residential designer’s sample arrangement on a dark walnut table. A large slab of honed ivory limestone, a small aged brass window fitting, olive fabric and warm cream textured plaster samples, with clear nuanced light falling from one side. Human, purposeful arrangement, believable tactile detail, simple composition, restrained warm residential palette. No people, legible writing, logos or watermarks. Illustrative material study, no project specifications.
-
-**Contact Arrival**
-
-Saved as `public/images/contact-arrival.webp`.
-
-Use case: photorealistic-natural. Wide architectural editorial photograph for a South Delhi developer’s contact page. An inviting covered residential entrance with a dark walnut entry door, pale honed sandstone walls, a bronze planter and muted olive foliage in warm indirect sunlight. Capture a quiet eye-level approach with a naturally lit threshold, compelling geometry, beautiful believable materials, and room to crop to a shallow wide web panel. No people, text, signage, logos or watermarks. Architectural concept only, no actual address or office.
-
-**Visit Living**
-
-Saved as `public/images/visit-living.webp`.
-
-Use case: photorealistic-natural. Wide architectural editorial image for a residential visit booking page in South Delhi. View through wide walnut doors into a warmly lit, contemporary demonstration drawing room with understated cream linen, muted olive textiles, warm brown joinery, subtle brass detail and a distant window with daylight. An inviting sense of arrival, friendly human-scale layout, crisp realistic materials and cinematic depth. Compose for a shallow wide crop. No people, text, logos or watermarks. Illustrative concept only, no actual show property.
 
 ### Footer artwork
 

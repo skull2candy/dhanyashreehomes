@@ -24,7 +24,7 @@ export function SiteFooter() {
                 </span>
                 <span className="footer-wordmark">Dhanyashree <em>Homes</em></span>
               </Link>
-              <p>Apartments and independent floors across South Delhi.</p>
+              <p>Residential property in South Delhi.</p>
               <Link className="footer-text-link" href="/about/">About us</Link>
             </div>
             <span className="footer-image-note">Architectural concept</span>

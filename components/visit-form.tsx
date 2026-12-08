@@ -4,11 +4,11 @@ import type { FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/contact";
-import { findResidence, residences } from "@/lib/residences";
+import { findResidence, residences, sunriseManor } from "@/lib/residences";
 
 export function VisitForm() {
   const residenceSlug = useSearchParams().get("residence");
-  const residence = findResidence(residenceSlug ?? "")?.name ?? "";
+  const residence = findResidence(residenceSlug ?? "")?.name ?? sunriseManor.name;
 
   function openEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

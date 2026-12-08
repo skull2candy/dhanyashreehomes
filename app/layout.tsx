@@ -6,13 +6,15 @@ import "@fontsource-variable/newsreader/wght-italic.css";
 import { MotionStage } from "@/components/motion-stage";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { sunriseManor } from "@/lib/residences";
 import "./globals.css";
 import "./footer.css";
 import "./visuals.css";
+import "./inventory.css";
 import "./motion.css";
 
 const description =
-  "Find apartments and independent floors by Dhanyashree Homes in Chattarpur, Vasant Kunj and Shantikunj. Explore the portfolio and arrange a private site visit.";
+  "Explore Sunrise Manor, a ready-to-move-in 2 BHK listing in Kishangarh, Vasant Kunj, South Delhi. See photos and the floor plan, or book a visit.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dhanyashreehomes.com"),
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "Dhanyashree Homes",
     title: "Dhanyashree Homes | Residences in South Delhi",
     description,
-    images: [{ url: "/images/hero.webp", alt: "Illustrative South Delhi residence in a landscaped garden" }],
+    images: [{ url: sunriseManor.photos[0].src, alt: sunriseManor.photos[0].alt }],
   },
 };
 
