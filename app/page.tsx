@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
-import { residenceBookingPath, residencePath, residencePlanPath, sunriseManor, sunrisePhotos } from "@/lib/residences";
+import { residenceBookingPath, residencePath, residencePlanPath, residences, sunriseManor, sunrisePhotos } from "@/lib/residences";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -72,6 +72,21 @@ export default function HomePage() {
           { title: "Balcony", photo: sunrisePhotos.balcony, description: "The view from the balcony doorway towards nearby trees and buildings." },
         ]} />
         <Link className="button button-brown inventory-section-link" href={listingHref + "#gallery"}>View all property photos</Link>
+      </ContentSection>
+
+      <ContentSection id="projects" title="Projects">
+        <DetailGrid
+          items={residences.map((residence) => ({
+            title: residence.name,
+            photo: residence.photos[0],
+            description: [
+              residence.status === "Sold out" ? "Sold out" : "Available",
+              residence.configuration,
+              residence.neighbourhood,
+            ].join(" · "),
+            action: { href: residencePath(residence.slug), label: "View " + residence.name },
+          }))}
+        />
       </ContentSection>
 
       <ContentSection
