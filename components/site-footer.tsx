@@ -36,7 +36,7 @@ export function SiteFooter() {
                 <li key={residence.slug}>
                   <Link href={residencePath(residence.slug)}>
                     <span>{residence.name}</span>
-                    {residence.status === "Sold out" && <span className="footer-listing-status">{residence.status}</span>}
+                    {residence.status !== "Ready to move in" && <span className="footer-listing-status">{residence.status}</span>}
                   </Link>
                 </li>
               ))}

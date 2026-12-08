@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { PhotoFrame } from "@/components/photo-frame";
 import { sitePhotos } from "@/lib/photos";
-import { residencePath, residencePlanPath, sunriseManor, sunrisePhotos } from "@/lib/residences";
+import { dhanyashreeAnantam, residencePath, residencePlanPath, sunriseManor, sunrisePhotos } from "@/lib/residences";
 
 export const metadata: Metadata = {
   title: "About",
@@ -24,7 +24,7 @@ export default function AboutPage() {
               for the rhythms of daily life.
             </p>
             <p>
-              Our current listing is Sunrise Manor, a newly built 2 BHK property in Kishangarh, Vasant Kunj.
+              Explore Sunrise Manor in Kishangarh and see the design for Dhanyashree Anantam in Shantikunj.
             </p>
             <Link className="text-link" href="/residences/">Explore our residences</Link>
           </div>
@@ -63,12 +63,13 @@ export default function AboutPage() {
 
       <ContentSection
         id="our-work"
-        title={<>Our current listing, <em>Sunrise Manor</em></>}
-        intro="See the new construction in Kishangarh, then use the floor plan to orient yourself before a visit."
+        title={<>Our projects <em>in South Delhi</em></>}
+        intro="Compare a ready-to-move-in home in Kishangarh with the new project under construction in Shantikunj."
       >
         <DetailGrid items={[
           { title: sunriseManor.name, photo: sunrisePhotos.building, description: sunriseManor.description, action: { href: residencePath(sunriseManor.slug), label: "Explore Sunrise Manor" } },
-          { title: "Check the floor plan", photo: sunrisePhotos.kitchen, description: "Use the supplied drawing to find flat entrances, room sizes and the shared lift and stairs.", action: { href: residencePlanPath(sunriseManor.slug), label: "View the floor plan" } },
+          { title: dhanyashreeAnantam.name, photo: dhanyashreeAnantam.photos[0], description: dhanyashreeAnantam.description, action: { href: residencePath(dhanyashreeAnantam.slug), label: "Explore Dhanyashree Anantam" } },
+          { title: "Check the Sunrise Manor floor plan", photo: sunrisePhotos.kitchen, description: "Use the supplied drawing to find flat entrances, room sizes and the shared lift and stairs.", action: { href: residencePlanPath(sunriseManor.slug), label: "View the floor plan" } },
         ]} />
       </ContentSection>
 
@@ -89,15 +90,15 @@ export default function AboutPage() {
         title="About Dhanyashree Homes"
         questions={[
           { question: "When was Dhanyashree Homes founded?", answer: "Dhanyashree Homes was established in 2019 under the leadership of founding chair Apoorva Singh." },
-          { question: "What is the current listing?", answer: "Sunrise Manor lists newly constructed 2 BHK apartments in Kishangarh, Vasant Kunj, South Delhi." },
-          { question: "Where can I see the property specifications?", answer: "The Sunrise Manor page shows the price, flat size, plot size, photos and supplied floor plan. Ask the team for written specifications for the flat you’d like to view." },
+          { question: "What are the current projects?", answer: "Sunrise Manor offers a ready-to-move-in 2 BHK in Kishangarh. Dhanyashree Anantam is under construction in Shantikunj, with 3 BHK and 4 BHK layouts." },
+          { question: "Where can I see the property specifications?", answer: "The project pages show the listed sizes, gallery and supplied drawings. Ask the team for unit-specific information or to discuss current pricing." },
           { question: "How do I visit the property?", answer: "Send your preferred day and time using the booking page. The team can confirm the flat and where to meet in Kishangarh." },
         ]}
       />
 
       <PageAction
         title={<>Get to know a <em>Dhanyashree home</em></>}
-        description="Explore Sunrise Manor or arrange a viewing to see how the flat and building work in person."
+        description="Explore our current projects or arrange a viewing at Sunrise Manor."
         primary={{ href: "/residences/", label: "Explore residences" }}
         secondary={{ href: "/book-a-visit/", label: "Book a visit" }}
       />

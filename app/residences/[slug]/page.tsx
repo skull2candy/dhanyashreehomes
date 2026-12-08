@@ -7,6 +7,7 @@ import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components
 import { FloorPlanActions } from "@/components/floor-plan-actions";
 import { PhotoFrame } from "@/components/photo-frame";
 import { ResidenceGallery } from "@/components/residence-gallery";
+import { contact } from "@/lib/contact";
 import { residenceContent } from "@/lib/residence-content";
 import { availableResidences, findResidence, residenceBookingPath, residencePath, residences } from "@/lib/residences";
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: ResidencePageProps): Promise<
   const residence = findResidence((await params).slug);
   if (!residence) notFound();
   const photo = residence.photos[0];
-  const title = residence.status === "Sold out" ? residence.name + " (Sold out)" : residence.name;
+  const title = residence.status === "Ready to move in" ? residence.name : residence.name + " (" + residence.status + ")";
 
   return {
     title,
@@ -51,16 +52,24 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
   if (!residence) notFound();
   const content = residenceContent[residence.slug];
   const soldOut = residence.status === "Sold out";
+  const underConstruction = residence.status === "Under construction";
+  const canVisit = residence.status === "Ready to move in";
   const detailPhoto = residence.photos[1];
-  const floorPlan = residence.floorPlan;
+  const floorPlans = residence.floorPlans ?? [];
+  const hasFloorPlans = floorPlans.length > 0;
   const visitHref = residenceBookingPath(residence.slug);
   const availableHref = "/residences/#available";
+  const projectAction = soldOut
+    ? { href: availableHref, label: "Browse available homes" }
+    : underConstruction
+      ? { href: contact.phoneLink, label: "Call for price" }
+      : { href: visitHref, label: "Book a visit" };
   const otherResidences = availableResidences.filter(({ slug }) => slug !== residence.slug);
   const nearby = otherResidences.filter(({ neighbourhood }) => neighbourhood === residence.neighbourhood);
   const related = (nearby.length ? nearby : otherResidences.filter(({ type }) => type === residence.type)).slice(0, 2);
   const visibleSections = sections.filter(({ id }) => {
-    if (id === "floor-plan") return Boolean(floorPlan);
-    if (id === "viewing") return Boolean(content.visit) && !soldOut;
+    if (id === "floor-plan") return hasFloorPlans;
+    if (id === "viewing") return Boolean(content.visit) && canVisit;
     return true;
   });
 
@@ -75,7 +84,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
           <div className="project-header-layout">
             <div>
               <div className="project-heading" key={residence.slug} data-enter>
-                <div className="listing-status" data-sold={soldOut}>{residence.status}</div>
+                <div className="listing-status" data-sold={soldOut} data-construction={underConstruction}>{residence.status}</div>
                 <p className="eyebrow"><MapPin size={17} aria-hidden="true" />{residence.neighbourhood}</p>
                 <h1 id="project-title">{residence.name}</h1>
                 <p>{residence.description}</p>
@@ -85,14 +94,15 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                 <div><dt>Layout</dt><dd>{residence.configuration}</dd></div>
                 {residence.area && <div><dt>Flat size</dt><dd>{residence.area}</dd></div>}
                 {residence.plotArea && <div><dt>Plot size</dt><dd>{residence.plotArea}</dd></div>}
+                {residence.layouts?.map(({ configuration, area }) => (
+                  <div key={configuration}><dt>{configuration}</dt><dd>{area}</dd></div>
+                ))}
                 {residence.handover && <div><dt>Handover</dt><dd>{residence.handover}</dd></div>}
                 {residence.tenure && <div><dt>Title</dt><dd>{residence.tenure}</dd></div>}
               </dl>
               <div className="inventory-actions project-actions" data-enter>
-                <Link className="button button-cream" href={soldOut ? availableHref : visitHref}>
-                  {soldOut ? "Browse available homes" : "Book a visit"}
-                </Link>
-                {floorPlan && <a className="text-link" href="#floor-plan">View the floor plan</a>}
+                <Link className="button button-cream" href={projectAction.href}>{projectAction.label}</Link>
+                {hasFloorPlans && <a className="text-link" href="#floor-plan">{floorPlans.length > 1 ? "View the floor plans" : "View the floor plan"}</a>}
               </div>
             </div>
             <ResidenceGallery key={residence.slug} name={residence.name} photos={residence.photos} />
@@ -116,27 +126,27 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         </div>
       </section>
 
-      {floorPlan && (
+      {hasFloorPlans && (
         <ContentSection
           id="floor-plan"
-          title={<>The <em>floor plan</em></>}
+          title={floorPlans.length > 1 ? <>Floor <em>plans</em></> : <>The <em>floor plan</em></>}
+          intro={content.floorPlanIntro}
           tone="cream"
         >
-          <div className="floor-plan-layout">
-            <figure className="floor-plan-drawing" data-reveal>
-              <Image
-                src={floorPlan.preview}
-                width={floorPlan.width}
-                height={floorPlan.height}
-                alt={floorPlan.alt}
-              />
-              <figcaption>{floorPlan.caption}</figcaption>
-            </figure>
-            <div className="floor-plan-notes" data-reveal>
-              <h3>{floorPlan.heading}</h3>
-              {floorPlan.notes.map((note) => <p key={note}>{note}</p>)}
-              <FloorPlanActions name={residence.name} plan={floorPlan} />
-            </div>
+          <div className="floor-plan-list">
+            {floorPlans.map((plan) => (
+              <article className="floor-plan-layout" key={plan.id} aria-labelledby={plan.id}>
+                <figure className="floor-plan-drawing" data-reveal>
+                  <Image src={plan.preview} width={plan.width} height={plan.height} alt={plan.alt} />
+                  <figcaption>{plan.caption}</figcaption>
+                </figure>
+                <div className="floor-plan-notes" data-reveal>
+                  <h3 id={plan.id}>{plan.heading}</h3>
+                  {plan.notes.map((note) => <p key={note}>{note}</p>)}
+                  <FloorPlanActions name={residence.name} plan={plan} />
+                </div>
+              </article>
+            ))}
           </div>
         </ContentSection>
       )}
@@ -157,7 +167,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         <DetailGrid items={content.location} />
       </ContentSection>
 
-      {content.visit && !soldOut && (
+      {content.visit && canVisit && (
         <ContentSection
           id="viewing"
           title={<>Make the most of <em>your visit</em></>}
@@ -185,13 +195,20 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         <PageAction
           title={<>Explore <em>available homes</em></>}
           description={residence.name + " is sold out. View homes currently available through Dhanyashree Homes."}
-          primary={{ href: availableHref, label: "Browse available homes" }}
+          primary={projectAction}
+        />
+      ) : underConstruction ? (
+        <PageAction
+          title={<>Ask about <em>{residence.name}</em></>}
+          description="Call for pricing, construction updates and the drawings for your preferred configuration."
+          primary={projectAction}
+          secondary={{ href: "#floor-plan", label: "Review the floor plans" }}
         />
       ) : (
         <PageAction
           title={<>See this residence <em>in person</em></>}
           description="Give us a preferred date and time. The team can confirm the flat, building entrance and viewing arrangements."
-          primary={{ href: visitHref, label: "Book a visit" }}
+          primary={projectAction}
           secondary={{ href: "/residences/", label: "Browse all residences" }}
         />
       )}

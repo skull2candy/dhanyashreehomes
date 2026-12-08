@@ -1,9 +1,10 @@
 import type { Detail, Question } from "@/components/content-sections";
-import { sunriseManor } from "./residences";
+import { dhanyashreeAnantam, sunriseManor } from "./residences";
 
 type ResidenceContent = {
   overviewTitle: string;
   overview: readonly string[];
+  floorPlanIntro?: string;
   layout: readonly Detail[];
   locationIntro: string;
   location: readonly Detail[];
@@ -37,6 +38,29 @@ export const residenceContent: Record<string, ResidenceContent> = {
       { question: "What is the flat size?", answer: "The listed 2 BHK flat size is 750–800 sq ft. The building plot is approximately 700 sq yd. Ask for the exact area and measurement basis for the flat you plan to view." },
       { question: "Is there a lift and car parking?", answer: "Yes. Lift access and car parking are available. The team can show how parking and lift access work during your visit." },
       { question: "Is Sunrise Manor ready to move in?", answer: "Yes. Sunrise Manor is a new construction listed as ready to move in. Ask the team which flat is available to view." },
+    ],
+  },
+  [dhanyashreeAnantam.slug]: {
+    overviewTitle: "Three- and four-bedroom homes in Shantikunj",
+    floorPlanIntro: "Explore the supplied Tower 1 layout renderings. Call the team about the 4 BHK drawing.",
+    overview: [
+      "Dhanyashree Anantam is under construction in Shantikunj, South Delhi. The listed configurations are 3 BHK at 150 sq yd and 4 BHK at 230 sq yd.",
+      "The gallery shows the proposed building from the corner, front and east side. The layout section includes furnished cutaways for three numbered Tower 1 units so you can see how the rooms relate to each other.",
+      "Call the Dhanyashree Homes team for current pricing and details for a particular layout.",
+    ],
+    layout: [
+      { title: "3 BHK · 150 sq yd", description: "Review the Tower 1 cutaways to see the three-bedroom layouts, including how the living areas, kitchens and balconies are arranged." },
+      { title: "4 BHK · 230 sq yd", description: "Ask the sales team for the 4 BHK drawing and pricing for the layout you’re considering." },
+    ],
+    locationIntro: "Dhanyashree Anantam is in Shantikunj, South Delhi. Call the team for directions and the latest project information.",
+    location: [
+      { title: "See the design from each side", description: "The corner and front renderings show the proposed entrances, while the east elevation gives a wider view of the balcony arrangement." },
+      { title: "Get project details by phone", description: "Tell us whether you’re considering the 3 BHK or 4 BHK layout. The team can discuss pricing, the drawings and construction progress." },
+    ],
+    questions: [
+      { question: "What sizes are listed?", answer: "The 3 BHK configuration is listed at 150 sq yd and the 4 BHK at 230 sq yd." },
+      { question: "What is the price?", answer: "Pricing is available by phone. Call the sales team and mention the configuration you’re interested in." },
+      { question: "What is the construction status?", answer: "Dhanyashree Anantam is under construction. The images show the proposed design and furnished layouts." },
     ],
   },
   "ryhan-square": {

@@ -26,7 +26,7 @@ export default function ContactPage() {
             <div className="visit-intro" data-enter>
               <p className="eyebrow">Sales enquiries</p>
               <h1 id="contact-title">Contact <em>our team.</em></h1>
-              <p>Ask about the floor plan, pricing or current availability at Sunrise Manor.</p>
+              <p>Ask about a Sunrise Manor viewing or call for Dhanyashree Anantam pricing, layouts and construction updates.</p>
               <Link className="button button-brown" href={visitHref}>Book a visit</Link>
             </div>
             <PhotoFrame photo={sunrisePhotos.facade} className="visit-photo" motion="arrive" />

@@ -39,15 +39,15 @@
     transition: none;
   }
 
-  :is(.detail-grid, .home-links, .faq-list) > [data-reveal]:nth-child(2) {
+  :is(.detail-grid, .home-project-grid, .faq-list) > [data-reveal]:nth-child(2) {
     transition-delay: 55ms;
   }
 
-  :is(.detail-grid, .home-links, .faq-list) > [data-reveal]:nth-child(3) {
+  :is(.detail-grid, .home-project-grid, .faq-list) > [data-reveal]:nth-child(3) {
     transition-delay: 110ms;
   }
 
-  :is(.detail-grid, .home-links, .faq-list) > [data-reveal]:nth-child(n + 4) {
+  :is(.detail-grid, .home-project-grid, .faq-list) > [data-reveal]:nth-child(n + 4) {
     transition-delay: 145ms;
   }
 

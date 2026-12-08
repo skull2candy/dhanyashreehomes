@@ -64,6 +64,10 @@ The cover image and Tower C floor plan retain their original WebP files. The 11 
 | `public/images/ryhan-square/bedroom-burgundy.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/9.png) |
 | `public/images/ryhan-square/pool-daylight.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/10.png) |
 | `public/images/ryhan-square/pool-evening.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/11.png) |
+## Dhanyashree Anantam project media
+
+The Shantikunj elevation and layout renderings were supplied with the project. The corner and front views are separate panels from the elevation sheet, and the east view is framed for the website. Tower 1 Units 4, 5 and 6 use the supplied cutaway images. The site shows the construction status and the listed sizes for the 3 BHK and 4 BHK configurations.
+
 ## Brand artwork
 
 The About page and footer label their illustrative artwork separately from the property photographs.

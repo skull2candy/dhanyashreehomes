@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { availableResidences, residencePath, soldResidences, type Residence } from "@/lib/residences";
+import { availableResidences, constructionResidences, residencePath, soldResidences, type Residence } from "@/lib/residences";
 import { PhotoFrame } from "./photo-frame";
 
 const listingTypes = [
@@ -22,6 +22,7 @@ function ResidenceCards({ items }: { items: readonly Residence[] }) {
     <ul className="residence-list" data-single={singleListing} data-filter-results>
       {items.map((residence) => {
         const soldOut = residence.status === "Sold out";
+        const underConstruction = residence.status === "Under construction";
         const id = "card-" + residence.slug;
         return (
           <li key={residence.slug}>
@@ -38,7 +39,9 @@ function ResidenceCards({ items }: { items: readonly Residence[] }) {
                 sizes={singleListing ? "(max-width: 640px) 100vw, 46vw" : "(max-width: 650px) 100vw, (max-width: 1000px) 50vw, 33vw"}
               />
               <div className="residence-card-copy">
-                <span className="listing-status" id={id + "-status"} data-sold={soldOut}>{residence.status}</span>
+                <span className="listing-status" id={id + "-status"} data-sold={soldOut} data-construction={underConstruction}>
+                  {residence.status}
+                </span>
                 <h3 id={id}>{residence.name}</h3>
                 <p id={id + "-place"}>{residence.neighbourhood}</p>
                 <dl className="residence-card-facts" id={id + "-facts"}>
@@ -47,7 +50,7 @@ function ResidenceCards({ items }: { items: readonly Residence[] }) {
                   {residence.area && <div><dt>Flat size</dt><dd>{residence.area}</dd></div>}
                   {soldOut && <div><dt>Home type</dt><dd>{residence.type}</dd></div>}
                 </dl>
-                <span className="text-link" aria-hidden="true">{soldOut ? "View project" : "View residence"}</span>
+                <span className="text-link" aria-hidden="true">{soldOut || underConstruction ? "View project" : "View residence"}</span>
               </div>
             </Link>
           </li>
@@ -79,6 +82,15 @@ export function ResidenceDirectory() {
         <p className="visually-hidden" role="status">{shown.length} {shown.length === 1 ? "residence" : "residences"} shown</p>
         <ResidenceCards key={filter} items={shown} />
       </section>
+
+      {constructionResidences.length > 0 && (
+        <section className="directory-group" aria-labelledby="under-construction">
+          <div className="directory-tools">
+            <h2 id="under-construction">Under construction</h2>
+          </div>
+          <ResidenceCards items={constructionResidences} />
+        </section>
+      )}
 
       {soldResidences.length > 0 && (
         <section className="directory-group" aria-labelledby="sold-out">

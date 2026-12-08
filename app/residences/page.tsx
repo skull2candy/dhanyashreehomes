@@ -5,7 +5,7 @@ import { residenceBookingPath, residencePath, residencePlanPath, sunriseManor } 
 
 export const metadata: Metadata = {
   title: "Residences in South Delhi",
-  description: "Browse available homes including Sunrise Manor and explore sold-out projects such as Ryhan Square in Vasant Kunj.",
+  description: "View Sunrise Manor, Dhanyashree Anantam in Shantikunj, and the Ryhan Square project archive.",
   alternates: { canonical: "/residences/" },
 };
 
@@ -22,7 +22,7 @@ export default function ResidencesPage() {
             <p className="eyebrow">South Delhi</p>
             <h1 id="portfolio-title">Explore <em>residences</em></h1>
           </div>
-          <p>Browse available homes or explore the photos and plans of sold-out projects.</p>
+          <p>Browse ready-to-move-in homes, projects under construction, and the sold-out portfolio.</p>
         </div>
         <ResidenceDirectory />
       </section>
@@ -38,8 +38,8 @@ export default function ResidencesPage() {
       <FaqSection
         title="Listing questions"
         questions={[
-          { question: "What is currently listed?", answer: "Sunrise Manor is a ready-to-move-in 2 BHK listing in Kishangarh, Vasant Kunj, South Delhi. It is listed at ₹60 lakh." },
-          { question: "What do the two area figures refer to?", answer: "The 750–800 sq ft range refers to the flat. Approximately 700 sq yd is the size of the building plot." },
+          { question: "What is currently listed?", answer: "Sunrise Manor is ready to move in at ₹60 lakh. Dhanyashree Anantam is under construction in Shantikunj, with 3 BHK and 4 BHK layouts and pricing available by phone." },
+          { question: "What do the Sunrise Manor area figures refer to?", answer: "The 750–800 sq ft range refers to the flat. Approximately 700 sq yd is the size of the building plot." },
           { question: "Can I check the floor plan before deciding which flat to see?", answer: "Yes. The detail page shows the supplied full-floor plan with numbered flats. The team can match a viewing to a flat number on the plan." },
         ]}
       />

@@ -1,121 +1,188 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
-import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
-import { residenceBookingPath, residencePath, residencePlanPath, residences, sunriseManor, sunrisePhotos } from "@/lib/residences";
+import { ArrowDown, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { FaqSection, PageAction } from "@/components/content-sections";
+import { PhotoFrame } from "@/components/photo-frame";
+import { contact } from "@/lib/contact";
+import {
+  dhanyashreeAnantam,
+  residenceBookingPath,
+  residencePath,
+  residencePlanPath,
+  residences,
+  sunriseManor,
+  sunrisePhotos,
+} from "@/lib/residences";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const listingHref = residencePath(sunriseManor.slug);
-const planHref = residencePlanPath(sunriseManor.slug);
+const anantamHref = residencePath(dhanyashreeAnantam.slug);
+const anantamPlansHref = residencePlanPath(dhanyashreeAnantam.slug);
 const visitHref = residenceBookingPath(sunriseManor.slug);
+const heroElevation = dhanyashreeAnantam.photos[0];
+const featuredLayout = dhanyashreeAnantam.floorPlans[0];
 
 export default function HomePage() {
   return (
-    <main id="main-content">
-      <section className="inventory-hero" aria-labelledby="hero-title">
-        <div className="frame inventory-hero-layout">
-          <div className="inventory-hero-copy" data-enter>
-            <p className="listing-status">{sunriseManor.status}</p>
-            <h1 id="hero-title">Sunrise <em>Manor</em></h1>
-            <p className="inventory-location"><MapPin size={18} aria-hidden="true" />{sunriseManor.neighbourhood}</p>
-            <p className="inventory-hero-summary">{sunriseManor.description}</p>
-            <dl className="inventory-hero-facts">
-              <div><dt>Price</dt><dd>{sunriseManor.price}</dd></div>
-              <div><dt>Layout</dt><dd>{sunriseManor.configuration}</dd></div>
-              <div><dt>Flat size</dt><dd>{sunriseManor.area}</dd></div>
-            </dl>
-            <div className="inventory-actions">
-              <Link className="button button-cream" href={listingHref}>
-                Explore Sunrise Manor <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-              <Link className="text-link" href={planHref}>View the floor plan</Link>
+    <main className="home" id="main-content">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div className="frame home-hero-layout">
+          <div className="home-hero-copy" data-enter>
+            <p className="eyebrow">Apartments and independent floors</p>
+            <h1 id="home-title">Find your home <em>in South Delhi.</em></h1>
+            <p>Explore homes ready for a viewing and see the plans for our latest project in Shantikunj.</p>
+            <div className="home-actions">
+              <a className="button button-cream" href="#projects">
+                Explore projects <ArrowDown size={18} aria-hidden="true" />
+              </a>
+              <Link className="text-link" href={visitHref}>Book a visit</Link>
             </div>
           </div>
-          <figure className="inventory-hero-photo" data-arrive>
-            <Image
-              src={sunrisePhotos.building.src}
-              alt={sunrisePhotos.building.alt}
-              fill
-              preload
-              sizes="(max-width: 800px) 92vw, 48vw"
-            />
-            <figcaption className="photo-caption">{sunrisePhotos.building.caption}</figcaption>
+
+          <figure className="home-hero-figure" data-arrive>
+            <div className="home-hero-image">
+              <Image
+                src={heroElevation.src}
+                alt={heroElevation.alt}
+                fill
+                preload
+                sizes="(max-width: 800px) 92vw, 52vw"
+              />
+            </div>
+            <figcaption>
+              <span>{heroElevation.caption}</span>
+              <Link href={anantamHref}>
+                <div>
+                  <strong>{dhanyashreeAnantam.name}</strong>
+                  <span>{dhanyashreeAnantam.neighbourhood} · {dhanyashreeAnantam.status}</span>
+                </div>
+                <ArrowUpRight size={22} aria-hidden="true" />
+              </Link>
+            </figcaption>
           </figure>
         </div>
       </section>
 
-      <nav className="frame home-links" aria-label="Explore Dhanyashree Homes">
-        <Link href="/residences/" data-reveal>
-          <span>Residences</span>
-          <p>Available homes and sold-out projects.</p>
-        </Link>
-        <Link href={planHref} data-reveal>
-          <span>Floor plan</span>
-          <p>See the full floor and flat layouts.</p>
-        </Link>
-        <Link href="/contact/" data-reveal>
-          <span>Contact</span>
-          <p>Speak with our sales team.</p>
-        </Link>
-        <Link href={visitHref} data-reveal>
-          <span>Book a visit</span>
-          <p>See Sunrise Manor in person.</p>
-        </Link>
+      <nav className="home-quick-links" aria-label="Jump to a project">
+        <div className="frame home-quick-inner">
+          {residences.map(({ slug, name, status }) => (
+            <a href={"#project-" + slug} key={slug}>
+              <span>{status}</span>
+              <strong>{name}</strong>
+              <ArrowDown size={17} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       </nav>
 
-      <ContentSection id="inside-sunrise-manor" title={<>Inside <em>Sunrise Manor</em></>} tone="cream">
-        <DetailGrid items={[
-          { title: "Kitchen", photo: sunrisePhotos.kitchen, description: "Beige cabinetry, a dark worktop and a tiled backsplash." },
-          { title: "Interior rooms", photo: sunrisePhotos.windowRoom, description: "Unfurnished rooms with pale tiled floors and dark timber-framed windows." },
-          { title: "Balcony", photo: sunrisePhotos.balcony, description: "The view from the balcony doorway towards nearby trees and buildings." },
-        ]} />
-        <Link className="button button-brown inventory-section-link" href={listingHref + "#gallery"}>View all property photos</Link>
-      </ContentSection>
+      <section className="home-projects" id="projects" aria-labelledby="home-projects-title">
+        <div className="frame">
+          <header className="home-section-heading" data-reveal>
+            <div>
+              <h2 id="home-projects-title">Our <em>projects.</em></h2>
+            </div>
+            <Link className="text-link home-section-link" href="/residences/">View the residence directory</Link>
+          </header>
 
-      <ContentSection id="projects" title="Projects">
-        <DetailGrid
-          items={residences.map((residence) => ({
-            title: residence.name,
-            photo: residence.photos[0],
-            description: [
-              residence.status === "Sold out" ? "Sold out" : "Available",
-              residence.configuration,
-              residence.neighbourhood,
-            ].join(" · "),
-            action: { href: residencePath(residence.slug), label: "View " + residence.name },
-          }))}
-        />
-      </ContentSection>
+          <ul className="home-project-grid">
+            {residences.map((residence) => {
+              const id = "project-" + residence.slug;
+              const sold = residence.status === "Sold out";
+              const construction = residence.status === "Under construction";
 
-      <ContentSection
-        id="prepare-to-visit"
-        title={<>Before <em>you visit</em></>}
-        intro="Use the plan and photos to decide what you’d like the sales team to show you."
-        tone="olive"
-      >
-        <DetailGrid items={[
-          { title: "Identify the flat", description: "The floor plan shows eight numbered flats around the shared passage and lift. Ask which flat you’ll view and find its room dimensions on the drawing.", action: { href: planHref, label: "Open the floor-plan section" } },
-          { title: "See parking and lift access", description: "Lift access and car parking are available. Ask to see the route from the parking area to the flat when you visit.", action: { href: visitHref, label: "Arrange a viewing" } },
-          { title: "Ask about the price and registry", description: "Sunrise Manor is listed at ₹60 lakh as a registry property. Request the price breakdown and documents for the particular flat.", action: { href: "/contact/", label: "Contact the sales team" } },
-        ]} />
-      </ContentSection>
+              return (
+                <li id={id} key={residence.slug} data-reveal>
+                  <Link
+                    className="home-project-card"
+                    href={residencePath(residence.slug)}
+                    aria-labelledby={id + "-name"}
+                    aria-describedby={id + "-status " + id + "-summary"}
+                  >
+                    <PhotoFrame photo={residence.photos[0]} className="home-project-image" sizes="(max-width: 760px) 92vw, 32vw" />
+                    <div className="home-project-copy">
+                      <span className="listing-status" id={id + "-status"} data-sold={sold} data-construction={construction}>{residence.status}</span>
+                      <h3 id={id + "-name"}>{residence.name}</h3>
+                      <div className="home-project-information" id={id + "-summary"}>
+                        <p>{residence.neighbourhood}</p>
+                        <p>{[residence.configuration, residence.area, construction ? "Price on call" : residence.price].filter(Boolean).join(" · ")}</p>
+                      </div>
+                      <span className="home-project-action" aria-hidden="true">View project <ArrowUpRight size={18} /></span>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="home-layouts" id="anantam-layouts" aria-labelledby="home-layouts-title">
+        <div className="frame home-layouts-grid">
+          <div className="home-layouts-copy" data-reveal>
+            <p className="eyebrow">Under construction · Shantikunj</p>
+            <h2 id="home-layouts-title">Dhanyashree <em>Anantam</em></h2>
+            <p>Choose between three- and four-bedroom layouts. Review the elevation and furnished plan renderings, or call for pricing and unit details.</p>
+            <dl className="home-layout-facts">
+              {dhanyashreeAnantam.layouts.map(({ configuration, area }) => (
+                <div key={configuration}>
+                  <dt>{configuration}</dt>
+                  <dd>{area}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="home-actions">
+              <Link className="button button-brown" href={anantamPlansHref}>View layouts <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <a className="text-link home-phone-link" href={contact.phoneLink}><Phone size={16} aria-hidden="true" /> Call for price</a>
+            </div>
+          </div>
+
+          <figure className="home-layout-preview" data-reveal>
+            <Image
+              src={featuredLayout.preview}
+              width={featuredLayout.width}
+              height={featuredLayout.height}
+              sizes="(max-width: 800px) 92vw, 56vw"
+              alt={featuredLayout.alt}
+            />
+            <figcaption>{featuredLayout.heading} · {featuredLayout.caption}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="home-viewing" aria-labelledby="home-viewing-title">
+        <div className="frame home-viewing-grid">
+          <div className="home-viewing-images" data-reveal>
+            <PhotoFrame photo={sunrisePhotos.kitchen} className="home-viewing-kitchen" />
+            <PhotoFrame photo={sunrisePhotos.balcony} className="home-viewing-balcony" />
+          </div>
+          <div className="home-viewing-copy" data-reveal>
+            <p className="eyebrow">Ready to move in</p>
+            <h2 id="home-viewing-title">Visit <em>Sunrise Manor.</em></h2>
+            <p className="home-project-location"><MapPin size={17} aria-hidden="true" />{sunriseManor.neighbourhood}</p>
+            <p>See the 2 BHK at Sunrise Manor in person. Walk through the flat and ask the team to show you the lift access and parking arrangement.</p>
+            <div className="home-actions">
+              <Link className="button button-brown" href={visitHref}>Book a visit <ArrowUpRight size={17} aria-hidden="true" /></Link>
+              <Link className="text-link" href={residencePath(sunriseManor.slug)}>See property details</Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <FaqSection
-        title="Sunrise Manor at a glance"
+        title="Questions about our projects"
         questions={[
-          { question: "Where is Sunrise Manor?", answer: "The building is in Kishangarh, Vasant Kunj, South Delhi. The team can confirm the exact meeting point when you book a visit." },
-          { question: "What size are the apartments?", answer: "This listing is for 2 BHK apartments of 750–800 sq ft. The building plot is approximately 700 sq yd." },
-          { question: "Is the property ready to move in?", answer: "Yes. Sunrise Manor is newly constructed and listed as ready to move in." },
+          { question: "What is available to view now?", answer: "Sunrise Manor is a ready-to-move-in 2 BHK in Kishangarh, Vasant Kunj. Use the booking page to request a viewing time." },
+          { question: "What are the layouts at Dhanyashree Anantam?", answer: "Dhanyashree Anantam is under construction in Shantikunj. The listed layouts are 3 BHK at 150 sq yd and 4 BHK at 230 sq yd." },
+          { question: "How can I get pricing for Dhanyashree Anantam?", answer: "Pricing is available by phone. Call the sales team with your preferred bedroom configuration." },
         ]}
       />
 
       <PageAction
-        title={<>See Sunrise Manor <em>in person</em></>}
-        description="Share a preferred day and time. The sales team can confirm the flat and where to meet."
-        primary={{ href: visitHref, label: "Book a visit" }}
-        secondary={{ href: "/about/", label: "About Dhanyashree Homes" }}
+        title={<>Talk to <em>our team.</em></>}
+        description="Ask about pricing, layout details or the right time for a property viewing."
+        primary={{ href: contact.phoneLink, label: "Call " + contact.phone }}
+        secondary={{ href: "/contact/", label: "Contact options" }}
       />
     </main>
   );

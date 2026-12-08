@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { Maximize2, X } from "lucide-react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState } from "react";
 import type { FloorPlan } from "@/lib/residences";
 
 export function FloorPlanActions({ name, plan }: { name: string; plan: FloorPlan }) {
+  const titleId = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const drawing = useRef<HTMLDivElement>(null);
@@ -47,6 +48,7 @@ export function FloorPlanActions({ name, plan }: { name: string; plan: FloorPlan
         className="button button-brown"
         type="button"
         ref={trigger}
+        aria-describedby={plan.id}
         onClick={() => dialog.current?.showModal()}
       >
         Enlarge floor plan <Maximize2 size={17} aria-hidden="true" />
@@ -55,7 +57,7 @@ export function FloorPlanActions({ name, plan }: { name: string; plan: FloorPlan
 
       <dialog
         className="gallery-dialog floor-plan-dialog"
-        aria-labelledby="floor-plan-viewer-title"
+        aria-labelledby={titleId}
         ref={dialog}
         onClose={closeViewer}
         onClick={(event) => {
@@ -64,7 +66,7 @@ export function FloorPlanActions({ name, plan }: { name: string; plan: FloorPlan
       >
         <div className="gallery-dialog-content">
           <div className="gallery-dialog-header">
-            <p id="floor-plan-viewer-title">{name} floor plan</p>
+            <p id={titleId}>{name} floor plan</p>
             <div className="gallery-buttons">
               <button type="button" onClick={toggleZoom}>
                 {zoomed ? "Fit to width" : "Zoom in"}

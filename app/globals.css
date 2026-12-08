@@ -310,36 +310,6 @@ button {
   line-height: 1.5;
 }
 
-.home-links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem 2rem;
-  padding-block: clamp(2.75rem, 6vw, 5rem);
-}
-
-.home-links a {
-  display: grid;
-  align-content: start;
-  gap: .45rem;
-  padding-block: .85rem;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-
-.home-links a:hover span {
-  text-decoration: underline;
-  text-decoration-color: var(--brass);
-  text-underline-offset: .22em;
-}
-
-.home-links span {
-  font: 500 clamp(1.55rem, 2.65vw, 2.35rem)/1.1 var(--font-display);
-}
-
-.home-links p {
-  color: var(--ink-muted);
-}
-
 .portfolio-section {
   padding-block: clamp(4rem, 8vw, 7rem);
 }
@@ -949,10 +919,6 @@ button {
     align-self: start;
   }
 
-  .home-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .section-intro, .about-layout, .visit-layout, .project-details {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -972,10 +938,6 @@ button {
 }
 
 @media (max-width: 34rem) {
-  .home-links {
-    gap: .9rem 1.25rem;
-  }
-
   .form-submit {
     justify-self: stretch;
   }

@@ -1,6 +1,7 @@
 import type { SitePhoto } from "./photos";
 
 export type FloorPlan = {
+  id: string;
   preview: string;
   download: { href: string; label: string };
   width: number;
@@ -20,13 +21,14 @@ export type Residence = {
   area?: string;
   plotArea?: string;
   price?: string;
-  status: "Ready to move in" | "Sold out";
+  status: "Ready to move in" | "Under construction" | "Sold out";
   handover?: string;
   tenure?: string;
+  layouts?: readonly { configuration: string; area: string }[];
   description: string;
   highlights: readonly string[];
   photos: readonly [SitePhoto, ...SitePhoto[]];
-  floorPlan?: FloorPlan;
+  floorPlans?: readonly FloorPlan[];
 };
 
 function sunrisePhoto(file: string, title: string, alt: string): SitePhoto {
@@ -73,7 +75,8 @@ export const sunriseManor = {
     sunrisePhotos.lightBathroom,
     sunrisePhotos.facade,
   ],
-  floorPlan: {
+  floorPlans: [{
+    id: "sunrise-full-floor-plan",
     preview: "/images/sunrise-manor/floor-plan.webp",
     download: { href: "/plans/sunrise-manor-floor-plan.pdf", label: "Download original PDF" },
     width: 1685,
@@ -85,7 +88,7 @@ export const sunriseManor = {
       "The drawing numbers the flats and shows how the shared passage connects to the lift and stairs.",
       "Ask the sales team for the flat number before your visit. Use it to check room dimensions, kitchen placement and balcony access on the drawing.",
     ],
-  },
+  }],
 } satisfies Residence;
 
 function ryhanPhoto(file: string, title: string, alt: string): SitePhoto {
@@ -133,7 +136,8 @@ const ryhanSquare = {
     ryhanPhoto("pool-daylight", "Pool in daylight", "Daylight falling into the atrium over the blue swimming pool"),
     ryhanPhoto("pool-evening", "Pool in low light", "Mosaic swimming pool with the surrounding galleries in shadow"),
   ],
-  floorPlan: {
+  floorPlans: [{
+    id: "ryhan-tower-c",
     preview: "/images/ryhan-square/floor-plan.webp",
     download: { href: "/images/ryhan-square/floor-plan.webp", label: "Download original plan image" },
     width: 2405,
@@ -145,11 +149,77 @@ const ryhanSquare = {
       "The drawing shows eight numbered flats around a shared passage, with two lifts and a stairwell.",
       "Zoom in to read the marked room dimensions, balcony layouts and flat orientations.",
     ],
-  },
+  }],
 } satisfies Residence;
 
-export const residences: readonly Residence[] = [sunriseManor, ryhanSquare];
-export const availableResidences = residences.filter(({ status }) => status !== "Sold out");
+const anantamImages = "/images/anantam/";
+const anantamElevationCaption = "Elevation rendering · KV Design Concept";
+
+const anantamLayouts = [
+  { configuration: "3 BHK", area: "150 sq yd" },
+  { configuration: "4 BHK", area: "230 sq yd" },
+] as const;
+
+function anantamPlan(unit: number, height: number, description: string): FloorPlan {
+  const image = anantamImages + "tower-1-unit-" + unit + ".jpeg";
+  return {
+    id: "tower-1-unit-" + unit,
+    preview: image,
+    download: { href: image, label: "Download layout rendering" },
+    width: 1600,
+    height,
+    alt: "Tower 1, Unit " + unit + " furnished cutaway showing " + description,
+    caption: "Layout rendering · KV Design Concept",
+    heading: "Tower 1 · Unit " + unit,
+    notes: ["This furnished cutaway shows the relationship between the rooms, kitchen and balcony spaces."],
+  };
+}
+
+export const dhanyashreeAnantam = {
+  slug: "dhanyashree-anantam",
+  name: "Dhanyashree Anantam",
+  neighbourhood: "Shantikunj, South Delhi",
+  type: "Apartment",
+  configuration: "3 & 4 BHK",
+  price: "On call",
+  status: "Under construction",
+  layouts: anantamLayouts,
+  description: "An under-construction residential project in Shantikunj, South Delhi, with 3 BHK and 4 BHK layouts.",
+  highlights: [
+    "Corner, front and east elevation views",
+    "Arched openings and glazed balconies in the elevation drawings",
+    "Furnished cutaways for Tower 1, Units 4–6",
+  ],
+  photos: [
+    {
+      src: anantamImages + "corner-elevation.webp",
+      alt: "Corner elevation rendering of Dhanyashree Anantam with lit stone façades and glazed balconies at dusk",
+      title: "Corner elevation",
+      caption: anantamElevationCaption,
+    },
+    {
+      src: anantamImages + "front-elevation.webp",
+      alt: "Front elevation rendering with symmetrical balconies and arched openings",
+      title: "Front elevation",
+      caption: anantamElevationCaption,
+    },
+    {
+      src: anantamImages + "east-elevation.webp",
+      alt: "East elevation rendering of the long façade and its stacked balconies",
+      title: "East elevation",
+      caption: anantamElevationCaption,
+    },
+  ],
+  floorPlans: [
+    anantamPlan(4, 1022, "three bedrooms, a central living and dining area, and a balcony"),
+    anantamPlan(5, 976, "three bedrooms, living and dining spaces, and a seating balcony"),
+    anantamPlan(6, 1131, "three bedrooms, a kitchen and living area, and smaller balconies"),
+  ],
+} satisfies Residence;
+
+export const residences: readonly Residence[] = [sunriseManor, dhanyashreeAnantam, ryhanSquare];
+export const availableResidences = residences.filter(({ status }) => status === "Ready to move in");
+export const constructionResidences = residences.filter(({ status }) => status === "Under construction");
 export const soldResidences = residences.filter(({ status }) => status === "Sold out");
 
 export function residencePath(slug: string) {

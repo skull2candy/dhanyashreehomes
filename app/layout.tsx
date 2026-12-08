@@ -6,15 +6,16 @@ import "@fontsource-variable/newsreader/wght-italic.css";
 import { MotionStage } from "@/components/motion-stage";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { sunriseManor } from "@/lib/residences";
+import { dhanyashreeAnantam } from "@/lib/residences";
 import "./globals.css";
 import "./footer.css";
 import "./visuals.css";
 import "./inventory.css";
+import "./home.css";
 import "./motion.css";
 
 const description =
-  "Explore Sunrise Manor, a ready-to-move-in 2 BHK listing in Kishangarh, Vasant Kunj, South Delhi. See photos and the floor plan, or book a visit.";
+  "Explore Dhanyashree Homes in South Delhi. Visit Sunrise Manor in Vasant Kunj or view the upcoming Dhanyashree Anantam project in Shantikunj.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dhanyashreehomes.com"),
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "Dhanyashree Homes",
     title: "Dhanyashree Homes | Residences in South Delhi",
     description,
-    images: [{ url: sunriseManor.photos[0].src, alt: sunriseManor.photos[0].alt }],
+    images: [{ url: dhanyashreeAnantam.photos[0].src, alt: dhanyashreeAnantam.photos[0].alt }],
   },
 };
 
