@@ -51,7 +51,7 @@ export function FloorPlanActions({ name, plan }: { name: string; plan: FloorPlan
       >
         Enlarge floor plan <Maximize2 size={17} aria-hidden="true" />
       </button>
-      <a className="text-link" href={plan.pdf} download>Download original PDF</a>
+      <a className="text-link" href={plan.download.href} download>{plan.download.label}</a>
 
       <dialog
         className="gallery-dialog floor-plan-dialog"

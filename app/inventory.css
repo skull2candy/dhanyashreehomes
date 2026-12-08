@@ -69,6 +69,15 @@
   color: var(--cream);
 }
 
+.listing-status[data-sold="true"] {
+  color: #783b30;
+}
+
+.project-heading .listing-status[data-sold="true"] {
+  background: var(--cream);
+  color: var(--brown);
+}
+
 .inventory-hero-facts {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.35fr);
@@ -146,11 +155,7 @@
   padding: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-.residence-card-copy > h2 {
-  font-size: clamp(1.7rem, 2.7vw, 2.65rem);
-}
-
-.residence-list[data-single="true"] .residence-card-copy > h2 {
+.residence-list[data-single="true"] .residence-card-copy > h3 {
   font-size: clamp(1.8rem, 3.8vw, 3.5rem);
 }
 
@@ -160,6 +165,16 @@
 
 .residence-list[data-single="true"] .residence-card-facts {
   margin-top: .7rem;
+}
+
+.residence-card[data-sold="true"] .residence-card-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.directory-group + .directory-group {
+  margin-top: clamp(2.75rem, 7vw, 5.5rem);
+  padding-top: clamp(2.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
 }
 
 .project-heading .listing-status + .eyebrow {

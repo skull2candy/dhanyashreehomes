@@ -4,8 +4,8 @@ import { ResidenceDirectory } from "@/components/residence-directory";
 import { residenceBookingPath, residencePath, residencePlanPath, sunriseManor } from "@/lib/residences";
 
 export const metadata: Metadata = {
-  title: "Available Residences in South Delhi",
-  description: "Browse Sunrise Manor, a ready-to-move-in 2 BHK listing in Kishangarh, Vasant Kunj, at ₹60 lakh.",
+  title: "Residences in South Delhi",
+  description: "Browse available homes including Sunrise Manor and explore sold-out projects such as Ryhan Square in Vasant Kunj.",
   alternates: { canonical: "/residences/" },
 };
 
@@ -20,9 +20,9 @@ export default function ResidencesPage() {
         <div className="section-intro" data-enter>
           <div>
             <p className="eyebrow">South Delhi</p>
-            <h1 id="portfolio-title">Available <em>residences</em></h1>
+            <h1 id="portfolio-title">Explore <em>residences</em></h1>
           </div>
-          <p>See current pricing, property photos and floor plans, then arrange a viewing.</p>
+          <p>Browse available homes or explore the photos and plans of sold-out projects.</p>
         </div>
         <ResidenceDirectory />
       </section>

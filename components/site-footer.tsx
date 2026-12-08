@@ -34,7 +34,10 @@ export function SiteFooter() {
             <ul className="footer-residences">
               {residences.map((residence) => (
                 <li key={residence.slug}>
-                  <Link href={residencePath(residence.slug)}>{residence.name}</Link>
+                  <Link href={residencePath(residence.slug)}>
+                    <span>{residence.name}</span>
+                    {residence.status === "Sold out" && <span className="footer-listing-status">{residence.status}</span>}
+                  </Link>
                 </li>
               ))}
             </ul>

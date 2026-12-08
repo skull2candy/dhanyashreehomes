@@ -49,7 +49,7 @@ export default function HomePage() {
       <nav className="frame home-links" aria-label="Explore Dhanyashree Homes">
         <Link href="/residences/" data-reveal>
           <span>Residences</span>
-          <p>Browse the current listing.</p>
+          <p>Available homes and sold-out projects.</p>
         </Link>
         <Link href={planHref} data-reveal>
           <span>Floor plan</span>

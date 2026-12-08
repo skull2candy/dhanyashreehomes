@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { residenceBookingPath } from "@/lib/residences";
+import { findResidence, residenceBookingPath } from "@/lib/residences";
 
 const navigation = [
   { href: "/residences/", label: "Residences" },
@@ -19,7 +19,9 @@ export function SiteHeader() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname().replace(/\/$/, "");
   const residenceSlug = pathname.match(/^\/residences\/([^/]+)$/)?.[1];
-  const bookingHref = residenceSlug ? residenceBookingPath(residenceSlug) : "/book-a-visit/";
+  const residence = residenceSlug ? findResidence(residenceSlug) : undefined;
+  const soldOut = residence?.status === "Sold out";
+  const bookingHref = residence ? residenceBookingPath(residence.slug) : "/book-a-visit/";
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -78,11 +80,11 @@ export function SiteHeader() {
           ))}
           <Link
             className="button button-brown header-visit"
-            href={bookingHref}
+            href={soldOut ? "/residences/#available" : bookingHref}
             aria-current={pathname === "/book-a-visit" ? "page" : undefined}
             onClick={() => setMenuOpen(false)}
           >
-            Book a visit
+            {soldOut ? "Available homes" : "Book a visit"}
           </Link>
         </nav>
       </div>

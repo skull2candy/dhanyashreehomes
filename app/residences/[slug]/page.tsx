@@ -8,7 +8,7 @@ import { FloorPlanActions } from "@/components/floor-plan-actions";
 import { PhotoFrame } from "@/components/photo-frame";
 import { ResidenceGallery } from "@/components/residence-gallery";
 import { residenceContent } from "@/lib/residence-content";
-import { findResidence, residenceBookingPath, residencePath, residences } from "@/lib/residences";
+import { availableResidences, findResidence, residenceBookingPath, residencePath, residences } from "@/lib/residences";
 
 type ResidencePageProps = { params: Promise<{ slug: string }> };
 
@@ -32,13 +32,14 @@ export async function generateMetadata({ params }: ResidencePageProps): Promise<
   const residence = findResidence((await params).slug);
   if (!residence) notFound();
   const photo = residence.photos[0];
+  const title = residence.status === "Sold out" ? residence.name + " (Sold out)" : residence.name;
 
   return {
-    title: residence.name,
+    title,
     description: residence.description,
     alternates: { canonical: residencePath(residence.slug) },
     openGraph: {
-      title: residence.name + " | Dhanyashree Homes",
+      title: title + " | Dhanyashree Homes",
       description: residence.description,
       images: [{ url: photo.src, alt: photo.alt }],
     },
@@ -49,12 +50,19 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
   const residence = findResidence((await params).slug);
   if (!residence) notFound();
   const content = residenceContent[residence.slug];
+  const soldOut = residence.status === "Sold out";
   const detailPhoto = residence.photos[1];
   const floorPlan = residence.floorPlan;
   const visitHref = residenceBookingPath(residence.slug);
-  const otherResidences = residences.filter(({ slug }) => slug !== residence.slug);
+  const availableHref = "/residences/#available";
+  const otherResidences = availableResidences.filter(({ slug }) => slug !== residence.slug);
   const nearby = otherResidences.filter(({ neighbourhood }) => neighbourhood === residence.neighbourhood);
   const related = (nearby.length ? nearby : otherResidences.filter(({ type }) => type === residence.type)).slice(0, 2);
+  const visibleSections = sections.filter(({ id }) => {
+    if (id === "floor-plan") return Boolean(floorPlan);
+    if (id === "viewing") return Boolean(content.visit) && !soldOut;
+    return true;
+  });
 
   return (
     <main id="main-content">
@@ -67,19 +75,24 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
           <div className="project-header-layout">
             <div>
               <div className="project-heading" key={residence.slug} data-enter>
-                <div className="listing-status">{residence.status}</div>
+                <div className="listing-status" data-sold={soldOut}>{residence.status}</div>
                 <p className="eyebrow"><MapPin size={17} aria-hidden="true" />{residence.neighbourhood}</p>
                 <h1 id="project-title">{residence.name}</h1>
                 <p>{residence.description}</p>
               </div>
               <dl className="project-facts" data-enter>
-                <div><dt>Price</dt><dd>{residence.price}</dd></div>
+                {!soldOut && residence.price && <div><dt>Price</dt><dd>{residence.price}</dd></div>}
                 <div><dt>Layout</dt><dd>{residence.configuration}</dd></div>
-                <div><dt>Flat size</dt><dd>{residence.area}</dd></div>
-                <div><dt>Plot size</dt><dd>{residence.plotArea}</dd></div>
+                {residence.area && <div><dt>Flat size</dt><dd>{residence.area}</dd></div>}
+                {residence.plotArea && <div><dt>Plot size</dt><dd>{residence.plotArea}</dd></div>}
+                {residence.handover && <div><dt>Handover</dt><dd>{residence.handover}</dd></div>}
+                {residence.developer && <div><dt>Developer</dt><dd>{residence.developer.name}</dd></div>}
+                {residence.tenure && <div><dt>Title</dt><dd>{residence.tenure}</dd></div>}
               </dl>
               <div className="inventory-actions project-actions" data-enter>
-                <Link className="button button-cream" href={visitHref}>Book a visit</Link>
+                <Link className="button button-cream" href={soldOut ? availableHref : visitHref}>
+                  {soldOut ? "Browse available homes" : "Book a visit"}
+                </Link>
                 {floorPlan && <a className="text-link" href="#floor-plan">View the floor plan</a>}
               </div>
             </div>
@@ -89,7 +102,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
       </section>
 
       <nav className="frame section-nav" aria-label="On this page">
-        {sections.filter(({ id }) => id !== "floor-plan" || floorPlan).map(({ id, label }) => (
+        {visibleSections.map(({ id, label }) => (
           <a href={"#" + id} key={id}>{label}</a>
         ))}
       </nav>
@@ -101,6 +114,11 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         </div>
         <div className="project-highlights editorial-prose" data-reveal>
           {content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {residence.developer && (
+            <a className="text-link" href={residence.developer.url}>
+              View the original {residence.developer.name} project page
+            </a>
+          )}
         </div>
       </section>
 
@@ -118,12 +136,11 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                 height={floorPlan.height}
                 alt={floorPlan.alt}
               />
-              <figcaption>Supplied full-floor plan</figcaption>
+              <figcaption>{floorPlan.caption}</figcaption>
             </figure>
             <div className="floor-plan-notes" data-reveal>
-              <h3>Find your flat on the plan</h3>
-              <p>The drawing numbers the flats and shows how the shared passage connects to the lift and stairs.</p>
-              <p>Ask the sales team for the flat number before your visit. Use it to check room dimensions, kitchen placement and balcony access on the drawing.</p>
+              <h3>{floorPlan.heading}</h3>
+              {floorPlan.notes.map((note) => <p key={note}>{note}</p>)}
               <FloorPlanActions name={residence.name} plan={floorPlan} />
             </div>
           </div>
@@ -146,14 +163,16 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         <DetailGrid items={content.location} />
       </ContentSection>
 
-      <ContentSection
-        id="viewing"
-        title={<>Make the most of <em>your visit</em></>}
-        intro="Use these points to compare the plan with the home and building you see in person."
-        tone="olive"
-      >
-        <DetailGrid items={content.visit} />
-      </ContentSection>
+      {content.visit && !soldOut && (
+        <ContentSection
+          id="viewing"
+          title={<>Make the most of <em>your visit</em></>}
+          intro="Use these points to compare the plan with the home and building you see in person."
+          tone="olive"
+        >
+          <DetailGrid items={content.visit} />
+        </ContentSection>
+      )}
 
       <FaqSection title="Questions about this residence" questions={content.questions} />
 
@@ -161,19 +180,27 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
         <ContentSection id="other-residences" title={<>Other residences <em>to compare</em></>} tone="cream">
           <DetailGrid items={related.map((project) => ({
             title: project.name,
-            description: [project.neighbourhood, project.configuration, project.area].join(" · "),
+            description: [project.neighbourhood, project.configuration, project.area].filter(Boolean).join(" · "),
             photo: project.photos[0],
             action: { href: residencePath(project.slug), label: "View " + project.name },
           }))} />
         </ContentSection>
       )}
 
-      <PageAction
-        title={<>See this residence <em>in person</em></>}
-        description="Give us a preferred date and time. The team can confirm the flat, building entrance and viewing arrangements."
-        primary={{ href: visitHref, label: "Book a visit" }}
-        secondary={{ href: "/residences/", label: "Browse all residences" }}
-      />
+      {soldOut ? (
+        <PageAction
+          title={<>Explore <em>available homes</em></>}
+          description={residence.name + " is sold out. View homes currently available through Dhanyashree Homes."}
+          primary={{ href: availableHref, label: "Browse available homes" }}
+        />
+      ) : (
+        <PageAction
+          title={<>See this residence <em>in person</em></>}
+          description="Give us a preferred date and time. The team can confirm the flat, building entrance and viewing arrangements."
+          primary={{ href: visitHref, label: "Book a visit" }}
+          secondary={{ href: "/residences/", label: "Browse all residences" }}
+        />
+      )}
     </main>
   );
 }

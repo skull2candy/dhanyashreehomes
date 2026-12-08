@@ -43,6 +43,27 @@ Each photo received the corresponding additional prompt.
 | `WhatsApp Image 2026-12-07 at 12.59.30.jpeg` | `bathroom-light.webp` | Preserve the grey-veined tiled walls, charcoal window, brown jambs, switches or existing plumbing points including the visible floor pipe and round drain. Straighten the photo, without staging or adding bathroom fixtures. |
 | `WhatsApp Image 2026-12-07 at 13.23.41.jpeg` | `building.webp` | Keep this full portrait view from the same lane. Preserve the exact number and shapes of balcony levels, reddish-brown and cream facade, black railings, placement of openings, lower green screens, the close neighboring buildings and original width and surface of the lane. Remove the foreground red car, all motorcycles and scooters, green cargo truck, people including small balcony figures, temporary blue banner and loose rubbish. Remove transverse overhead wires across the main facade while preserving fixed building services. Fill only the revealed patches with the same adjacent ground or surfaces. Do not widen, pave, landscape or replace the neighbourhood. |
 
+## Ryhan Square source
+
+Dhanyashree Homes lists Ryhan Square as sold out. The published property details come from the [original project page](https://uvspbuildcon.com/property/ryhan-square) and the [UVSP Buildcon portfolio](https://uvspbuildcon.com/portfolio).
+
+The cover image and Tower C floor plan retain their original WebP files. The 11 gallery photos are encoded as WebP at their original dimensions.
+
+| Website asset | Original source |
+| --- | --- |
+| `public/images/ryhan-square/exterior.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-square-new.webp) |
+| `public/images/ryhan-square/floor-plan.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-floorplan.webp) |
+| `public/images/ryhan-square/pool-lit.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/1.png) |
+| `public/images/ryhan-square/bedroom-teal.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/2.png) |
+| `public/images/ryhan-square/bedroom-blue.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/3.png) |
+| `public/images/ryhan-square/kitchen.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/4.png) |
+| `public/images/ryhan-square/playroom-window.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/5.png) |
+| `public/images/ryhan-square/playroom-activity.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/6.png) |
+| `public/images/ryhan-square/pool-overlook.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/7.png) |
+| `public/images/ryhan-square/gym.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/8.png) |
+| `public/images/ryhan-square/bedroom-burgundy.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/9.png) |
+| `public/images/ryhan-square/pool-daylight.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/10.png) |
+| `public/images/ryhan-square/pool-evening.webp` | [UVSP Buildcon asset](https://uvspbuildcon.com/ryhan-gallery/11.png) |
 ## Brand artwork
 
 The About page and footer label their illustrative artwork separately from the property photographs.

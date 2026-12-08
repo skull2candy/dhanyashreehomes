@@ -142,10 +142,19 @@
 .footer-residences a {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .6rem;
   min-height: 2.75rem;
   padding-block: .4rem;
   font-size: .9375rem;
   line-height: 1.4;
+}
+
+.footer-listing-status {
+  color: var(--cream);
+  font-size: .8125rem;
+  font-weight: 750;
 }
 
 .footer-contact {

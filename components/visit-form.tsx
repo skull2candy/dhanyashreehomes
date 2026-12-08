@@ -4,11 +4,12 @@ import type { FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/lib/contact";
-import { findResidence, residences, sunriseManor } from "@/lib/residences";
+import { availableResidences } from "@/lib/residences";
 
 export function VisitForm() {
   const residenceSlug = useSearchParams().get("residence");
-  const residence = findResidence(residenceSlug ?? "")?.name ?? sunriseManor.name;
+  const chosenResidence = availableResidences.find(({ slug }) => slug === residenceSlug) ?? availableResidences[0];
+  const residence = chosenResidence?.name ?? "";
 
   function openEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -37,7 +38,7 @@ export function VisitForm() {
         <div className="select-field">
           <select id="visit-residence" name="residence" defaultValue={residence}>
             <option value="">I’m still deciding</option>
-            {residences.map(({ slug, name }) => <option key={slug} value={name}>{name}</option>)}
+            {availableResidences.map(({ slug, name }) => <option key={slug} value={name}>{name}</option>)}
           </select>
           <ChevronDown size={17} aria-hidden="true" />
         </div>

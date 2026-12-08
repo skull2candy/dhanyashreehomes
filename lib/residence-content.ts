@@ -7,7 +7,7 @@ type ResidenceContent = {
   layout: readonly Detail[];
   locationIntro: string;
   location: readonly Detail[];
-  visit: readonly Detail[];
+  visit?: readonly Detail[];
   questions: readonly Question[];
 };
 
@@ -37,6 +37,27 @@ export const residenceContent: Record<string, ResidenceContent> = {
       { question: "What is the flat size?", answer: "The listed 2 BHK flat size is 750–800 sq ft. The building plot is approximately 700 sq yd. Ask for the exact area and measurement basis for the flat you plan to view." },
       { question: "Is there a lift and car parking?", answer: "Yes. Lift access and car parking are available. The team can show how parking and lift access work during your visit." },
       { question: "Is Sunrise Manor ready to move in?", answer: "Yes. Sunrise Manor is a new construction listed as ready to move in. Ask the team which flat is available to view." },
+    ],
+  },
+  "ryhan-square": {
+    overviewTitle: "Completed 3 BHK floors in Vasant Kunj",
+    overview: [
+      "UVSP Buildcon’s Ryhan Square is a development of completed three-bedroom independent floors. The developer describes a double-height reception lobby, large glazed openings and a focus on daylight, local materials and acoustic insulation.",
+      "The developer’s portfolio lists private lift access and stilt parking. The project gallery shows the building exterior, furnished bedrooms, a fitted kitchen, the pool, a fitness room and a children’s play area.",
+    ],
+    layout: [
+      { title: "Apartment layouts", description: "The Tower C drawing shows bedrooms, drawing rooms, kitchens and balconies. The layouts vary around the shared passage and its lift and stair access." },
+      { title: "Materials and windows", description: "UVSP describes glazing by Schüco and a focus on locally sourced finishes. The published bedroom images show timber-framed windows or balcony doors and pale tiled floors." },
+    ],
+    locationIntro: "Ryhan Square is in Vasant Kunj, South Delhi. UVSP’s portfolio describes views towards the area’s tree cover and lists Metro connectivity among the project features.",
+    location: [
+      { title: "Building approach", description: "The Tower C drawing marks the north-facing entrance from a 20-foot-wide road. The floor plan also labels the access lane and the open area beside the building." },
+      { title: "Inside the development", description: "The published gallery shows communal areas for swimming, exercise and children’s play alongside images of the flats." },
+    ],
+    questions: [
+      { question: "What is the status of Ryhan Square?", answer: "Ryhan Square is sold out in the Dhanyashree Homes portfolio. The developer lists the completed project as ready to move in." },
+      { question: "What type of homes were built?", answer: "UVSP Buildcon lists Ryhan Square as 3 BHK independent floors. The Tower C layout shows the arrangements of eight numbered flats on the drawing." },
+      { question: "Where can I see the original floor plan?", answer: "Open the floor-plan section to zoom in on room dimensions and orientations or download UVSP Buildcon’s original plan image." },
     ],
   },
 };

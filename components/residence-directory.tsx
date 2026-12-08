@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { residencePath, residences } from "@/lib/residences";
+import { availableResidences, residencePath, soldResidences, type Residence } from "@/lib/residences";
 import { PhotoFrame } from "./photo-frame";
 
 const listingTypes = [
@@ -10,40 +10,27 @@ const listingTypes = [
   { type: "Independent floor", label: "Independent floors" },
 ] as const;
 const availableTypes = listingTypes.filter(({ type }) =>
-  residences.some((residence) => residence.type === type),
+  availableResidences.some((residence) => residence.type === type),
 );
 const filters = [{ type: "all", label: "All homes" } as const, ...availableTypes];
 type Filter = (typeof filters)[number]["type"];
 
-export function ResidenceDirectory() {
-  const [filter, setFilter] = useState<Filter>("all");
-  const shown = filter === "all" ? residences : residences.filter((residence) => residence.type === filter);
-  const singleListing = residences.length === 1;
-  const CardHeading = availableTypes.length > 1 ? "h3" : "h2";
+function ResidenceCards({ items }: { items: readonly Residence[] }) {
+  const singleListing = items.length === 1;
 
   return (
-    <div className="directory">
-      {availableTypes.length > 1 && (
-        <div className="directory-tools">
-          <h2 id="portfolio">Explore the portfolio</h2>
-          <div className="filters" role="group" aria-label="Filter residences by type">
-            {filters.map(({ type, label }) => (
-              <button type="button" key={type} aria-pressed={type === filter} onClick={() => setFilter(type)}>
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      <p className="visually-hidden" role="status">{shown.length} {shown.length === 1 ? "residence" : "residences"} shown</p>
-      <ul className="residence-list" key={filter} data-single={singleListing} data-filter-results>
-        {shown.map((residence) => (
+    <ul className="residence-list" data-single={singleListing} data-filter-results>
+      {items.map((residence) => {
+        const soldOut = residence.status === "Sold out";
+        const id = "card-" + residence.slug;
+        return (
           <li key={residence.slug}>
             <Link
               className="residence-card"
+              data-sold={soldOut}
               href={residencePath(residence.slug)}
-              aria-labelledby={"card-" + residence.slug}
-              aria-describedby={"card-place-" + residence.slug + " card-status-" + residence.slug + " card-facts-" + residence.slug}
+              aria-labelledby={id}
+              aria-describedby={id + "-status " + id + "-place " + id + "-facts"}
             >
               <PhotoFrame
                 photo={residence.photos[0]}
@@ -51,20 +38,56 @@ export function ResidenceDirectory() {
                 sizes={singleListing ? "(max-width: 640px) 100vw, 46vw" : "(max-width: 650px) 100vw, (max-width: 1000px) 50vw, 33vw"}
               />
               <div className="residence-card-copy">
-                <span className="listing-status" id={"card-status-" + residence.slug}>{residence.status}</span>
-                <CardHeading id={"card-" + residence.slug}>{residence.name}</CardHeading>
-                <p id={"card-place-" + residence.slug}>{residence.neighbourhood}</p>
-                <dl className="residence-card-facts" id={"card-facts-" + residence.slug}>
-                  <div><dt>Price</dt><dd>{residence.price}</dd></div>
+                <span className="listing-status" id={id + "-status"} data-sold={soldOut}>{residence.status}</span>
+                <h3 id={id}>{residence.name}</h3>
+                <p id={id + "-place"}>{residence.neighbourhood}</p>
+                <dl className="residence-card-facts" id={id + "-facts"}>
+                  {!soldOut && residence.price && <div><dt>Price</dt><dd>{residence.price}</dd></div>}
                   <div><dt>Layout</dt><dd>{residence.configuration}</dd></div>
-                  <div><dt>Flat size</dt><dd>{residence.area}</dd></div>
+                  {residence.area && <div><dt>Flat size</dt><dd>{residence.area}</dd></div>}
+                  {soldOut && <div><dt>Home type</dt><dd>{residence.type}</dd></div>}
                 </dl>
-                <span className="text-link" aria-hidden="true">View residence</span>
+                <span className="text-link" aria-hidden="true">{soldOut ? "View project" : "View residence"}</span>
               </div>
             </Link>
           </li>
-        ))}
-      </ul>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function ResidenceDirectory() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const shown = filter === "all" ? availableResidences : availableResidences.filter((residence) => residence.type === filter);
+
+  return (
+    <div className="directory">
+      <section className="directory-group" aria-labelledby="available">
+        <div className="directory-tools">
+          <h2 id="available">Available now</h2>
+          {availableTypes.length > 1 && (
+            <div className="filters" role="group" aria-label="Filter available residences by type">
+              {filters.map(({ type, label }) => (
+                <button type="button" key={type} aria-pressed={type === filter} onClick={() => setFilter(type)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <p className="visually-hidden" role="status">{shown.length} {shown.length === 1 ? "residence" : "residences"} shown</p>
+        <ResidenceCards key={filter} items={shown} />
+      </section>
+
+      {soldResidences.length > 0 && (
+        <section className="directory-group" aria-labelledby="sold-out">
+          <div className="directory-tools">
+            <h2 id="sold-out">Sold-out projects</h2>
+          </div>
+          <ResidenceCards items={soldResidences} />
+        </section>
+      )}
     </div>
   );
 }
