@@ -68,7 +68,7 @@ export function FloorPlanActions({ name, plan }: { name: string; plan: FloorPlan
       >
         <div className="gallery-dialog-content">
           <div className="gallery-dialog-header">
-            <p id={titleId}>{name} floor plan</p>
+            <p id={titleId}>{name} · {plan.heading}</p>
             <div className="gallery-buttons">
               <button type="button" onClick={toggleZoom}>
                 {zoomed ? (

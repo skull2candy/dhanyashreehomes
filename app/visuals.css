@@ -7,10 +7,10 @@
 
 .photo-frame {
   aspect-ratio: 3 / 2;
-  border-radius: 3px;
+  border-radius: var(--radius);
 }
 
-.photo-frame img, .gallery-stage img, .gallery-thumbnail-image img {
+.photo-frame img, .gallery-stage img, .gallery-thumbnails img {
   object-fit: cover;
 }
 
@@ -52,13 +52,10 @@
   box-shadow: 0 1.25rem 2.75rem rgb(65 38 31 / 10%);
 }
 
-.visit-story {
-  display: grid;
-  gap: 1.75rem;
-}
-
 .visit-photo {
-  aspect-ratio: 2 / 1;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.85;
   min-height: 10rem;
   border: 1px solid var(--line-strong);
   box-shadow: 0 1rem 2.25rem rgb(65 38 31 / 10%);
@@ -78,13 +75,17 @@
   min-width: 0;
 }
 
+.directory .residence-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
 .residence-card {
   display: flex;
   width: 100%;
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 3px;
+  border-radius: var(--radius);
   background: white;
   text-decoration: none;
 }
@@ -98,15 +99,24 @@
 }
 
 .residence-card-image {
+  aspect-ratio: 1.65;
   border-radius: 0;
   border-bottom: 1px solid var(--line);
+}
+
+.residence-card-image img {
+  object-position: 50% 40%;
+}
+
+.directory .residence-card-image {
+  aspect-ratio: 1.8;
 }
 
 .residence-card-copy {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: .7rem;
+  gap: .55rem;
   padding: clamp(1.15rem, 2.2vw, 1.85rem);
 }
 
@@ -114,36 +124,71 @@
   font-size: clamp(1.75rem, 2.7vw, 2.65rem);
 }
 
+.residence-card-copy .listing-status {
+  margin-bottom: .2rem;
+}
+
 .residence-card-copy > p {
   color: var(--ink-muted);
+  line-height: 1.45;
 }
 
 .residence-card-facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem 1rem;
-  margin-top: auto;
-  padding-block: .95rem .55rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem .8rem;
+  padding-block: .8rem .4rem;
   border-top: 1px solid var(--line);
   font-variant-numeric: tabular-nums;
 }
 
+.residence-card-copy > p + .residence-card-facts {
+  margin-top: .35rem;
+}
+
+.residence-card[data-sold="true"] .residence-card-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .residence-card-facts dt {
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .09em;
-  text-transform: uppercase;
+  font-size: .875rem;
+  font-weight: 650;
   color: var(--ink-muted);
 }
 
 .residence-card-facts dd {
   margin-top: .15rem;
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: .9375rem;
+  font-weight: 750;
+  line-height: 1.35;
 }
 
 .residence-card-copy .text-link {
-  margin-bottom: .15rem;
+  margin-top: auto;
+  padding-top: .35rem;
+  color: var(--olive);
+  font-size: .9375rem;
+}
+
+@media (min-width: 45rem) {
+  .directory-archive .residence-card {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+
+  .directory-archive .residence-card-image {
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .directory-archive .residence-card-copy {
+    justify-content: center;
+    padding: clamp(1.3rem, 3vw, 2.6rem);
+  }
+
+  .directory-archive .residence-card-copy .text-link {
+    margin-top: .25rem;
+  }
 }
 
 /* Residence Detail Header & Gallery */
@@ -155,17 +200,21 @@
 }
 
 .project-visual-header .project-heading h1 {
-  font-size: clamp(3rem, 6.2vw, 5.65rem);
+  margin-top: .55rem;
+  font-size: clamp(2.85rem, 5.1vw, 5.15rem);
+  line-height: 1;
+  text-wrap: wrap;
 }
 
 .residence-gallery {
+  --focus-ring: var(--olive);
   min-width: 0;
   padding: .65rem;
   border: 1px solid rgb(242 226 201 / 34%);
-  border-radius: 3px;
+  border-radius: var(--radius);
   background: var(--ivory);
   color: var(--brown);
-  box-shadow: 0 2rem 4.5rem rgb(21 13 9 / 40%);
+  box-shadow: 0 1.25rem 3.2rem rgb(21 13 9 / 22%);
 }
 
 .gallery-stage {
@@ -176,15 +225,6 @@
 
 .gallery-stage, .gallery-dialog-image {
   touch-action: pan-y pinch-zoom;
-}
-
-.gallery-slide {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.gallery-slide[data-active="true"] {
-  opacity: 1;
 }
 
 .gallery-expand, .gallery-close, .gallery-buttons button {
@@ -202,6 +242,7 @@
 }
 
 .gallery-expand {
+  --focus-ring: var(--cream);
   position: absolute;
   z-index: 2;
   inset: .7rem .7rem auto auto;
@@ -223,7 +264,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .65rem 1rem;
-  padding: .85rem .2rem .65rem;
+  padding: .7rem .2rem .5rem;
 }
 
 .gallery-position {
@@ -255,43 +296,46 @@
 }
 
 .gallery-thumbnails {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.1rem), 1fr));
-  gap: .55rem;
-  padding: 0 .15rem .15rem;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(3.95rem, 15vw, 5.5rem);
+  gap: .5rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--olive) transparent;
+  padding: .3rem .25rem .45rem;
 }
 
 .gallery-thumbnails button {
-  display: grid;
-  grid-template-columns: minmax(0, 4.2rem) minmax(0, 1fr);
-  align-items: center;
-  gap: .55rem;
-  min-width: 0;
-  padding: .35rem;
+  position: relative;
+  aspect-ratio: 1.45;
+  min-height: 2.75rem;
+  overflow: hidden;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: var(--ivory);
-  font-size: .84rem;
-  font-weight: 700;
-  line-height: 1.28;
-  text-align: start;
+  background: var(--surface-warm);
+  opacity: .76;
+}
+
+.gallery-thumbnails button:is([aria-pressed="true"], :hover, :focus-visible) {
+  opacity: 1;
 }
 
 .gallery-thumbnails button[aria-pressed="true"] {
-  border-color: var(--brass);
-  background: var(--cream);
+  outline: 2px solid var(--olive);
+  outline-offset: 1px;
 }
 
-.gallery-thumbnail-image {
-  position: relative;
-  display: block;
-  aspect-ratio: 1.4;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--brown);
+.gallery-thumbnails button:focus-visible {
+  outline: 2px solid var(--brown);
+  outline-offset: 2px;
 }
 
 .gallery-dialog {
+  --focus-ring: var(--cream);
   position: fixed;
   inset: 0;
   width: min(94vw, 68rem);
@@ -352,12 +396,6 @@ body:has(.gallery-dialog[open]) {
   font-size: .875rem;
 }
 
-@media (max-width: 64rem) {
-  .residence-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 50rem) {
   .photo-frame.about-image {
     aspect-ratio: 1.45;
@@ -376,13 +414,23 @@ body:has(.gallery-dialog[open]) {
   }
 }
 
+@media (min-width: 40.0625rem) and (max-width: 54rem) {
+  .home-projects .residence-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-projects .residence-list > li:last-child:nth-child(odd):has([data-sold="true"]) {
+    grid-column: 1 / -1;
+  }
+
+  .home-projects .residence-list > li:last-child:nth-child(odd) .residence-card[data-sold="true"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 40rem) {
   .residence-list {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .gallery-thumbnails button {
-    grid-template-columns: minmax(0, 2.7rem) minmax(0, 1fr);
-    gap: .4rem;
   }
 }

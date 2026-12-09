@@ -38,7 +38,7 @@ export function ContentSection({
     <section className="content-section" data-tone={tone} aria-labelledby={id}>
       <div className="frame">
         <header className="content-heading" data-reveal>
-          <h2 id={id}>{title}</h2>
+          <h2 id={id} tabIndex={-1}>{title}</h2>
           {intro && <p>{intro}</p>}
         </header>
         {children}

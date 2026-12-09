@@ -63,7 +63,15 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="site-header" data-scrolled={scrolled} ref={headerRef} onKeyDown={closeOnEscape}>
+    <header
+      className="site-header"
+      data-scrolled={scrolled}
+      ref={headerRef}
+      onKeyDown={closeOnEscape}
+      onBlur={(event) => {
+        if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false);
+      }}
+    >
       <div className="frame header-inner">
         <Link className="brand" href="/" onClick={() => setMenuOpen(false)}>
           <span className="brand-mark" aria-hidden="true">

@@ -75,7 +75,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
   });
 
   return (
-    <main id="main-content">
+    <main className="project-page" id="main-content" tabIndex={-1}>
       <section className="project-header project-visual-header" aria-labelledby="project-title">
         <div className="frame">
           <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -98,7 +98,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
                 {residence.layouts?.map(({ configuration, area }) => (
                   <div key={configuration}><dt>{configuration}</dt><dd>{area}</dd></div>
                 ))}
-                {residence.handover && <div><dt>Handover</dt><dd>{residence.handover}</dd></div>}
+                {soldOut ? <div><dt>Home type</dt><dd>{residence.type}</dd></div> : residence.handover && <div><dt>Handover</dt><dd>{residence.handover}</dd></div>}
                 {residence.tenure && <div><dt>Title</dt><dd>{residence.tenure}</dd></div>}
               </dl>
               <div className="inventory-actions project-actions" data-enter>
@@ -126,7 +126,7 @@ export default async function ResidencePage({ params }: ResidencePageProps) {
       <section className="frame project-details project-overview" aria-labelledby="overview">
         <div data-reveal>
           <p className="eyebrow">Residence overview</p>
-          <h2 id="overview">{content.overviewTitle}</h2>
+          <h2 id="overview" tabIndex={-1}>{content.overviewTitle}</h2>
         </div>
         <div className="project-highlights editorial-prose wide-prose" data-reveal>
           {content.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

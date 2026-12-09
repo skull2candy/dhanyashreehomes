@@ -1,4 +1,5 @@
 .site-footer {
+  --focus-ring: var(--cream);
   --footer-surface: #302019;
   --footer-line: rgb(242 226 201 / 20%);
   --footer-muted: rgb(242 226 201 / 85%);
@@ -252,7 +253,7 @@
 
   .footer-brand-panel {
     grid-column: auto;
-    min-height: 18.5rem;
+    min-height: 16.5rem;
   }
 
   .footer-bottom {

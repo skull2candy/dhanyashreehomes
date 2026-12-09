@@ -15,7 +15,6 @@ export function MotionStage({ children }: { children: ReactNode }) {
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let observer: IntersectionObserver | undefined;
-    let entrance: Animation | undefined;
 
     function reveal(element: Element) {
       element.removeAttribute("data-reveal-pending");
@@ -23,7 +22,6 @@ export function MotionStage({ children }: { children: ReactNode }) {
     }
 
     function reset() {
-      entrance?.cancel();
       observer?.disconnect();
       stage?.querySelectorAll(pendingReveal).forEach(reveal);
     }
@@ -31,17 +29,6 @@ export function MotionStage({ children }: { children: ReactNode }) {
     function configure() {
       reset();
       if (preference.matches || !stage) return;
-
-      entrance = stage.animate?.(
-        [
-          { opacity: 0.92, transform: "translateY(6px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        {
-          duration: 320,
-          easing: "cubic-bezier(0.19, 1, 0.22, 1)",
-        },
-      );
 
       if (!("IntersectionObserver" in window)) return;
 

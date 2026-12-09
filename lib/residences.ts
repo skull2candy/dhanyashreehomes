@@ -1,5 +1,7 @@
 import type { SitePhoto } from "./photos";
 
+export type ResidencePhoto = SitePhoto & { thumbnail: string };
+
 export type FloorPlan = {
   id: string;
   preview: string;
@@ -27,13 +29,14 @@ export type Residence = {
   layouts?: readonly { configuration: string; area: string }[];
   description: string;
   highlights: readonly string[];
-  photos: readonly [SitePhoto, ...SitePhoto[]];
+  photos: readonly [ResidencePhoto, ...ResidencePhoto[]];
   floorPlans?: readonly FloorPlan[];
 };
 
-function sunrisePhoto(file: string, title: string, alt: string): SitePhoto {
+function sunrisePhoto(file: string, title: string, alt: string): ResidencePhoto {
   return {
     src: "/images/sunrise-manor/" + file + ".webp",
+    thumbnail: "/images/sunrise-manor/thumbnails/" + file + ".webp",
     title,
     alt,
     caption: "Retouched property photo",
@@ -91,9 +94,10 @@ export const sunriseManor = {
   }],
 } satisfies Residence;
 
-function ryhanPhoto(file: string, title: string, alt: string): SitePhoto {
+function ryhanPhoto(file: string, title: string, alt: string): ResidencePhoto {
   return {
     src: "/images/ryhan-square/" + file + ".webp",
+    thumbnail: "/images/ryhan-square/thumbnails/" + file + ".webp",
     title,
     alt,
     caption: "Ryhan Square project imagery",
@@ -193,18 +197,21 @@ export const dhanyashreeAnantam = {
   photos: [
     {
       src: anantamImages + "corner-elevation.webp",
+      thumbnail: anantamImages + "thumbnails/corner-elevation.webp",
       alt: "Corner elevation rendering of Dhanyashree Anantam with lit stone façades and glazed balconies at dusk",
       title: "Corner elevation",
       caption: anantamElevationCaption,
     },
     {
       src: anantamImages + "front-elevation.webp",
+      thumbnail: anantamImages + "thumbnails/front-elevation.webp",
       alt: "Front elevation rendering with symmetrical balconies and arched openings",
       title: "Front elevation",
       caption: anantamElevationCaption,
     },
     {
       src: anantamImages + "east-elevation.webp",
+      thumbnail: anantamImages + "thumbnails/east-elevation.webp",
       alt: "East elevation rendering of the long façade and its stacked balconies",
       title: "East elevation",
       caption: anantamElevationCaption,

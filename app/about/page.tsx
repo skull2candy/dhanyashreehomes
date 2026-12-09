@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { PhotoFrame } from "@/components/photo-frame";
 import { sitePhotos } from "@/lib/photos";
@@ -14,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <section className="about-section" aria-labelledby="about-title">
         <div className="frame about-layout">
           <div className="about-copy" data-enter>
             <p className="eyebrow">About Dhanyashree Homes</p>
-            <h1 id="about-title">Built around the way <em>you live.</em></h1>
+            <h1 id="about-title">Built around the way <em>you live</em></h1>
             <p>
               We develop apartments and independent floors across South Delhi, with layouts that make room
               for the rhythms of daily life.
@@ -28,9 +27,7 @@ export default function AboutPage() {
               Explore Sunrise Manor in Kishangarh and see the design for Dhanyashree Anantam in Shantikunj.
             </p>
             <div className="home-actions">
-              <Link className="button button-cream" href="/residences/">
-                Explore our residences <ArrowRight size={17} aria-hidden="true" />
-              </Link>
+              <Link className="button button-cream" href="/residences/">Explore our residences</Link>
               <Link className="text-link" href="/book-a-visit/">Book a visit</Link>
             </div>
           </div>

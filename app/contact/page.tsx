@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { PhotoFrame } from "@/components/photo-frame";
 import { contact, whatsappLink } from "@/lib/contact";
@@ -19,39 +19,35 @@ export default function ContactPage() {
   const [emailName, emailDomain] = contact.email.split("@");
 
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <section className="contact-banner" aria-labelledby="contact-title">
         <div className="frame visit-layout">
-          <div className="visit-story">
-            <div className="visit-intro" data-enter>
-              <p className="eyebrow">Direct sales desk</p>
-              <h1 id="contact-title">Contact <em>our team.</em></h1>
-              <p>Ask about a Sunrise Manor viewing or call for Dhanyashree Anantam pricing, layouts and construction updates.</p>
-              <Link className="button button-cream" href={visitHref}>Book a visit <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            </div>
-            <PhotoFrame photo={sunrisePhotos.facade} className="visit-photo" motion="arrive" />
+          <div className="visit-intro" data-enter>
+            <h1 id="contact-title">Contact <em>our team</em></h1>
+            <p>Ask about available homes, floor plans and pricing, or arrange a viewing at Sunrise Manor.</p>
           </div>
-          <address className="contact-card" data-enter>
+          <address className="contact-card visit-task" data-enter>
             <a href={contact.phoneLink}>
               <Phone size={20} aria-hidden="true" />
-              <span><strong>Direct Phone</strong>{contact.phone}</span>
-              <ArrowUpRight className="contact-card-arrow" size={18} aria-hidden="true" />
+              <span><strong>Call</strong><span>{contact.phone}</span></span>
             </a>
             <a href={"mailto:" + contact.email}>
               <Mail size={20} aria-hidden="true" />
-              <span><strong>Email for Plans &amp; Specs</strong>{emailName}<wbr />@{emailDomain}</span>
-              <ArrowUpRight className="contact-card-arrow" size={18} aria-hidden="true" />
+              <span><strong>Email</strong><span>{emailName}<wbr />@{emailDomain}</span></span>
             </a>
-            <a href={whatsappLink("Hello Dhanyashree Homes, I’d like to know more about Sunrise Manor.")}>
+            <a href={whatsappLink("Hello Dhanyashree Homes, I’d like to ask about a residence.")}>
               <MessageCircle size={20} aria-hidden="true" />
-              <span><strong>WhatsApp Desk</strong>{contact.whatsapp}</span>
-              <ArrowUpRight className="contact-card-arrow" size={18} aria-hidden="true" />
+              <span><strong>WhatsApp</strong><span>{contact.whatsapp}</span></span>
             </a>
             <div>
               <MapPin size={20} aria-hidden="true" />
-              <span><strong>Sales Contact Locality</strong>{contact.location}</span>
+              <span><strong>Sales area</strong>{contact.location}</span>
             </div>
           </address>
+          <div className="visit-contact-extra">
+            <PhotoFrame photo={sunrisePhotos.facade} className="visit-photo" motion="arrive" />
+            <Link className="text-link" href={visitHref}>Book a Sunrise Manor viewing</Link>
+          </div>
         </div>
       </section>
 

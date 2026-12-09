@@ -9,9 +9,9 @@
   border-radius: 999px;
   background: rgb(92 100 75 / 8%);
   color: var(--olive);
-  font-size: .8125rem;
+  font-size: .875rem;
   font-weight: 800;
-  letter-spacing: .04em;
+  letter-spacing: .01em;
   line-height: 1.4;
 }
 
@@ -70,89 +70,22 @@
   flex: none;
 }
 
-/* Single Featured Residence Card on Directory Page */
-.residence-list[data-single="true"] .residence-card-image img {
-  object-fit: cover;
-  object-position: center 38%;
-}
-
-.residence-list[data-single="true"] {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.residence-list[data-single="true"] .residence-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  background: linear-gradient(120deg, white 50%, var(--surface-warm) 100%);
-}
-
-.residence-list[data-single="true"] .residence-card-image {
-  min-height: 22rem;
-  aspect-ratio: 4 / 3;
-  border-right: 1px solid var(--line);
-  border-bottom: 0;
-}
-
-.residence-list[data-single="true"] .residence-card-copy {
-  justify-content: center;
-  padding: clamp(1.5rem, 4.2vw, 3.6rem);
-}
-
-.residence-list[data-single="true"] .residence-card-copy > h3 {
-  font-size: clamp(1.95rem, 3.8vw, 3.5rem);
-}
-
-.residence-card-facts {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.residence-list[data-single="true"] .residence-card-facts {
-  margin-top: .75rem;
-}
-
-.residence-card[data-sold="true"] .residence-card-facts {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.directory-group + .directory-group {
-  margin-top: clamp(3rem, 7.2vw, 5.75rem);
-  padding-top: clamp(2.5rem, 5.2vw, 4.25rem);
-  border-top: 1px solid var(--line);
-}
-
 .project-heading .listing-status + .eyebrow {
-  margin-top: 1.4rem;
+  margin-top: .95rem;
 }
 
 .project-actions {
-  margin-top: 1.75rem;
+  margin-top: 1.2rem;
 }
 
 .residence-gallery .gallery-stage {
-  height: clamp(20rem, 38vw, 31rem);
+  height: clamp(18rem, 33vw, 28rem);
   aspect-ratio: auto;
   background: radial-gradient(ellipse at 50% 45%, #56392e, #2c1e18 82%);
 }
 
 .residence-gallery :is(.gallery-stage, .gallery-dialog-image) .gallery-slide {
   object-fit: contain;
-}
-
-.residence-gallery .gallery-thumbnails {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.residence-gallery .gallery-thumbnails button {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  align-items: start;
-  gap: .35rem;
-  padding: .28rem;
-  font-size: .8125rem;
-}
-
-.residence-gallery .gallery-thumbnail-image {
-  aspect-ratio: 1.8;
 }
 
 /* Floor Plan Drafting Plates */
@@ -230,11 +163,7 @@
 
 @media (max-width: 50rem) {
   .residence-gallery .gallery-stage {
-    height: clamp(18rem, 96vw, 32rem);
-  }
-
-  .residence-gallery .gallery-thumbnails {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: clamp(16rem, 77vw, 26rem);
   }
 
   .floor-plan-layout {
@@ -243,18 +172,5 @@
 
   .floor-plan-notes {
     grid-row: 1;
-  }
-}
-
-@media (max-width: 40rem) {
-  .residence-list[data-single="true"] .residence-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .residence-list[data-single="true"] .residence-card-image {
-    min-height: 0;
-    aspect-ratio: 1;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
   }
 }

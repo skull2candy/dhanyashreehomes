@@ -2,27 +2,8 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
-import type { SitePhoto } from "@/lib/photos";
-
-function GalleryImages({ photos, selected, sizes }: {
-  photos: readonly SitePhoto[];
-  selected: number;
-  sizes: string;
-}) {
-  return photos.map((photo, index) => (
-    <Image
-      className="gallery-slide"
-      key={photo.src}
-      src={photo.src}
-      alt={photo.alt}
-      aria-hidden={index !== selected}
-      data-active={index === selected}
-      fill
-      sizes={sizes}
-    />
-  ));
-}
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import type { ResidencePhoto } from "@/lib/residences";
 
 function GalleryControls({
   selected,
@@ -60,14 +41,27 @@ export function ResidenceGallery({
   photos,
 }: {
   name: string;
-  photos: readonly [SitePhoto, ...SitePhoto[]];
+  photos: readonly [ResidencePhoto, ...ResidencePhoto[]];
 }) {
   const [selected, setSelected] = useState(0);
-  const [viewerOpened, setViewerOpened] = useState(false);
+  const [viewerOpen, setViewerOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const expand = useRef<HTMLButtonElement>(null);
+  const thumbnails = useRef<HTMLDivElement>(null);
   const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null);
   const current = photos[selected];
+
+  useEffect(() => {
+    const strip = thumbnails.current;
+    const active = strip?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+    if (!strip || !active) return;
+
+    const left = active.offsetLeft - 4;
+    const right = left + active.offsetWidth + 8;
+    if (left < strip.scrollLeft || right > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = left - (strip.clientWidth - active.offsetWidth) / 2;
+    }
+  }, [selected]);
 
   function move(offset: number) {
     setSelected((index) => (index + offset + photos.length) % photos.length);
@@ -82,8 +76,14 @@ export function ResidenceGallery({
   }
 
   function showViewer() {
-    setViewerOpened(true);
-    if (dialog.current && !dialog.current.open) dialog.current.showModal();
+    if (!dialog.current || dialog.current.open) return;
+    dialog.current.showModal();
+    setViewerOpen(true);
+  }
+
+  function closeViewer() {
+    setViewerOpen(false);
+    expand.current?.focus({ preventScroll: true });
   }
 
   function beginSwipe(event: PointerEvent<HTMLElement>) {
@@ -112,9 +112,9 @@ export function ResidenceGallery({
   };
 
   return (
-    <div className="residence-gallery" role="region" aria-label={name + " photo gallery"} id="gallery" onKeyDown={handleArrow} data-arrive>
+    <div className="residence-gallery" role="region" aria-label={name + " photo gallery"} id="gallery" tabIndex={-1} onKeyDown={handleArrow}>
       <figure className="gallery-stage" {...swipeEvents}>
-        <GalleryImages photos={photos} selected={selected} sizes="(max-width: 800px) 100vw, 52vw" />
+        <Image className="gallery-slide" key={current.src} src={current.src} alt={current.alt} fill loading="eager" />
         <button className="gallery-expand" ref={expand} type="button" onClick={showViewer} aria-label="Enlarge photo">
           <Maximize2 size={16} aria-hidden="true" />
           Enlarge
@@ -125,11 +125,10 @@ export function ResidenceGallery({
       <GalleryControls selected={selected} total={photos.length} title={current.title} move={move} />
 
       {photos.length > 1 && (
-        <div className="gallery-thumbnails" role="group" aria-label="Choose a photo">
+        <div className="gallery-thumbnails" ref={thumbnails} role="group" aria-label="Choose a photo">
           {photos.map((photo, index) => (
-            <button type="button" key={photo.src} aria-pressed={index === selected} onClick={() => setSelected(index)}>
-              <span className="gallery-thumbnail-image"><Image src={photo.src} alt="" fill sizes="148px" /></span>
-              <span>{photo.title}</span>
+            <button type="button" key={photo.src} aria-label={photo.title} title={photo.title} aria-pressed={index === selected} onClick={() => setSelected(index)}>
+              <Image src={photo.thumbnail} alt="" fill />
             </button>
           ))}
         </div>
@@ -139,7 +138,7 @@ export function ResidenceGallery({
         ref={dialog}
         className="gallery-dialog"
         aria-label={name + " full-size photo viewer"}
-        onClose={() => expand.current?.focus({ preventScroll: true })}
+        onClose={closeViewer}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
@@ -154,7 +153,7 @@ export function ResidenceGallery({
           </div>
           <figure className="gallery-dialog-photo">
             <div className="gallery-dialog-image" {...swipeEvents}>
-              {viewerOpened && <GalleryImages photos={photos} selected={selected} sizes="(max-width: 800px) 100vw, 90vw" />}
+              {viewerOpen && <Image key={current.src} src={current.src} alt={current.alt} fill loading="eager" />}
             </div>
             <figcaption>{current.caption}</figcaption>
           </figure>

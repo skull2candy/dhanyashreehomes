@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
 import { ContentSection, DetailGrid, FaqSection, PageAction } from "@/components/content-sections";
 import { PhotoFrame } from "@/components/photo-frame";
 import { VisitForm } from "@/components/visit-form";
+import { contact } from "@/lib/contact";
 import { sitePhotos } from "@/lib/photos";
 import { residencePlanPath, sunriseManor, sunrisePhotos } from "@/lib/residences";
 
@@ -15,46 +14,18 @@ export const metadata: Metadata = {
 
 export default function BookVisitPage() {
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <section className="visit-section" aria-labelledby="visit-title">
         <div className="frame visit-layout">
-          <div className="visit-story">
-            <div className="visit-intro" data-enter>
-              <p className="eyebrow">Private appointments</p>
-              <h1 id="visit-title">Come see it <em>for yourself.</em></h1>
-              <p>
-                Arrange a viewing at Sunrise Manor in Kishangarh, or request layout and pricing details for
-                Dhanyashree Anantam in Shantikunj.
-              </p>
-              <Link className="text-link" href="/contact/">Find other ways to get in touch</Link>
-              <ol className="visit-steps">
-                <li>
-                  <div>
-                    <strong>Pick a residence &amp; preference</strong>
-                    <span>Select a project and tap a timing or topic chip if helpful.</span>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <strong>Review the live WhatsApp draft</strong>
-                    <span>Nothing is stored on this site; your draft updates as you type.</span>
-                  </div>
-                </li>
-                <li>
-                  <div>
-                    <strong>Confirm your meeting point</strong>
-                    <span>Send in WhatsApp so the team can share the entrance &amp; flat details.</span>
-                  </div>
-                </li>
-              </ol>
-            </div>
-            <PhotoFrame photo={sunrisePhotos.room} className="visit-photo" motion="arrive" />
+          <div className="visit-intro" data-enter>
+            <h1 id="visit-title">Book <em>a visit</em></h1>
+            <p>Request a private viewing at Sunrise Manor in Kishangarh. For Dhanyashree Anantam, use the same form to ask about layouts, pricing or progress.</p>
+            <a className="text-link" href={contact.phoneLink}>Call {contact.phone}</a>
           </div>
-          <div id="request-visit">
-            <Suspense fallback={<div className="visit-form form-loading" role="status">Loading the booking form…</div>}>
-              <VisitForm />
-            </Suspense>
+          <div className="visit-task" id="request-visit" tabIndex={-1}>
+            <VisitForm />
           </div>
+          <PhotoFrame photo={sunrisePhotos.balcony} className="visit-photo" motion="arrive" />
         </div>
       </section>
 

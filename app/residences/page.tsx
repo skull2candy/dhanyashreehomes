@@ -23,32 +23,19 @@ const visitHref = residenceBookingPath(sunriseManor.slug);
 
 export default function ResidencesPage() {
   return (
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <section className="page-banner" aria-labelledby="portfolio-title">
         <div className="frame page-banner-layout">
           <div data-enter>
-            <p className="eyebrow">South Delhi portfolio</p>
-            <h1 id="portfolio-title">Explore <em>residences.</em></h1>
+            <h1 id="portfolio-title">Residences in <em>South Delhi</em></h1>
             <p className="page-banner-lead">
-              Browse ready-to-move-in homes in Kishangarh, upcoming 3 &amp; 4 BHK layouts in Shantikunj,
-              and completed projects in Vasant Kunj.
+              Compare homes in Kishangarh and Shantikunj, or revisit our completed projects in Vasant Kunj.
             </p>
-          </div>
-          <div className="page-banner-panel" data-arrive>
-            <dl className="page-banner-metrics" aria-label="Portfolio breakdown">
-              <div>
-                <dt>Ready now</dt>
-                <dd>{availableResidences.length}<span>Kishangarh</span></dd>
-              </div>
-              <div>
-                <dt>Upcoming</dt>
-                <dd>{constructionResidences.length}<span>Shantikunj</span></dd>
-              </div>
-              <div>
-                <dt>Completed</dt>
-                <dd>{soldResidences.length}<span>Vasant Kunj</span></dd>
-              </div>
-            </dl>
+            <nav className="directory-summary" aria-label="Jump to a residence group">
+              {availableResidences.length > 0 && <a className="directory-jump" href="#available">Available now</a>}
+              {constructionResidences.length > 0 && <a className="directory-jump" href="#under-construction">Under construction</a>}
+              {soldResidences.length > 0 && <a className="directory-jump" href="#sold-out">Completed projects</a>}
+            </nav>
           </div>
         </div>
       </section>
